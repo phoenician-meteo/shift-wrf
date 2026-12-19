@@ -1,0 +1,12 @@
+name: Sonda nel codice di WRF
+on:
+  workflow_dispatch:
+    inputs:
+      cerca:
+        default: "isftcflx"
+jobs:
+  s:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          docker run --rm ghcr.io/giu-cloud/shift-wrf:wrf-4.8.1 bash -c 'cd /opt/phoenician/wrf && ls phys | grep -i "sf_mynn\|sf_sfclay" ; grep -n -i "${{ inputs.cerca }}" phys/module_sf_mynn*.F* phys/module_surface_driver.F* 2>/dev/null | head -60'

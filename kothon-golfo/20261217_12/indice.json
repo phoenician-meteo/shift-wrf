@@ -1,0 +1,697 @@
+{
+ "area": "kothon-golfo",
+ "nome": "Kothon 333 m",
+ "corsa": "2026-12-17T12:00Z",
+ "corsa_id": "20261217_12",
+ "pezzi": 8,
+ "confini": [
+  [
+   37.925,
+   13.025
+  ],
+  [
+   38.32,
+   13.62
+  ]
+ ],
+ "dati": [
+  [
+   38.0491,
+   13.209
+  ],
+  [
+   38.3099,
+   13.6076
+  ]
+ ],
+ "nodi_max_scala": 40.0,
+ "ore": [
+  {
+   "ora": "2026-12-18T07:00:00Z",
+   "file": "202612180700",
+   "ecmwf": true,
+   "ecmwf_interpolato": true,
+   "raffica": true,
+   "ecmwf_raffica": true
+  },
+  {
+   "ora": "2026-12-18T07:15:00Z",
+   "file": "202612180715",
+   "ecmwf": true,
+   "ecmwf_interpolato": true,
+   "raffica": true,
+   "ecmwf_raffica": true
+  },
+  {
+   "ora": "2026-12-18T07:30:00Z",
+   "file": "202612180730",
+   "ecmwf": true,
+   "ecmwf_interpolato": true,
+   "raffica": true,
+   "ecmwf_raffica": true
+  },
+  {
+   "ora": "2026-12-18T07:45:00Z",
+   "file": "202612180745",
+   "ecmwf": true,
+   "ecmwf_interpolato": true,
+   "raffica": true,
+   "ecmwf_raffica": true
+  },
+  {
+   "ora": "2026-12-18T08:00:00Z",
+   "file": "202612180800",
+   "ecmwf": true,
+   "ecmwf_interpolato": true,
+   "raffica": true,
+   "ecmwf_raffica": true
+  },
+  {
+   "ora": "2026-12-18T08:15:00Z",
+   "file": "202612180815",
+   "ecmwf": true,
+   "ecmwf_interpolato": true,
+   "raffica": true,
+   "ecmwf_raffica": true
+  },
+  {
+   "ora": "2026-12-18T08:30:00Z",
+   "file": "202612180830",
+   "ecmwf": true,
+   "ecmwf_interpolato": true,
+   "raffica": true,
+   "ecmwf_raffica": true
+  },
+  {
+   "ora": "2026-12-18T08:45:00Z",
+   "file": "202612180845",
+   "ecmwf": true,
+   "ecmwf_interpolato": true,
+   "raffica": true,
+   "ecmwf_raffica": true
+  },
+  {
+   "ora": "2026-12-18T09:00:00Z",
+   "file": "202612180900",
+   "ecmwf": true,
+   "ecmwf_interpolato": false,
+   "raffica": true,
+   "ecmwf_raffica": true
+  },
+  {
+   "ora": "2026-12-18T09:15:00Z",
+   "file": "202612180915",
+   "ecmwf": true,
+   "ecmwf_interpolato": true,
+   "raffica": true,
+   "ecmwf_raffica": true
+  },
+  {
+   "ora": "2026-12-18T09:30:00Z",
+   "file": "202612180930",
+   "ecmwf": true,
+   "ecmwf_interpolato": true,
+   "raffica": true,
+   "ecmwf_raffica": true
+  },
+  {
+   "ora": "2026-12-18T09:45:00Z",
+   "file": "202612180945",
+   "ecmwf": true,
+   "ecmwf_interpolato": true,
+   "raffica": true,
+   "ecmwf_raffica": true
+  },
+  {
+   "ora": "2026-12-18T10:00:00Z",
+   "file": "202612181000",
+   "ecmwf": true,
+   "ecmwf_interpolato": true,
+   "raffica": true,
+   "ecmwf_raffica": true
+  },
+  {
+   "ora": "2026-12-18T10:15:00Z",
+   "file": "202612181015",
+   "ecmwf": true,
+   "ecmwf_interpolato": true,
+   "raffica": true,
+   "ecmwf_raffica": true
+  },
+  {
+   "ora": "2026-12-18T10:30:00Z",
+   "file": "202612181030",
+   "ecmwf": true,
+   "ecmwf_interpolato": true,
+   "raffica": true,
+   "ecmwf_raffica": true
+  },
+  {
+   "ora": "2026-12-18T10:45:00Z",
+   "file": "202612181045",
+   "ecmwf": true,
+   "ecmwf_interpolato": true,
+   "raffica": true,
+   "ecmwf_raffica": true
+  },
+  {
+   "ora": "2026-12-18T11:00:00Z",
+   "file": "202612181100",
+   "ecmwf": true,
+   "ecmwf_interpolato": true,
+   "raffica": true,
+   "ecmwf_raffica": true
+  },
+  {
+   "ora": "2026-12-18T11:15:00Z",
+   "file": "202612181115",
+   "ecmwf": true,
+   "ecmwf_interpolato": true,
+   "raffica": true,
+   "ecmwf_raffica": true
+  },
+  {
+   "ora": "2026-12-18T11:30:00Z",
+   "file": "202612181130",
+   "ecmwf": true,
+   "ecmwf_interpolato": true,
+   "raffica": true,
+   "ecmwf_raffica": true
+  },
+  {
+   "ora": "2026-12-18T11:45:00Z",
+   "file": "202612181145",
+   "ecmwf": true,
+   "ecmwf_interpolato": true,
+   "raffica": true,
+   "ecmwf_raffica": true
+  },
+  {
+   "ora": "2026-12-18T12:00:00Z",
+   "file": "202612181200",
+   "ecmwf": true,
+   "ecmwf_interpolato": false,
+   "raffica": true,
+   "ecmwf_raffica": true
+  },
+  {
+   "ora": "2026-12-18T12:15:00Z",
+   "file": "202612181215",
+   "ecmwf": true,
+   "ecmwf_interpolato": true,
+   "raffica": true,
+   "ecmwf_raffica": true
+  },
+  {
+   "ora": "2026-12-18T12:30:00Z",
+   "file": "202612181230",
+   "ecmwf": true,
+   "ecmwf_interpolato": true,
+   "raffica": true,
+   "ecmwf_raffica": true
+  },
+  {
+   "ora": "2026-12-18T12:45:00Z",
+   "file": "202612181245",
+   "ecmwf": true,
+   "ecmwf_interpolato": true,
+   "raffica": true,
+   "ecmwf_raffica": true
+  },
+  {
+   "ora": "2026-12-18T13:00:00Z",
+   "file": "202612181300",
+   "ecmwf": true,
+   "ecmwf_interpolato": true,
+   "raffica": true,
+   "ecmwf_raffica": true
+  },
+  {
+   "ora": "2026-12-18T13:15:00Z",
+   "file": "202612181315",
+   "ecmwf": true,
+   "ecmwf_interpolato": true,
+   "raffica": true,
+   "ecmwf_raffica": true
+  },
+  {
+   "ora": "2026-12-18T13:30:00Z",
+   "file": "202612181330",
+   "ecmwf": true,
+   "ecmwf_interpolato": true,
+   "raffica": true,
+   "ecmwf_raffica": true
+  },
+  {
+   "ora": "2026-12-18T13:45:00Z",
+   "file": "202612181345",
+   "ecmwf": true,
+   "ecmwf_interpolato": true,
+   "raffica": true,
+   "ecmwf_raffica": true
+  },
+  {
+   "ora": "2026-12-18T14:00:00Z",
+   "file": "202612181400",
+   "ecmwf": true,
+   "ecmwf_interpolato": true,
+   "raffica": true,
+   "ecmwf_raffica": true
+  },
+  {
+   "ora": "2026-12-18T14:15:00Z",
+   "file": "202612181415",
+   "ecmwf": true,
+   "ecmwf_interpolato": true,
+   "raffica": true,
+   "ecmwf_raffica": true
+  },
+  {
+   "ora": "2026-12-18T14:30:00Z",
+   "file": "202612181430",
+   "ecmwf": true,
+   "ecmwf_interpolato": true,
+   "raffica": true,
+   "ecmwf_raffica": true
+  },
+  {
+   "ora": "2026-12-18T14:45:00Z",
+   "file": "202612181445",
+   "ecmwf": true,
+   "ecmwf_interpolato": true,
+   "raffica": true,
+   "ecmwf_raffica": true
+  },
+  {
+   "ora": "2026-12-18T15:00:00Z",
+   "file": "202612181500",
+   "ecmwf": true,
+   "ecmwf_interpolato": false,
+   "raffica": true,
+   "ecmwf_raffica": true
+  },
+  {
+   "ora": "2026-12-18T15:15:00Z",
+   "file": "202612181515",
+   "ecmwf": true,
+   "ecmwf_interpolato": true,
+   "raffica": true,
+   "ecmwf_raffica": true
+  },
+  {
+   "ora": "2026-12-18T15:30:00Z",
+   "file": "202612181530",
+   "ecmwf": true,
+   "ecmwf_interpolato": true,
+   "raffica": true,
+   "ecmwf_raffica": true
+  },
+  {
+   "ora": "2026-12-18T15:45:00Z",
+   "file": "202612181545",
+   "ecmwf": true,
+   "ecmwf_interpolato": true,
+   "raffica": true,
+   "ecmwf_raffica": true
+  },
+  {
+   "ora": "2026-12-18T16:00:00Z",
+   "file": "202612181600",
+   "ecmwf": true,
+   "ecmwf_interpolato": true,
+   "raffica": true,
+   "ecmwf_raffica": true
+  },
+  {
+   "ora": "2026-12-18T16:15:00Z",
+   "file": "202612181615",
+   "ecmwf": true,
+   "ecmwf_interpolato": true,
+   "raffica": true,
+   "ecmwf_raffica": true
+  },
+  {
+   "ora": "2026-12-18T16:30:00Z",
+   "file": "202612181630",
+   "ecmwf": true,
+   "ecmwf_interpolato": true,
+   "raffica": true,
+   "ecmwf_raffica": true
+  },
+  {
+   "ora": "2026-12-18T16:45:00Z",
+   "file": "202612181645",
+   "ecmwf": true,
+   "ecmwf_interpolato": true,
+   "raffica": true,
+   "ecmwf_raffica": true
+  },
+  {
+   "ora": "2026-12-18T17:00:00Z",
+   "file": "202612181700",
+   "ecmwf": true,
+   "ecmwf_interpolato": true,
+   "raffica": true,
+   "ecmwf_raffica": true
+  },
+  {
+   "ora": "2026-12-19T07:00:00Z",
+   "file": "202612190700",
+   "ecmwf": true,
+   "ecmwf_interpolato": true,
+   "raffica": true,
+   "ecmwf_raffica": true
+  },
+  {
+   "ora": "2026-12-19T07:15:00Z",
+   "file": "202612190715",
+   "ecmwf": true,
+   "ecmwf_interpolato": true,
+   "raffica": true,
+   "ecmwf_raffica": true
+  },
+  {
+   "ora": "2026-12-19T07:30:00Z",
+   "file": "202612190730",
+   "ecmwf": true,
+   "ecmwf_interpolato": true,
+   "raffica": true,
+   "ecmwf_raffica": true
+  },
+  {
+   "ora": "2026-12-19T07:45:00Z",
+   "file": "202612190745",
+   "ecmwf": true,
+   "ecmwf_interpolato": true,
+   "raffica": true,
+   "ecmwf_raffica": true
+  },
+  {
+   "ora": "2026-12-19T08:00:00Z",
+   "file": "202612190800",
+   "ecmwf": true,
+   "ecmwf_interpolato": true,
+   "raffica": true,
+   "ecmwf_raffica": true
+  },
+  {
+   "ora": "2026-12-19T08:15:00Z",
+   "file": "202612190815",
+   "ecmwf": true,
+   "ecmwf_interpolato": true,
+   "raffica": true,
+   "ecmwf_raffica": true
+  },
+  {
+   "ora": "2026-12-19T08:30:00Z",
+   "file": "202612190830",
+   "ecmwf": true,
+   "ecmwf_interpolato": true,
+   "raffica": true,
+   "ecmwf_raffica": true
+  },
+  {
+   "ora": "2026-12-19T08:45:00Z",
+   "file": "202612190845",
+   "ecmwf": true,
+   "ecmwf_interpolato": true,
+   "raffica": true,
+   "ecmwf_raffica": true
+  },
+  {
+   "ora": "2026-12-19T09:00:00Z",
+   "file": "202612190900",
+   "ecmwf": true,
+   "ecmwf_interpolato": false,
+   "raffica": true,
+   "ecmwf_raffica": true
+  },
+  {
+   "ora": "2026-12-19T09:15:00Z",
+   "file": "202612190915",
+   "ecmwf": true,
+   "ecmwf_interpolato": true,
+   "raffica": true,
+   "ecmwf_raffica": true
+  },
+  {
+   "ora": "2026-12-19T09:30:00Z",
+   "file": "202612190930",
+   "ecmwf": true,
+   "ecmwf_interpolato": true,
+   "raffica": true,
+   "ecmwf_raffica": true
+  },
+  {
+   "ora": "2026-12-19T09:45:00Z",
+   "file": "202612190945",
+   "ecmwf": true,
+   "ecmwf_interpolato": true,
+   "raffica": true,
+   "ecmwf_raffica": true
+  },
+  {
+   "ora": "2026-12-19T10:00:00Z",
+   "file": "202612191000",
+   "ecmwf": true,
+   "ecmwf_interpolato": true,
+   "raffica": true,
+   "ecmwf_raffica": true
+  },
+  {
+   "ora": "2026-12-19T10:15:00Z",
+   "file": "202612191015",
+   "ecmwf": true,
+   "ecmwf_interpolato": true,
+   "raffica": true,
+   "ecmwf_raffica": true
+  },
+  {
+   "ora": "2026-12-19T10:30:00Z",
+   "file": "202612191030",
+   "ecmwf": true,
+   "ecmwf_interpolato": true,
+   "raffica": true,
+   "ecmwf_raffica": true
+  },
+  {
+   "ora": "2026-12-19T10:45:00Z",
+   "file": "202612191045",
+   "ecmwf": true,
+   "ecmwf_interpolato": true,
+   "raffica": true,
+   "ecmwf_raffica": true
+  },
+  {
+   "ora": "2026-12-19T11:00:00Z",
+   "file": "202612191100",
+   "ecmwf": true,
+   "ecmwf_interpolato": true,
+   "raffica": true,
+   "ecmwf_raffica": true
+  },
+  {
+   "ora": "2026-12-19T11:15:00Z",
+   "file": "202612191115",
+   "ecmwf": true,
+   "ecmwf_interpolato": true,
+   "raffica": true,
+   "ecmwf_raffica": true
+  },
+  {
+   "ora": "2026-12-19T11:30:00Z",
+   "file": "202612191130",
+   "ecmwf": true,
+   "ecmwf_interpolato": true,
+   "raffica": true,
+   "ecmwf_raffica": true
+  },
+  {
+   "ora": "2026-12-19T11:45:00Z",
+   "file": "202612191145",
+   "ecmwf": true,
+   "ecmwf_interpolato": true,
+   "raffica": true,
+   "ecmwf_raffica": true
+  },
+  {
+   "ora": "2026-12-19T12:00:00Z",
+   "file": "202612191200",
+   "ecmwf": true,
+   "ecmwf_interpolato": false,
+   "raffica": true,
+   "ecmwf_raffica": true
+  },
+  {
+   "ora": "2026-12-19T12:15:00Z",
+   "file": "202612191215",
+   "ecmwf": true,
+   "ecmwf_interpolato": true,
+   "raffica": true,
+   "ecmwf_raffica": true
+  },
+  {
+   "ora": "2026-12-19T12:30:00Z",
+   "file": "202612191230",
+   "ecmwf": true,
+   "ecmwf_interpolato": true,
+   "raffica": true,
+   "ecmwf_raffica": true
+  },
+  {
+   "ora": "2026-12-19T12:45:00Z",
+   "file": "202612191245",
+   "ecmwf": true,
+   "ecmwf_interpolato": true,
+   "raffica": true,
+   "ecmwf_raffica": true
+  },
+  {
+   "ora": "2026-12-19T13:00:00Z",
+   "file": "202612191300",
+   "ecmwf": true,
+   "ecmwf_interpolato": true,
+   "raffica": true,
+   "ecmwf_raffica": true
+  },
+  {
+   "ora": "2026-12-19T13:15:00Z",
+   "file": "202612191315",
+   "ecmwf": true,
+   "ecmwf_interpolato": true,
+   "raffica": true,
+   "ecmwf_raffica": true
+  },
+  {
+   "ora": "2026-12-19T13:30:00Z",
+   "file": "202612191330",
+   "ecmwf": true,
+   "ecmwf_interpolato": true,
+   "raffica": true,
+   "ecmwf_raffica": true
+  },
+  {
+   "ora": "2026-12-19T13:45:00Z",
+   "file": "202612191345",
+   "ecmwf": true,
+   "ecmwf_interpolato": true,
+   "raffica": true,
+   "ecmwf_raffica": true
+  },
+  {
+   "ora": "2026-12-19T14:00:00Z",
+   "file": "202612191400",
+   "ecmwf": true,
+   "ecmwf_interpolato": true,
+   "raffica": true,
+   "ecmwf_raffica": true
+  },
+  {
+   "ora": "2026-12-19T14:15:00Z",
+   "file": "202612191415",
+   "ecmwf": true,
+   "ecmwf_interpolato": true,
+   "raffica": true,
+   "ecmwf_raffica": true
+  },
+  {
+   "ora": "2026-12-19T14:30:00Z",
+   "file": "202612191430",
+   "ecmwf": true,
+   "ecmwf_interpolato": true,
+   "raffica": true,
+   "ecmwf_raffica": true
+  },
+  {
+   "ora": "2026-12-19T14:45:00Z",
+   "file": "202612191445",
+   "ecmwf": true,
+   "ecmwf_interpolato": true,
+   "raffica": true,
+   "ecmwf_raffica": true
+  },
+  {
+   "ora": "2026-12-19T15:00:00Z",
+   "file": "202612191500",
+   "ecmwf": true,
+   "ecmwf_interpolato": false,
+   "raffica": true,
+   "ecmwf_raffica": true
+  },
+  {
+   "ora": "2026-12-19T15:15:00Z",
+   "file": "202612191515",
+   "ecmwf": true,
+   "ecmwf_interpolato": true,
+   "raffica": true,
+   "ecmwf_raffica": true
+  },
+  {
+   "ora": "2026-12-19T15:30:00Z",
+   "file": "202612191530",
+   "ecmwf": true,
+   "ecmwf_interpolato": true,
+   "raffica": true,
+   "ecmwf_raffica": true
+  },
+  {
+   "ora": "2026-12-19T15:45:00Z",
+   "file": "202612191545",
+   "ecmwf": true,
+   "ecmwf_interpolato": true,
+   "raffica": true,
+   "ecmwf_raffica": true
+  },
+  {
+   "ora": "2026-12-19T16:00:00Z",
+   "file": "202612191600",
+   "ecmwf": true,
+   "ecmwf_interpolato": true,
+   "raffica": true,
+   "ecmwf_raffica": true
+  },
+  {
+   "ora": "2026-12-19T16:15:00Z",
+   "file": "202612191615",
+   "ecmwf": true,
+   "ecmwf_interpolato": true,
+   "raffica": true,
+   "ecmwf_raffica": true
+  },
+  {
+   "ora": "2026-12-19T16:30:00Z",
+   "file": "202612191630",
+   "ecmwf": true,
+   "ecmwf_interpolato": true,
+   "raffica": true,
+   "ecmwf_raffica": true
+  },
+  {
+   "ora": "2026-12-19T16:45:00Z",
+   "file": "202612191645",
+   "ecmwf": true,
+   "ecmwf_interpolato": true,
+   "raffica": true,
+   "ecmwf_raffica": true
+  },
+  {
+   "ora": "2026-12-19T17:00:00Z",
+   "file": "202612191700",
+   "ecmwf": true,
+   "ecmwf_interpolato": true,
+   "raffica": true,
+   "ecmwf_raffica": true
+  }
+ ],
+ "modelli": [
+  {
+   "chiave": "phoenician",
+   "nome": "Kothon 333 m"
+  },
+  {
+   "chiave": "ecmwf",
+   "nome": "ECMWF 0,1° (la stessa corsa)"
+  }
+ ],
+ "fatto": "2026-12-19T05:25Z"
+}

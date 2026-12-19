@@ -1,8 +1,0 @@
-name: Sonda Porticello METAR
-on: workflow_dispatch
-jobs:
-  s:
-    runs-on: ubuntu-latest
-    steps:
-      - run: |
-          for s in LICJ LICP; do curl -s "https://mesonet.agron.iastate.edu/cgi-bin/request/asos.py?station=$s&data=metar&tz=Etc/UTC&format=onlycomma&report_type=3&report_type=4&year1=2024&month1=8&day1=18&year2=2024&month2=8&day2=20" | awk -F, '$2>="2024-08-18 23" && $2<="2024-08-19 05"' | sed 's/^/MET /'; done

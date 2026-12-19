@@ -1,0 +1,4 @@
+# Ombre dei rilievi e inclinazione dei versanti rispetto al sole, sui domini a 1 km e 333 m (19/12)
+physics slope_rad = 0, 1, 1,
+physics topo_shading = 0, 1, 1,
+physics shadlen = 25000.,

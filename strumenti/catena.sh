@@ -42,6 +42,8 @@ wrf)
   python3 $R/strumenti/namelist.py input $R/aree/$AREA $T0 $T1 $ORE $MAXDOM $LIV "${OPZ[@]}" > namelist.input || exit 1
   # leva facoltativa: un gruppo &fdda in più (per esempio il nudging spettrale di B1), se il flusso lo ha scritto
   [ -f $L/fdda.nml ] && { cat $L/fdda.nml >> namelist.input; echo "namelist: aggiunto $L/fdda.nml"; }
+  # 19/12: variante di prova (ombre, mare, città...), se il flusso l'ha messa in lavoro/variante.txt
+  [ -f $L/variante.txt ] && { python3 $R/strumenti/variante.py namelist.input $L/variante.txt || exit 1; }
   cp namelist.input $REG/
   NP=$(nproc); echo "processori: $NP"
   ulimit -s unlimited || echo "ulimit -s non cambiato"

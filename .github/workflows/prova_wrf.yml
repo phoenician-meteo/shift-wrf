@@ -4,7 +4,7 @@ name: Prova WRF
 # chiesto, metgrid, real, wrf), la velocità vera e un controllo delle uscite.
 # Registri nel ramo "sonde", cartella prove/; uscite come artefatto per 14 giorni.
 
-run-name: "Prova WRF · ${{ inputs.area || 'eolie' }} · corsa ${{ inputs.corsa }} +${{ inputs.inizio || '0' }} · ${{ inputs.ore }} h · ${{ inputs.max_dom }} dom · inviluppo ${{ inputs.inviluppo || 'no' }} · grib ${{ inputs.grib || 'no' }}${{ inputs.macchina && inputs.macchina != 'github' && format(' · noleggio {0}', inputs.macchina) || '' }}"
+run-name: "Prova WRF · ${{ inputs.area || 'eolie' }} · corsa ${{ inputs.corsa }} +${{ inputs.inizio || '0' }} · ${{ inputs.ore }} h · ${{ inputs.max_dom }} dom · inviluppo ${{ inputs.inviluppo || 'no' }} · grib ${{ inputs.grib || 'no' }}${{ inputs.variante && format(' · variante {0}', inputs.variante) || '' }}${{ inputs.macchina && inputs.macchina != 'github' && format(' · noleggio {0}', inputs.macchina) || '' }}"
 
 on:
   workflow_dispatch:
@@ -49,6 +49,9 @@ on:
       domini_grib:
         description: "Domini da scrivere in GRIB (1 = 3 km, 2 = 1 km, 3 = 333 m)"
         default: "2,3"
+      variante:
+        description: "Variante di prova (file in aree/varianti, senza .txt); vuoto = il modello di ogni giorno. I GRIB prendono un altro nome e non entrano nelle pagine"
+        default: ""
       macchina:
         description: "Dove gira WRF: github, oppure una macchina Hetzner a noleggio (ccx33, ccx53), creata e distrutta da questo lavoro"
         default: "github"
@@ -78,6 +81,7 @@ jobs:
       ANALISI: ${{ inputs.analisi }}
       IMMAGINE: ghcr.io/giu-cloud/shift-wrf:wrf-4.8.1
       MACCHINA: ${{ inputs.macchina || 'github' }}
+      VARIANTE: ${{ inputs.variante }}
       HCLOUD_TOKEN: ${{ secrets.HCLOUD_TOKEN }}
     steps:
       - uses: actions/checkout@v4
@@ -148,6 +152,7 @@ jobs:
       - name: Catena
         run: |
           mkdir -p lavoro/registri
+          [ -n "$VARIANTE" ] && { cp "aree/varianti/$VARIANTE.txt" lavoro/variante.txt || exit 1; }
           if [ "$MACCHINA" = github ]; then
           fase() { docker run --rm --ulimit stack=1073741824:1073741824 -v "$PWD/lavoro:/lavoro" -v "$PWD:/lavoro/repo:ro" $IMMAGINE \
                      bash /lavoro/repo/strumenti/catena.sh "$1" "$AREA" "$T0" "$T1" "$ORE" "$MAXDOM" "$RIS" "$TARDI"; }
@@ -193,6 +198,7 @@ jobs:
           [ -n "$ANALISI" ] && { python strumenti/$ANALISI.py lavoro/uscite "lavoro/registri/$ANALISI" || true; }
           etichetta="${AREA}_${CORSA}_inv-${INVILUPPO}_${MAXDOM}dom"
           [ "${INIZIO:-0}" != "0" ] && etichetta="${AREA}_${CORSA}_h${INIZIO}_inv-${INVILUPPO}_${MAXDOM}dom"
+          [ -n "$VARIANTE" ] && etichetta="${etichetta}_var-${VARIANTE}"
           python strumenti/wrf_grib.py lavoro/uscite lavoro/grib "$etichetta" "${{ inputs.domini_grib || '2,3' }}" "${{ inputs.avvio_grib || '0' }}" && cp lavoro/grib/resoconto.md lavoro/registri/grib.md
           gh release upload prove-grib lavoro/grib/*.grb2 --clobber || true
           # 11/12: i lanci fatti con il GITHUB_TOKEN non fanno partire workflow_run, e GitHub salta gli orari:

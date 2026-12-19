@@ -1,0 +1,7 @@
+#! estratti
+# Caso Porticello (20/12): come "temporali" ma con la microfisica nssl (mp_physics 17), che fa correnti discendenti
+# più fredde e più forti di Thompson; negli estratti anche il vento a ~60 m e il massimo sotto i 120 m.
+physics mp_physics = 17, 17, 17,
+physics do_radar_ref = 1
+time_control nwp_diagnostics = 1
+time_control history_interval = 60, 15, 5,

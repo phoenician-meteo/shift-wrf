@@ -58,7 +58,7 @@ for dom in ("d01", "d02", "d03"):
     files = sorted(glob.glob(os.path.join(ent, f"wrfout_{dom}_*")))
     if not files:
         continue
-    out = {k: [] for k in ("tempo", "u10", "v10", "raffica", "dbz_max", "dbz_1km", "pioggia", "w_su", "w_giu", "t2", "psfc", "cape", "sst")}
+    out = {k: [] for k in ("tempo", "u10", "v10", "raffica", "dbz_max", "dbz_1km", "pioggia", "w_su", "w_giu", "t2", "psfc", "cape", "sst", "u60", "v60", "vmax60")}
     prima = None
     for f in files:
         with Dataset(f) as nc:
@@ -78,6 +78,14 @@ for dom in ("d01", "d02", "d03"):
                     out["dbz_1km"].append(np.take_along_axis(r, i1[None], 0)[0].astype("f4"))
                 rn = nc["RAINNC"][k] + (nc["RAINC"][k] if "RAINC" in nc.variables else 0)
                 out["pioggia"].append((rn - (prima if prima is not None else rn)).astype("f4")); prima = rn
+                # 20/12: vento a ~60 m sul suolo/mare (l'altezza dell'albero di una grande barca)
+                zz6 = (nc["PH"][k] + nc["PHB"][k]) / 9.81
+                zm6 = 0.5 * (zz6[1:] + zz6[:-1]) - nc["HGT"][k]
+                uu = 0.5 * (nc["U"][k][:, :, 1:] + nc["U"][k][:, :, :-1]); vv = 0.5 * (nc["V"][k][:, 1:, :] + nc["V"][k][:, :-1, :])
+                i6 = np.argmin(np.abs(zm6 - 60), axis=0)[None]
+                out["u60"].append(np.take_along_axis(uu, i6, 0)[0].astype("f4")); out["v60"].append(np.take_along_axis(vv, i6, 0)[0].astype("f4"))
+                basso = zm6 < 120
+                out["vmax60"].append(np.where(basso, np.hypot(uu, vv), 0).max(0).astype("f4"))
                 w = nc["W"][k]
                 out["w_su"].append(w.max(0).astype("f4")); out["w_giu"].append(w.min(0).astype("f4"))
                 out["t2"].append(nc["T2"][k].astype("f4")); out["psfc"].append(nc["PSFC"][k].astype("f4"))

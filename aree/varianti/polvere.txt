@@ -1,0 +1,3 @@
+# Aerosol (polvere del Sahara compresa) nella radiazione, climatologia mensile Tegen (19/12).
+# Primo passo: la media del mese, non la nube di quel giorno. Il passo dopo: lo spessore ottico previsto da CAMS.
+physics aer_opt = 1

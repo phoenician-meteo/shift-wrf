@@ -1,0 +1,5 @@
+# Più livelli vicino al mare (19/12): 65 invece di 50, primo strato di 12 m invece di 20, crescita più lenta.
+# Nei primi 200 m circa 11 livelli invece di 6. Costo stimato +30%.
+domains e_vert = 65, 65, 65,
+domains dzbot = 12.
+domains dzstretch_s = 1.08

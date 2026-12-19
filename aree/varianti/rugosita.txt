@@ -1,0 +1,3 @@
+# Rugosità del mare secondo Taylor e Yelland (2001): dipende dalla ripidità dell'onda, stimata dal vento
+# (mare formato al vento locale). WRF da solo non legge onde vere. 19/12; prima: COARE 3.0 (Charnock).
+physics isftcflx = 3

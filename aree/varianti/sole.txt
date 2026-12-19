@@ -1,0 +1,2 @@
+# Radiazione ricalcolata più spesso: 10 min sul 3 km, 3 min sul 1 km, 1 min sul 333 m (19/12).
+physics radt = 10, 3, 1,

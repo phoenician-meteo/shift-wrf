@@ -9,10 +9,19 @@ import re
 import sys
 
 nl, var = sys.argv[1], sys.argv[2]
+# 20/12: le righe che cominciano con "dopo_real" valgono solo per wrf.exe (seconda chiamata con --dopo-real),
+# per esempio la fine anticipata di un dominio interno, che real.exe non accetta se è meno di interval_seconds
+dopo = "--dopo-real" in sys.argv
 righe = open(nl).read().split("\n")
 for r in open(var):
     r = r.split("#")[0].strip()
     if not r:
+        continue
+    if r.startswith("dopo_real"):
+        if not dopo:
+            continue
+        r = r[len("dopo_real"):].strip()
+    elif dopo:
         continue
     gruppo, resto = r.split(None, 1)
     chiave, valore = [x.strip() for x in resto.split("=", 1)]

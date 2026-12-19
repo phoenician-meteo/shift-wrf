@@ -53,6 +53,7 @@ wrf)
   cp rsl.error.0000 $REG/real.rsl.error.0000 2>/dev/null; tail -2 rsl.error.0000
   grep -q "SUCCESS COMPLETE REAL_EM" rsl.error.0000 || { echo "real non è riuscito"; head -20 $REG/real.mpirun.txt; exit 1; }
   rm -f rsl.*
+  [ -f $L/variante.txt ] && grep -q "^dopo_real" $L/variante.txt && { python3 $R/strumenti/variante.py namelist.input $L/variante.txt --dopo-real || exit 1; cp namelist.input $REG/namelist.input.wrf; }
   t=$(secondi)
   mpirun --allow-run-as-root --oversubscribe -np $NP ./wrf.exe > $REG/wrf.mpirun.txt 2>&1
   echo "wrf: codice $? in $(( $(secondi) - t )) s"

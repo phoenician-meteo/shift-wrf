@@ -1,8 +1,0 @@
-name: Sonda Porticello METAR
-on: workflow_dispatch
-jobs:
-  s:
-    runs-on: ubuntu-latest
-    steps:
-      - run: |
-          curl -s "https://mesonet.agron.iastate.edu/cgi-bin/request/asos.py?station=LICJ&data=metar&tz=Etc/UTC&format=onlycomma&year1=2024&month1=8&day1=18&year2=2024&month2=8&day2=20" > m.csv; wc -l m.csv; head -3 m.csv | sed 's/^/MET /'; grep -E "2024-08-19 0[0-5]|2024-08-18 23" m.csv | sed 's/^/MET /'

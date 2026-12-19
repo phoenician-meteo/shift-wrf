@@ -9,4 +9,6 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - run: |
-          docker run --rm ghcr.io/giu-cloud/shift-wrf:wrf-4.8.1 bash -c 'cd /opt/phoenician/wrf && ls phys | grep -i "sf_mynn\|sf_sfclay" ; grep -n -i "${{ inputs.cerca }}" phys/module_sf_mynn*.F* phys/module_surface_driver.F* 2>/dev/null | head -60'
+          git clone -q --depth 1 --branch v4.7.1 https://github.com/wrf-model/WRF w 2>/dev/null || git clone -q --depth 1 https://github.com/wrf-model/WRF w
+          cd w && git log -1 --format=%d
+          grep -rn -i "${{ inputs.cerca }}" phys/ --include=*mynn* | grep -v "^\s*!" | head -60

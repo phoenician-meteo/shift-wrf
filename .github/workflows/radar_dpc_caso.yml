@@ -1,0 +1,76 @@
+name: Radar DPC per un caso studio
+# 19/12: la pioggia del radar nazionale (IT-DPC-SRI, Fondazione Bruno Kessler su dati della Protezione Civile,
+# CC BY-SA 4.0, Zenodo 18637608) per una notte, ritagliata e messa nella release casi.
+on:
+  workflow_dispatch:
+    inputs:
+      inizio: {default: "2024-08-18T22:00"}
+      fine: {default: "2024-08-19T05:00"}
+      nome: {default: "porticello_20240819"}
+permissions:
+  contents: write
+jobs:
+  r:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    env:
+      GH_TOKEN: ${{ github.token }}
+      URL: https://zenodo.org/records/18637608/files/italian-radar-dpc-sri.zarr.tar.zst?download=1
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: sudo apt-get install -y -qq zstd >/dev/null && pip install -q "zarr<3" xarray numpy pyproj
+      - name: Prima passata, solo l'indice (metadati e tempi)
+        run: |
+          mkdir -p z && cd z
+          curl -sL --retry 5 "$URL" | zstd -dc | tar -x --wildcards '*/.z*' '*.zarr/.z*' '*/time/*' '*/x/*' '*/y/*' '*/lat/*' '*/lon/*' 2>&1 | tail -3 || true
+          find . -maxdepth 2 | head -40
+          find . -name .zarray | head -20 | while read f; do echo "== $f"; cat "$f"; echo; done
+      - name: Quali pezzi servono
+        run: |
+          python - <<'P' > pezzi.txt
+          import glob, os, json, numpy as np, xarray as xr
+          r = glob.glob("z/**/*.zarr", recursive=True) or glob.glob("z/*")
+          root = [p for p in r if os.path.exists(os.path.join(p, ".zgroup"))][0]
+          ds = xr.open_zarr(root, consolidated=os.path.exists(os.path.join(root, ".zmetadata")), decode_times=True)
+          t = ds["time"].values
+          i0 = int(np.searchsorted(t, np.datetime64("${{ inputs.inizio }}")))
+          i1 = int(np.searchsorted(t, np.datetime64("${{ inputs.fine }}")))
+          for v in ds.data_vars:
+              za = json.load(open(os.path.join(root, v, ".zarray")))
+              if len(za["shape"]) != 3: continue
+              ct = za["chunks"][0]
+              ny = -(-za["shape"][1] // za["chunks"][1]); nx = -(-za["shape"][2] // za["chunks"][2])
+              sep = za.get("dimension_separator", ".")
+              for c in range(i0 // ct, i1 // ct + 1):
+                  for a in range(ny):
+                      for b in range(nx):
+                          print(f"{os.path.relpath(root, 'z')}/{v}/{c}{sep}{a}{sep}{b}")
+          P
+          wc -l pezzi.txt; head -3 pezzi.txt
+      - name: Seconda passata, solo i pezzi della notte
+        run: |
+          cd z && curl -sL --retry 5 "$URL" | zstd -dc | tar -x -T ../pezzi.txt 2>&1 | tail -3 || true
+          du -sh .
+      - name: Ritaglio
+        run: |
+          python - <<'P'
+          import glob, os, numpy as np, xarray as xr
+          r = glob.glob("z/**/*.zarr", recursive=True) or glob.glob("z/*")
+          root = [p for p in r if os.path.exists(os.path.join(p, ".zgroup"))][0]
+          ds = xr.open_zarr(root, consolidated=os.path.exists(os.path.join(root, ".zmetadata")))
+          print(ds)
+          sel = ds.sel(time=slice("${{ inputs.inizio }}", "${{ inputs.fine }}"))
+          out = {"tempo": np.array([str(x)[:16] for x in sel.time.values])}
+          for c in ds.coords:
+              if c != "time": out[c] = np.asarray(ds[c].values)
+          for v in ds.data_vars:
+              if ds[v].ndim == 3: out[v] = sel[v].values.astype("f4")
+              elif ds[v].ndim == 2: out[v] = ds[v].values
+          out["attributi"] = np.array(str({k: ds.attrs[k] for k in ds.attrs}))
+          np.savez_compressed("radar_${{ inputs.nome }}.npz", **out)
+          print({k: getattr(v, "shape", None) for k, v in out.items()})
+          P
+          gh release view casi >/dev/null 2>&1 || gh release create casi --title "Casi studio" --notes "Estratti per i casi studio" --prerelease
+          gh release upload casi radar_${{ inputs.nome }}.npz --clobber

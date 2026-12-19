@@ -208,12 +208,18 @@ jobs:
           [ -n "$VARIANTE" ] && etichetta="${etichetta}_var-${VARIANTE}"
           python strumenti/wrf_grib.py lavoro/uscite lavoro/grib "$etichetta" "${{ inputs.domini_grib || '2,3' }}" "${{ inputs.avvio_grib || '0' }}" && cp lavoro/grib/resoconto.md lavoro/registri/grib.md
           gh release upload prove-grib lavoro/grib/*.grb2 --clobber || true
+          if [ -f lavoro/variante.txt ] && grep -q "^#! estratti" lavoro/variante.txt; then
+            mkdir -p lavoro/estratti
+            python strumenti/estratti_temporali.py lavoro/uscite "lavoro/estratti/${etichetta}" | tee -a lavoro/registri/estratti.md
+            gh release view casi >/dev/null 2>&1 || gh release create casi --title "Casi studio" --notes "Estratti di WRF per i casi studio (non previsioni)" --prerelease
+            gh release upload casi lavoro/estratti/*.npz --clobber
+          fi
           # 11/12: i lanci fatti con il GITHUB_TOKEN non fanno partire workflow_run, e GitHub salta gli orari:
           # le mappe e l'indice per Shift si chiedono da qui (tutte le aree; quelle già fatte si saltano)
           gh workflow run mappe_previsione.yml --ref main || true
           gh workflow run ultima.yml --ref main || true
       - name: Uscite di WRF
-        if: always() && inputs.analisi == ''
+        if: always() && inputs.analisi == '' && inputs.variante != 'temporali'
         uses: actions/upload-artifact@v4
         with:
           name: wrfout-${{ inputs.area }}-${{ inputs.corsa }}-${{ inputs.inizio }}-${{ inputs.max_dom }}dom-inviluppo-${{ inputs.inviluppo }}

@@ -1,0 +1,6 @@
+#! estratti
+# Caso Porticello 19/8/2024 (19/12): riflettività radar simulata, raffiche massime tra un'uscita e l'altra,
+# uscite ogni 5 minuti sul 333 m e ogni 15 sull'1 km. Fisica come la previsione di ogni giorno (Thompson, niente cumuli).
+physics do_radar_ref = 1
+time_control nwp_diagnostics = 1
+time_control history_interval = 60, 15, 5,

@@ -1,0 +1,54 @@
+dati fissi in /lavoro/geog/WPS_GEOG/; risoluzione del rilievo dei domini fini: copdem+default; partenza ritardata: 3:3
+geogrid: codice 0 in 5 s
+!  Successful completion of geogrid.        !
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+geo_em.d01.nc
+geo_em.d02.nc
+geo_em.d03.nc
+geo_em.d04.nc
+# Costa e uso del suolo da WorldCover
+
+| File | Maglia | Celle coperte | Cambiate in terra | Cambiate in mare | Terra falsa prima → dopo | Mare falso prima → dopo |
+|---|---|---|---|---|---|---|
+| geo_em.d01.nc | 3000 m | – | saltato (maglia larga) | | | |
+| geo_em.d02.nc | 1000 m | 11088 di 11088 | 25 | 223 | 112 → 0 | 15 → 0 |
+| geo_em.d03.nc | 333 m | 11583 di 11583 | 30 | 650 | 525 → 0 | 21 → 0 |
+| geo_em.d04.nc | 111 m | 9720 di 9720 | 0 | 1635 | 1566 → 0 | 0 → 0 |
+
+Terra falsa: celle segnate terra con il centro in mare vero a più di mezza maglia dalla costa (la prova di Fable chiede 0 dopo). Mare falso: il contrario.
+metgrid: codice 0 in 3 s
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+Note: The following floating-point exceptions are signalling: IEEE_OVERFLOW_FLAG
+met_em.d01.2024-08-18_21:00:00.nc
+met_em.d01.2024-08-19_00:00:00.nc
+met_em.d01.2024-08-19_03:00:00.nc
+met_em.d02.2024-08-18_21:00:00.nc
+met_em.d02.2024-08-19_00:00:00.nc
+met_em.d02.2024-08-19_03:00:00.nc
+met_em.d03.2024-08-19_00:00:00.nc
+met_em.d03.2024-08-19_03:00:00.nc
+met_em.d04.2024-08-19_00:00:00.nc
+met_em.d04.2024-08-19_03:00:00.nc
+livelli di metgrid: 14
+variante: &physics mp_physics = 8, 8, 8, 8,
+variante: &physics do_radar_ref = 1
+variante: &time_control nwp_diagnostics = 1
+/lavoro/repo/strumenti/catena.sh: line 49: ulimit: stack size: cannot modify limit: Operation not permitted
+processori: 4
+ulimit -s non cambiato
+real: codice 0 in 6 s
+d04 2024-08-19_00:00:00 Timing for loop #    1 =          1 s.
+d01 2024-08-19_03:00:00 real_em: SUCCESS COMPLETE REAL_EM INIT
+variante: &time_control end_hour = 03, 03, 02, 02,
+variante: &time_control end_minute = 00, 00, 30, 30,
+wrf: codice 1 in 2008 s
+Timing for main: time 2024-08-19_00:00:19 on domain   4:    0.50784 elapsed seconds
+Timing for main: time 2024-08-19_00:00:19 on domain   3:    2.50352 elapsed seconds
+Timing for main: time 2024-08-19_00:00:20 on domain   4:    0.53701 elapsed seconds
+Timing for main: time 2024-08-19_00:00:20 on domain   4:    0.49343 elapsed seconds
+84512563 wrfout_d01_2024-08-18_21_00_00
+304834125 wrfout_d02_2024-08-18_21_00_00
+15177740 wrfout_d03_2024-08-19_00_00_00
+11912787 wrfout_d04_2024-08-19_00_00_00
+wrf non è riuscito
+fine: 2041 s

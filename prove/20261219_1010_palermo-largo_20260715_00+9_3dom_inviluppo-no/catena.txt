@@ -1,0 +1,63 @@
+dati fissi in /lavoro/geog/WPS_GEOG/; risoluzione del rilievo dei domini fini: copdem+default; partenza ritardata: 3:3
+geogrid: codice 0 in 3 s
+!  Successful completion of geogrid.        !
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+geo_em.d01.nc
+geo_em.d02.nc
+geo_em.d03.nc
+# Costa e uso del suolo da WorldCover
+
+| File | Maglia | Celle coperte | Cambiate in terra | Cambiate in mare | Terra falsa prima → dopo | Mare falso prima → dopo |
+|---|---|---|---|---|---|---|
+| geo_em.d01.nc | 3000 m | – | saltato (maglia larga) | | | |
+| geo_em.d02.nc | 1000 m | 11088 di 11088 | 25 | 223 | 112 → 0 | 15 → 0 |
+| geo_em.d03.nc | 333 m | 11583 di 11583 | 4 | 598 | 494 → 0 | 0 → 0 |
+
+Terra falsa: celle segnate terra con il centro in mare vero a più di mezza maglia dalla costa (la prova di Fable chiede 0 dopo). Mare falso: il contrario.
+metgrid: codice 0 in 2 s
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+Note: The following floating-point exceptions are signalling: IEEE_OVERFLOW_FLAG
+met_em.d01.2026-07-15_09:00:00.nc
+met_em.d01.2026-07-15_12:00:00.nc
+met_em.d01.2026-07-15_15:00:00.nc
+met_em.d01.2026-07-15_18:00:00.nc
+met_em.d02.2026-07-15_09:00:00.nc
+met_em.d02.2026-07-15_12:00:00.nc
+met_em.d02.2026-07-15_15:00:00.nc
+met_em.d02.2026-07-15_18:00:00.nc
+met_em.d03.2026-07-15_12:00:00.nc
+met_em.d03.2026-07-15_15:00:00.nc
+met_em.d03.2026-07-15_18:00:00.nc
+INFO - 2026-12-19T07:57:51Z - Selected dataset version: "202411"
+INFO - 2026-12-19T07:57:51Z - Selected dataset part: "default"
+niente da cmems_SST_MED_SST_L4_NRT_OBSERVATIONS_010_004_c_V2 : cmems_SST_MED_SST_L4_NRT_OBSERVATIONS_010_004_c_V2 Please check that the dataset exists and the input datasetID is correct.
+niente da cmems_SST_MED_SST_L4_NRT_OBSERVATIONS_010_004_a_V2 : cmems_SST_MED_SST_L4_NRT_OBSERVATIONS_010_004_a_V2 Please check that the dataset exists and the input datasetID is correct.
+mare da cmems_SST_MED_SST_L4_REP_OBSERVATIONS_010_021 2026-07-14
+met_em.d01.2026-07-15_09:00:00.nc: 8192/8298 celle di mare, scarto medio +0.55 K, max 5.88 K
+met_em.d01.2026-07-15_12:00:00.nc: 8192/8298 celle di mare, scarto medio +0.11 K, max 8.75 K
+met_em.d01.2026-07-15_15:00:00.nc: 8192/8298 celle di mare, scarto medio -0.45 K, max 6.92 K
+met_em.d01.2026-07-15_18:00:00.nc: 8192/8298 celle di mare, scarto medio -0.46 K, max 3.22 K
+met_em.d02.2026-07-15_09:00:00.nc: 4585/5134 celle di mare, scarto medio +0.30 K, max 5.05 K
+met_em.d02.2026-07-15_12:00:00.nc: 4585/5134 celle di mare, scarto medio -0.16 K, max 6.62 K
+met_em.d02.2026-07-15_15:00:00.nc: 4585/5134 celle di mare, scarto medio -0.57 K, max 5.47 K
+met_em.d02.2026-07-15_18:00:00.nc: 4585/5134 celle di mare, scarto medio -0.39 K, max 1.46 K
+met_em.d03.2026-07-15_12:00:00.nc: 5825/7837 celle di mare, scarto medio +0.10 K, max 5.14 K
+met_em.d03.2026-07-15_15:00:00.nc: 5825/7837 celle di mare, scarto medio -0.47 K, max 4.37 K
+met_em.d03.2026-07-15_18:00:00.nc: 5825/7837 celle di mare, scarto medio -0.45 K, max 1.23 K
+livelli di metgrid: 15
+variante: &physics sst_skin = 1
+processori: 4
+ulimit -s non cambiato
+/lavoro/repo/strumenti/catena.sh: line 49: ulimit: stack size: cannot modify limit: Operation not permitted
+real: codice 0 in 3 s
+d03 2026-07-15_12:00:00 Timing for loop #    1 =          1 s.
+d01 2026-07-15_18:00:00 real_em: SUCCESS COMPLETE REAL_EM INIT
+wrf: codice 0 in 7935 s
+Timing for Writing wrfout_d02_2026-07-15_16:00:00 for domain        2:    0.67363 elapsed seconds
+Timing for main: time 2026-07-15_16:00:00 on domain   1:    9.46950 elapsed seconds
+Timing for Writing wrfout_d01_2026-07-15_16:00:00 for domain        1:    0.66212 elapsed seconds
+d01 2026-07-15_16:00:00 wrf: SUCCESS COMPLETE WRF
+176098580 wrfout_d01_2026-07-15_09_00_00
+691782346 wrfout_d02_2026-07-15_09_00_00
+382874940 wrfout_d03_2026-07-15_12_00_00
+fine: 7981 s

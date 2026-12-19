@@ -1,0 +1,7 @@
+#! estratti
+#! mare
+# Caso Porticello 19/8/2024 con il mare da satellite (Copernicus L4 del giorno prima) e la pelle del mare (19/12).
+physics do_radar_ref = 1
+physics sst_skin = 1
+time_control nwp_diagnostics = 1
+time_control history_interval = 60, 15, 5,

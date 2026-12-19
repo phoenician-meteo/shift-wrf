@@ -219,7 +219,7 @@ jobs:
           gh workflow run mappe_previsione.yml --ref main || true
           gh workflow run ultima.yml --ref main || true
       - name: Uscite di WRF
-        if: always() && inputs.analisi == '' && inputs.variante != 'temporali'
+        if: always() && inputs.analisi == '' && !startsWith(inputs.variante, 'temporali')
         uses: actions/upload-artifact@v4
         with:
           name: wrfout-${{ inputs.area }}-${{ inputs.corsa }}-${{ inputs.inizio }}-${{ inputs.max_dom }}dom-inviluppo-${{ inputs.inviluppo }}

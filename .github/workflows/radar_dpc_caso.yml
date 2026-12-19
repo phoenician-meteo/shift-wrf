@@ -1,18 +1,21 @@
 name: Radar DPC per un caso studio
 # 19/12: la pioggia del radar nazionale (IT-DPC-SRI, Fondazione Bruno Kessler su dati della Protezione Civile,
 # CC BY-SA 4.0, Zenodo 18637608) per una notte, ritagliata e messa nella release casi.
+# Un solo passaggio sull'archivio da 50 GB (~4,5 ore): RR ha un pezzo per istante (RR/<t>.0.0); si estraggono
+# i metadati, i tempi e una finestra di istanti attorno alla stima (dalla fine, a 5 minuti), poi si sceglie.
 on:
   workflow_dispatch:
     inputs:
       inizio: {default: "2024-08-18T22:00"}
       fine: {default: "2024-08-19T05:00"}
       nome: {default: "porticello_20240819"}
+      finestra: {default: "6000"}
 permissions:
   contents: write
 jobs:
   r:
     runs-on: ubuntu-latest
-    timeout-minutes: 350
+    timeout-minutes: 355
     env:
       GH_TOKEN: ${{ github.token }}
       URL: https://zenodo.org/records/18637608/files/italian-radar-dpc-sri.zarr.tar.zst?download=1
@@ -20,57 +23,52 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: "3.12"}
-      - run: sudo apt-get install -y -qq zstd >/dev/null && pip install -q "zarr<3" xarray numpy pyproj
-      - name: Prima passata, solo l'indice (metadati e tempi)
-        run: |
-          mkdir -p z && cd z
-          curl -sL --retry 5 "$URL" | zstd -dc | tar -x --wildcards '*/.z*' '*.zarr/.z*' '*/time/*' '*/x/*' '*/y/*' '*/lat/*' '*/lon/*' 2>&1 | tail -3 || true
-          find . -maxdepth 2 | head -40
-          find . -name .zarray | head -20 | while read f; do echo "== $f"; cat "$f"; echo; done
-      - name: Quali pezzi servono
+      - run: sudo apt-get install -y -qq zstd >/dev/null && pip install -q "zarr<3" "numcodecs<0.16" numpy
+      - name: Un passaggio sull'archivio
         run: |
           python - <<'P' > pezzi.txt
-          import glob, os, json, numpy as np, xarray as xr
-          r = glob.glob("z/**/*.zarr", recursive=True) or glob.glob("z/*")
-          root = [p for p in r if os.path.exists(os.path.join(p, ".zgroup"))][0]
-          ds = xr.open_zarr(root, consolidated=os.path.exists(os.path.join(root, ".zmetadata")), decode_times=True)
-          t = ds["time"].values
-          i0 = int(np.searchsorted(t, np.datetime64("${{ inputs.inizio }}")))
-          i1 = int(np.searchsorted(t, np.datetime64("${{ inputs.fine }}")))
-          for v in ds.data_vars:
-              za = json.load(open(os.path.join(root, v, ".zarray")))
-              if len(za["shape"]) != 3: continue
-              ct = za["chunks"][0]
-              ny = -(-za["shape"][1] // za["chunks"][1]); nx = -(-za["shape"][2] // za["chunks"][2])
-              sep = za.get("dimension_separator", ".")
-              for c in range(i0 // ct, i1 // ct + 1):
-                  for a in range(ny):
-                      for b in range(nx):
-                          print(f"{os.path.relpath(root, 'z')}/{v}/{c}{sep}{a}{sep}{b}")
+          import datetime as dt
+          N = 1039785
+          fine = dt.datetime(2026, 1, 1)
+          t0 = dt.datetime.fromisoformat("${{ inputs.inizio }}"); t1 = dt.datetime.fromisoformat("${{ inputs.fine }}")
+          i0 = N - int((fine - t0).total_seconds() // 300); i1 = N - int((fine - t1).total_seconds() // 300)
+          w = int("${{ inputs.finestra }}")
+          for i in range(max(0, i0 - w), min(N, i1 + w // 4)):
+              print(f"italian-radar-dpc-sri.zarr/RR/{i}.0.0")
+          for p in ("time/0", "x/0", "y/0", "lat/0.0", "lon/0.0", "missing_times/0", "crs/0"):
+              print(f"italian-radar-dpc-sri.zarr/{p}")
+          for v in ("", "RR/", "time/", "x/", "y/", "lat/", "lon/", "crs/", "missing_times/"):
+              for m in (".zarray", ".zattrs", ".zgroup", ".zmetadata"):
+                  print(f"italian-radar-dpc-sri.zarr/{v}{m}")
           P
-          wc -l pezzi.txt; head -3 pezzi.txt
-      - name: Seconda passata, solo i pezzi della notte
-        run: |
-          cd z && curl -sL --retry 5 "$URL" | zstd -dc | tar -x -T ../pezzi.txt 2>&1 | tail -3 || true
-          du -sh .
+          wc -l pezzi.txt; mkdir -p z && cd z
+          curl -sL --retry 5 "$URL" | zstd -dc | tar -x -T ../pezzi.txt 2>&1 | grep -v "Not found in archive" | tail -3 || true
+          ls italian-radar-dpc-sri.zarr; ls italian-radar-dpc-sri.zarr/RR | wc -l; du -sh .
       - name: Ritaglio
         run: |
           python - <<'P'
-          import glob, os, numpy as np, xarray as xr
-          r = glob.glob("z/**/*.zarr", recursive=True) or glob.glob("z/*")
-          root = [p for p in r if os.path.exists(os.path.join(p, ".zgroup"))][0]
-          ds = xr.open_zarr(root, consolidated=os.path.exists(os.path.join(root, ".zmetadata")))
-          print(ds)
-          sel = ds.sel(time=slice("${{ inputs.inizio }}", "${{ inputs.fine }}"))
-          out = {"tempo": np.array([str(x)[:16] for x in sel.time.values])}
-          for c in ds.coords:
-              if c != "time": out[c] = np.asarray(ds[c].values)
-          for v in ds.data_vars:
-              if ds[v].ndim == 3: out[v] = sel[v].values.astype("f4")
-              elif ds[v].ndim == 2: out[v] = ds[v].values
-          out["attributi"] = np.array(str({k: ds.attrs[k] for k in ds.attrs}))
-          np.savez_compressed("radar_${{ inputs.nome }}.npz", **out)
-          print({k: getattr(v, "shape", None) for k, v in out.items()})
+          import json, os, numpy as np, zarr
+          g = zarr.open_group("z/italian-radar-dpc-sri.zarr", mode="r")
+          ta = json.load(open("z/italian-radar-dpc-sri.zarr/time/.zattrs"))
+          print("tempo:", ta)
+          t = g["time"][:]
+          un = ta.get("units", "")
+          base = np.datetime64(un.split("since")[1].strip().replace(" ", "T")[:19]) if "since" in un else None
+          q = {"seconds": "s", "minutes": "m", "hours": "h", "days": "D"}[un.split()[0]] if base is not None else None
+          tt = base + t.astype(f"timedelta64[{q}]") if base is not None else t.astype("datetime64[ns]")
+          sel = np.where((tt >= np.datetime64("${{ inputs.inizio }}")) & (tt <= np.datetime64("${{ inputs.fine }}")))[0]
+          have = {int(n.split(".")[0]) for n in os.listdir("z/italian-radar-dpc-sri.zarr/RR") if n[0].isdigit()}
+          print("istanti voluti", len(sel), sel[:1], sel[-1:], "presi", len([i for i in sel if i in have]))
+          ok = [i for i in sel if i in have]
+          if not ok: raise SystemExit("la finestra non contiene la notte: allarga 'finestra'")
+          lat = g["lat"][:]; lon = g["lon"][:]
+          m = (lat > 37.6) & (lat < 38.6) & (lon > 12.6) & (lon < 14.4)
+          jj, ii = np.where(m); j0, j1, i0, i1 = jj.min(), jj.max() + 1, ii.min(), ii.max() + 1
+          rr = np.stack([g["RR"][i, j0:j1, i0:i1] for i in ok]).astype("f4")
+          np.savez_compressed("radar_${{ inputs.nome }}.npz", tempo=np.array([str(x)[:16] for x in tt[ok]]),
+                              pioggia=rr, lat=lat[j0:j1, i0:i1], lon=lon[j0:j1, i0:i1],
+                              attributi=np.array(json.dumps(json.load(open("z/italian-radar-dpc-sri.zarr/RR/.zattrs")) if os.path.exists("z/italian-radar-dpc-sri.zarr/RR/.zattrs") else {})))
+          print("salvato", rr.shape, np.nanmax(rr))
           P
           gh release view casi >/dev/null 2>&1 || gh release create casi --title "Casi studio" --notes "Estratti per i casi studio" --prerelease
           gh release upload casi radar_${{ inputs.nome }}.npz --clobber

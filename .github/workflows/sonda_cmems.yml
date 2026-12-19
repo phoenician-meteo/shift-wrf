@@ -17,10 +17,11 @@ jobs:
                   for d in p.datasets:
                       for v in d.versions:
                           for part in v.parts:
+                              print(d.dataset_id, v.label)
                               for s in part.services:
-                                  if s.service_name.value == "arco-geo-series":
-                                      for var in s.variables:
-                                          if var.short_name == "analysed_sst":
-                                              tc = [co for co in var.coordinates if co.coordinate_id == "time"][0]
-                                              print(d.dataset_id, v.label, "tempo", tc.minimum_value, tc.maximum_value)
+                                  for var in s.variables:
+                                      if var.short_name == "analysed_sst":
+                                          tc = [co for co in var.coordinates if co.coordinate_id == "time"]
+                                          if tc: print("   ", str(s.service_name), "tempo", tc[0].minimum_value, tc[0].maximum_value)
+                                          break
           P

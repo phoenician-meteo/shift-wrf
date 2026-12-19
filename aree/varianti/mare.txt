@@ -1,0 +1,4 @@
+#! mare
+# Temperatura del mare da satellite, Copernicus Marine (Mediterraneo L4, ~1 km), al posto di quella di ECMWF;
+# più il riscaldamento diurno della pelle del mare (sst_skin). 19/12.
+physics sst_skin = 1

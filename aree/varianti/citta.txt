@@ -1,0 +1,7 @@
+# Modulo urbano a una strada (SLUCM) su tutte le città dei domini (19/12).
+# Le città vengono da WorldCover a 10 m (classe "costruito") sui domini a 1 km e 333 m, già fatto da costa.py.
+# SLUCM non va con RUC: suolo Noah-MP (confronto giusto: la variante suolo_noahmp).
+# Calore umano: profilo giornaliero di WRF (URBPARM.TBL, ~20-90 W/m2 secondo la densità).
+physics sf_surface_physics = 4, 4, 4,
+physics num_soil_layers = 4
+physics sf_urban_physics = 1, 1, 1,

@@ -1,0 +1,4 @@
+# Solo lo schema del suolo Noah-MP al posto di RUC (19/12): serve da gemello per separare
+# l'effetto della città da quello del cambio di suolo.
+physics sf_surface_physics = 4, 4, 4,
+physics num_soil_layers = 4

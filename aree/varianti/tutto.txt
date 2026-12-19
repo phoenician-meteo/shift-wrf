@@ -1,0 +1,9 @@
+#! mare
+# Tutte le leve insieme (ombre, mare, città). 19/12.
+physics slope_rad = 0, 1, 1,
+physics topo_shading = 0, 1, 1,
+physics shadlen = 25000.,
+physics sst_skin = 1
+physics sf_surface_physics = 4, 4, 4,
+physics num_soil_layers = 4
+physics sf_urban_physics = 1, 1, 1,

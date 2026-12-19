@@ -1,0 +1,27 @@
+name: Verifica contro le stazioni
+# 19/12 (punto 5): il vento dei GRIB di prove-grib contro i METAR degli aeroporti (IEM).
+on:
+  workflow_dispatch:
+    inputs:
+      schema:
+        description: "Nomi dei GRIB da confrontare (glob su prove-grib, separati da spazi)"
+        default: "kothon_golfo_20261213_*.grb2"
+permissions:
+  contents: read
+jobs:
+  v:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q eccodes numpy
+      - run: |
+          mkdir -p g
+          for p in ${{ inputs.schema }}; do gh release download prove-grib -p "$p" -D g --clobber || true; done
+          ls g
+          python strumenti/verifica_stazioni.py verifica.md g/*.grb2
+          cat verifica.md >> "$GITHUB_STEP_SUMMARY"

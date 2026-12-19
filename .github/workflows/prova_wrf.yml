@@ -82,6 +82,8 @@ jobs:
       IMMAGINE: ghcr.io/giu-cloud/shift-wrf:wrf-4.8.1
       MACCHINA: ${{ inputs.macchina || 'github' }}
       VARIANTE: ${{ inputs.variante }}
+      CMEMS_USER: ${{ secrets.CMEMS_USER }}
+      CMEMS_PASS: ${{ secrets.CMEMS_PASS }}
       HCLOUD_TOKEN: ${{ secrets.HCLOUD_TOKEN }}
     steps:
       - uses: actions/checkout@v4
@@ -179,6 +181,11 @@ jobs:
               python strumenti/inviluppo.py lavoro/wps/geo_em.d02.nc "lavoro/copdem_${AREA_DATI}.npz" $RIQ_INV || exit 1; su
             fi
             fase metgrid || exit 1
+            if [ -f lavoro/variante.txt ] && grep -q "^#! mare" lavoro/variante.txt; then
+              giu; sudo chown -R "$(id -u):$(id -g)" lavoro
+              pip install -q copernicusmarine netCDF4 scipy >/dev/null
+              python strumenti/mare_cmems.py lavoro/wps "$CORSA" | tee lavoro/registri/mare.md || exit 1; su
+            fi
             fase wrf || { giu; exit 1; }
             giu
             if [ "$MACCHINA" != github ]; then m=$(( ($(date +%s) - inizio_noleggio) / 60 )); echo "noleggio $MACCHINA: $m minuti fino alla fine di WRF"; fi

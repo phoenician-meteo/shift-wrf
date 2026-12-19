@@ -163,8 +163,9 @@ def archivia_corsa(corsa, uscita, fonte="auto", ris="0p1", passi=None):
                 print(f"{corsa}: niente neve (sd o sde) in questa corsa: WRF partirà senza neve", flush=True)
             if passo == passi[0]:
                 print(f"{corsa}: superficie {sorted(sfc)}; suolo {len(sol)} campi", flush=True)
-            if passo == 0 and "z" not in sfc:
-                mancano.add("z")
+            # 19/12: nelle corse del 2024 la quota del terreno (z al suolo) non c'è; è costante, si prende da una corsa
+            # recente alla stessa risoluzione e si mette con la data di questa corsa
+            z_altrove = passo == 0 and "z" not in sfc
             livelli = {}
             for v in pl:
                 livelli.setdefault(v.get("param"), set()).add(v.get("levelist"))
@@ -183,6 +184,19 @@ def archivia_corsa(corsa, uscita, fonte="auto", ris="0p1", passi=None):
             scaricati += sum(len(p) for p in pezzi)
             for r in calcolo.map(_ritaglia, pezzi, chunksize=4):
                 fo.write(r)
+            if z_altrove:
+                import eccodes as ec
+                rif = "20250601" if ris != "0p1" else "20261201"
+                tz = None if ris != "0p1" else "sfc"
+                b2 = f"{GOOGLE}/{rif}/00z/ifs/{ris}/oper"
+                ind = leggi_indice(f"{b2}/{nome_file(rif, '00', 0, tz, 'index')}")
+                vz = [v for v in ind if v.get("param") == "z" and v.get("levtype") == "sfc"][0]
+                buf = _ritaglia(prendi(f"{b2}/{nome_file(rif, '00', 0, tz, 'grib2')}", int(vz["_offset"]),
+                                       int(vz["_offset"]) + int(vz["_length"]) - 1))
+                h = ec.codes_new_from_message(buf)
+                ec.codes_set(h, "dataDate", int(data)); ec.codes_set(h, "dataTime", int(ora) * 100)
+                fo.write(ec.codes_get_message(h)); ec.codes_release(h)
+                print(f"{corsa}: quota del terreno (z) presa dalla corsa {rif} 00z", flush=True)
             campi_per_passo[passo] = len(pezzi)
             print(f"{corsa} passo {passo:>2}: {len(pezzi)} campi, "
                   f"{scaricati / 1e9:.2f} GB scaricati, {time.time() - t0:.0f} s", flush=True)

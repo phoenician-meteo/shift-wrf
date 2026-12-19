@@ -25,7 +25,7 @@ lat = np.concatenate([Dataset(f)["XLAT_M"][0].ravel() for f in files[:1]])
 lon = np.concatenate([Dataset(f)["XLONG_M"][0].ravel() for f in files[:1]])
 s, n, w, e = lat.min() - .2, lat.max() + .2, lon.min() - .2, lon.max() + .2
 
-CANDIDATI = ["cmems_SST_MED_SST_L4_NRT_OBSERVATIONS_010_004_c_V2", "cmems_SST_MED_SST_L4_NRT_OBSERVATIONS_010_004_a_V2",
+CANDIDATI = ["SST_MED_SST_L4_NRT_OBSERVATIONS_010_004_c_V2", "SST_MED_SST_L4_NRT_OBSERVATIONS_010_004_a_V2",
              "cmems_SST_MED_SST_L4_REP_OBSERVATIONS_010_021"]
 ds = None
 for cid in CANDIDATI:

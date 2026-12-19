@@ -184,7 +184,7 @@ jobs:
             if [ -f lavoro/variante.txt ] && grep -q "^#! mare" lavoro/variante.txt; then
               giu; sudo chown -R "$(id -u):$(id -g)" lavoro
               pip install -q copernicusmarine netCDF4 scipy >/dev/null
-              python strumenti/mare_cmems.py lavoro/wps "$CORSA" | tee lavoro/registri/mare.md || exit 1; su
+              python strumenti/mare_cmems.py lavoro/wps "$CORSA" > lavoro/registri/mare.md 2>&1; ok=$?; cat lavoro/registri/mare.md; [ $ok = 0 ] || exit 1; su
             fi
             fase wrf || { giu; exit 1; }
             giu

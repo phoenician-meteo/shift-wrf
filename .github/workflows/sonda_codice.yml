@@ -1,14 +1,10 @@
 name: Sonda nel codice di WRF
 on:
   workflow_dispatch:
-    inputs:
-      cerca:
-        default: "isftcflx"
 jobs:
   s:
     runs-on: ubuntu-latest
     steps:
       - run: |
-          git clone -q --depth 1 --branch v4.7.1 https://github.com/wrf-model/WRF w 2>/dev/null || git clone -q --depth 1 https://github.com/wrf-model/WRF w
-          cd w && git log -1 --format=%d
-          grep -rn -i "${{ inputs.cerca }}" phys/ --include=*mynn* | grep -v "^\s*!" | head -60
+          git clone -q --depth 1 --branch v4.7.1 https://github.com/wrf-model/WRF w
+          sed -n '30,50p;185,200p;625,700p' w/phys/module_sf_mynn.F

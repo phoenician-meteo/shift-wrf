@@ -1,0 +1,10 @@
+#! estratti
+# Caso Porticello (20/12, Giano: "il trampolino di Monte Catalfano"): quarto dominio a 111 m su Monte Catalfano,
+# Porticello, Sant'Elia e Capo Zafferano (area porticello111). Uscite ogni 2 minuti sul 111 m, radiazione ogni minuto.
+# Il 333 m e il 111 m partono alle 00 UTC e finiscono alle 02:30 UTC (04:30 locali): solo la finestra dell'evento.
+# Valida SOLO per corsa 20240818_12, inizio 9, ore 6, tardi 3:3 (fine dei bordi alle 03 UTC del 19).
+physics mp_physics = 8, 8, 8, 8,
+physics do_radar_ref = 1
+time_control nwp_diagnostics = 1
+time_control end_hour = 03, 03, 02, 02,
+time_control end_minute = 00, 00, 30, 30,

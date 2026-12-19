@@ -54,7 +54,7 @@ def cape(t, p, q, z):
     return np.sum(np.where(sopra & satura & (b > 0), b * dz, 0), axis=0)
 
 ent, usc = sys.argv[1], sys.argv[2]
-for dom in ("d01", "d02", "d03"):
+for dom in ("d01", "d02", "d03", "d04"):
     files = sorted(glob.glob(os.path.join(ent, f"wrfout_{dom}_*")))
     if not files:
         continue

@@ -1,0 +1,37 @@
+name: Sonda Porticello 19/8/2024
+on: workflow_dispatch
+jobs:
+  s:
+    runs-on: ubuntu-latest
+    env:
+      CMEMS_USER: ${{ secrets.CMEMS_USER }}
+      CMEMS_PASS: ${{ secrets.CMEMS_PASS }}
+    steps:
+      - run: |
+          pip install -q copernicusmarine numpy
+          python - <<'P'
+          import copernicusmarine as cm, numpy as np, os
+          kw = dict(username=os.environ["CMEMS_USER"], password=os.environ["CMEMS_PASS"])
+          # radar Sentinel-1 (SAR) e scatterometri, 18-20 agosto 2024, attorno a Porticello (38.09 N, 13.53 E)
+          box = dict(minimum_latitude=37.8, maximum_latitude=38.5, minimum_longitude=13.0, maximum_longitude=14.1,
+                     start_datetime="2024-08-18T00:00:00", end_datetime="2024-08-20T23:59:59")
+          ids = [f"cmems_obs-wind_med_phy_nrt_l3-s1a-sar-{o}-0.01deg_P1D-i" for o in ("asc", "desc")]
+          ids += [f"cmems_obs-wind_glo_phy_my_l3-metop{s}-ascat-{o}-0.125deg_P1D-i" for s in ("b", "c") for o in ("asc", "des")]
+          ids += [f"cmems_obs-wind_glo_phy_nrt_l3-metop{s}-ascat-{o}-0.125deg_P1D-i" for s in ("b", "c") for o in ("asc", "des")]
+          for i in ids:
+              try:
+                  ds = cm.open_dataset(dataset_id=i, **box, **kw)
+              except Exception as e:
+                  print(i, "-> niente:", str(e)[:100]); continue
+              v = [x for x in ds.data_vars if "wind_speed" in x or x in ("wind_speed",)]
+              print(i, list(ds.data_vars)[:8])
+              for t in range(ds.sizes.get("time", 0)):
+                  sp = ds["wind_speed"].isel(time=t).values
+                  n = np.isfinite(sp).sum()
+                  if n:
+                      mt = ds["measurement_time"].isel(time=t).values if "measurement_time" in ds else None
+                      tt = str(np.nanmin(mt))[:19] if mt is not None and np.isfinite(mt.astype("float")).any() else str(ds.time.values[t])[:10]
+                      print("   ", str(ds.time.values[t])[:10], "ora", tt, "celle", n, "vento max", round(float(np.nanmax(sp))*1.944,1), "kn, medio", round(float(np.nanmean(sp))*1.944,1))
+          P
+          echo "== METAR Punta Raisi 18-19/8/2024 (UTC)"
+          curl -s "https://mesonet.agron.iastate.edu/cgi-bin/request/asos.py?station=LICJ&data=sknt&data=drct&data=gust&data=wxcodes&data=metar&tz=Etc/UTC&format=onlycomma&year1=2024&month1=8&day1=18&year2=2024&month2=8&day2=20" | awk -F, '$2>="2024-08-18 22" && $2<="2024-08-19 06"'

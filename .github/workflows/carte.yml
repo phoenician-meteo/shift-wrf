@@ -1,0 +1,89 @@
+name: Carte nautiche per Shift
+
+# Fondali (EMODnet DTM, CC BY 4.0) e segnalamenti, traghetti, schemi di traffico e zone
+# (OpenStreetMap/OpenSeaMap, ODbL) in tessere 1°x1° del Mediterraneo, per Map → Nautical chart di Shift.
+# Release: carte-fondali (f_*.shb.gz, fondali.json, mare_1min.npz) e carte-segni (s_*.json.gz, segni.json).
+# Richiesta K2.S della chat Carte nautiche (20/12/2026). Codice in carte/.
+
+on:
+  workflow_dispatch:
+    inputs:
+      cosa:
+        description: "fondali, segni o tutto"
+        default: "tutto"
+  schedule:
+    - cron: "17 3 3 * *"   # segnalamenti: una volta al mese
+
+permissions:
+  contents: write
+
+jobs:
+  fondali:
+    if: github.event_name == 'workflow_dispatch' && (inputs.cosa == 'fondali' || inputs.cosa == 'tutto')
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install numpy tifffile scikit-image
+      - name: Tessere dei fondali
+        run: python carte/fondali_tutte.py uscita
+      - name: Release carte-fondali
+        run: |
+          gh release view carte-fondali >/dev/null 2>&1 || gh release create carte-fondali --title "Carte: fondali (EMODnet)" --notes "Fondali del Mediterraneo in tessere 1°x1° per Shift. Dati EMODnet Bathymetry DTM, CC BY 4.0."
+          cd uscita
+          ls f_*.shb.gz | xargs -n 40 gh release upload carte-fondali --clobber
+          gh release upload carte-fondali fondali.json mare_1min.npz --clobber
+          { echo "## Fondali"; echo "$(ls f_*.shb.gz | wc -l) tessere, $(du -ch f_*.shb.gz | tail -1)"; } >> "$GITHUB_STEP_SUMMARY"
+
+  segni:
+    needs: fondali
+    if: always() && (github.event_name == 'schedule' || inputs.cosa == 'segni' || inputs.cosa == 'tutto')
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: |
+          sudo apt-get update -q && sudo apt-get install -y -q osmium-tool
+          pip install numpy osmium
+      - name: Estratti OSM dei paesi del Mediterraneo, filtrati
+        run: |
+          mkdir -p osm && cd osm
+          for r in europe/italy europe/malta europe/monaco europe/croatia europe/slovenia europe/bosnia-herzegovina \
+                   europe/montenegro europe/albania europe/greece europe/cyprus europe/turkey europe/spain \
+                   europe/france/provence-alpes-cote-d-azur europe/france/languedoc-roussillon europe/france/corse \
+                   africa/morocco africa/algeria africa/tunisia africa/libya africa/egypt \
+                   asia/israel-and-palestine asia/lebanon asia/syria; do
+            n=$(basename $r)
+            for prova in 1 2 3; do
+              curl -sfL -o big.pbf "https://download.geofabrik.de/$r-latest.osm.pbf" && break
+              sleep 30
+            done
+            [ -s big.pbf ] || { echo "manca $r"; continue; }
+            osmium tags-filter big.pbf nwr/seamark:type w/route=ferry r/route=ferry \
+              nwr/military=danger_area,range nwr/boundary=protected_area nwr/leisure=nature_reserve \
+              -o "f_$n.pbf" --overwrite
+            ls -l big.pbf "f_$n.pbf"; rm -f big.pbf
+          done
+          osmium merge f_*.pbf -o med.pbf --overwrite
+          ls -l med.pbf
+      - name: Tessere dei segnalamenti
+        run: |
+          gh release download carte-fondali -p mare_1min.npz -D .
+          python carte/segni.py osm/med.pbf mare_1min.npz uscita "$(date -u +%F)"
+      - name: Release carte-segni
+        run: |
+          gh release view carte-segni >/dev/null 2>&1 || gh release create carte-segni --title "Carte: segnalamenti (OpenStreetMap)" --notes "Segnalamenti, traghetti, schemi di traffico e zone del Mediterraneo in tessere 1°x1° per Shift. © OpenStreetMap contributors, ODbL."
+          cd uscita
+          ls s_*.json.gz | xargs -n 40 gh release upload carte-segni --clobber
+          gh release upload carte-segni segni.json --clobber
+          { echo "## Segnalamenti"; echo "$(ls s_*.json.gz | wc -l) tessere, $(du -ch s_*.json.gz | tail -1)"; } >> "$GITHUB_STEP_SUMMARY"

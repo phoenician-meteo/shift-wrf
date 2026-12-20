@@ -93,6 +93,8 @@ const BASE = "https://raw.githubusercontent.com/Phoenician-Meteo/shift-wrf/previ
 // dal più largo al più fine: il più fine si disegna sopra, gli altri restano intorno (Giano, 10/12)
 const LIVELLI = [
   { k: "tirreno-sud", nome: "Phoenician 3 km", corto: "3 km", colore: "#9cc3df" },
+  // 20/12 (Giano): il 1 km largo sulla Sicilia nord-occidentale, in prova accanto a Kothon
+  { k: "sicilia-largo", nome: "Phoenician 1 km largo", corto: "1 km largo", colore: "#b9d47a" },
   { k: "golfo-palermo", nome: "Phoenician 1 km", corto: "1 km", colore: "#7fbf8f" },
   { k: "kothon-golfo", nome: "Kothon 333 m", corto: "333 m", colore: "#e8b04f" },
 ];
@@ -124,7 +126,8 @@ const fmtCorsa = c => { const d = new Date(c); return d.toLocaleString("it-IT", 
 
 let stile = "particelle";
 let T0 = null, T1 = null, giroT = null, ultimoT = 0, tempi = [], t = null, ecmwf = false, raffica = false, sel = null, giro = null, vel = 0;
-for (const l of LIVELLI) Object.assign(l, { on: l.k === "kothon-golfo", indice: null, cartella: "", corse: [], passo: 3600e3, mappa: new Map() });
+const AREA_Q = new URLSearchParams(location.search).get("area");
+for (const l of LIVELLI) Object.assign(l, { on: l.k === (AREA_Q === "sicilia-largo" ? "sicilia-largo" : "kothon-golfo"), indice: null, cartella: "", corse: [], passo: 3600e3, mappa: new Map() });
 
 const map = L.map("map", { zoomControl: false, attributionControl: true, zoomSnap: 0.25 });
 L.tileLayer("https://{s}.basemaps.cartocdn.com/light_nolabels/{z}/{x}/{y}{r}.png", { maxZoom: 14, attribution: "© OpenStreetMap, © CARTO · rilievo Copernicus GLO-30" }).addTo(map);
@@ -583,7 +586,7 @@ addEventListener("resize", () => { cassetto(); posa(); });
 (async () => {
   tasti(); cassetto();
   const q = new URLSearchParams(location.search).get("area");
-  inquadra(q === "tirreno-sud" ? ZONE[5][1] : ZONE[0][1]);
+  inquadra(q === "tirreno-sud" ? ZONE[5][1] : q === "sicilia-largo" ? [[37.62, 12.04], [38.8, 14.07]] : ZONE[0][1]);
   await Promise.all(LIVELLI.map(carica));
   if (!attivi().length) { const f = LIVELLI.filter(l => l.indice).pop(); if (f) f.on = true; }
   tasti(); emissioni(); rifaiTempi();

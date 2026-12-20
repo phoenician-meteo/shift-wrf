@@ -11,6 +11,9 @@ on:
       cosa:
         description: "fondali, segni o tutto"
         default: "tutto"
+      riusa:
+        description: "segni: riusa gli estratti OSM già filtrati (release carte-sorgenti) invece di riscaricarli"
+        default: "no"
   schedule:
     - cron: "17 3 3 * *"   # segnalamenti: una volta al mese
 
@@ -58,6 +61,7 @@ jobs:
       - name: Estratti OSM dei paesi del Mediterraneo, filtrati
         run: |
           mkdir -p osm && cd osm
+          if [ "${{ inputs.riusa }}" = "si" ] && gh release download carte-sorgenti -p med.pbf -D . 2>/dev/null; then ls -l med.pbf; exit 0; fi
           for r in europe/italy europe/malta europe/monaco europe/croatia europe/slovenia europe/bosnia-herzegovina \
                    europe/montenegro europe/albania europe/greece europe/cyprus europe/turkey europe/spain \
                    europe/france/provence-alpes-cote-d-azur europe/france/languedoc-roussillon europe/france/corse \
@@ -76,13 +80,17 @@ jobs:
           done
           osmium merge f_*.pbf -o med.pbf --overwrite
           ls -l med.pbf
+          gh release view carte-sorgenti >/dev/null 2>&1 || gh release create carte-sorgenti --title "Carte: estratti OSM filtrati" --notes "Gli oggetti marini degli estratti Geofabrik del Mediterraneo (© OpenStreetMap contributors, ODbL), per rifare le tessere senza riscaricare."
+          gh release upload carte-sorgenti med.pbf --clobber
       - name: Tessere dei segnalamenti
         run: |
-          gh release download carte-fondali -p mare_1min.npz -D .
-          python carte/segni.py osm/med.pbf mare_1min.npz uscita "$(date -u +%F)"
+          gh release download carte-fondali -p mare_1min.npz -p fondali.json -D .
+          python carte/segni.py osm/med.pbf mare_1min.npz uscita "$(date -u +%F)" fondali.json
       - name: Release carte-segni
         run: |
-          gh release view carte-segni >/dev/null 2>&1 || gh release create carte-segni --title "Carte: segnalamenti (OpenStreetMap)" --notes "Segnalamenti, traghetti, schemi di traffico e zone del Mediterraneo in tessere 1°x1° per Shift. © OpenStreetMap contributors, ODbL."
+          # si rifà da capo: i file vecchi resterebbero e il limite è di 1.000 per release
+          gh release delete carte-segni --yes 2>/dev/null || true
+          gh release create carte-segni --title "Carte: segnalamenti (OpenStreetMap)" --notes "Segnalamenti, traghetti, schemi di traffico e zone del Mediterraneo in tessere 1°x1° per Shift. © OpenStreetMap contributors, ODbL."
           cd uscita
           ls s_*.json.gz | xargs -n 40 gh release upload carte-segni --clobber
           gh release upload carte-segni segni.json --clobber

@@ -1,7 +1,7 @@
 """Segnalamenti, traghetti, schemi di traffico e zone da OpenStreetMap, in tessere 1°x1° per Shift.
 Ingresso: un file OSM (pbf o xml) già filtrato con osmium tags-filter; la maschera del mare (mare_1min.npz).
 Uscita: s_<TESSERA>.json.gz e segni.json (indice). Dati © OpenStreetMap contributors, ODbL.
-Uso: python segni.py <file.osm.pbf> <mare_1min.npz> <cartella> [data]"""
+Uso: python segni.py <file.osm.pbf> <mare_1min.npz> <cartella> [data] [fondali.json]"""
 import sys, os, json, gzip, re, math, datetime
 from collections import defaultdict
 import numpy as np, osmium
@@ -149,6 +149,16 @@ def tessere_bbox(coords):
         for lo in range(math.floor(min(los)), math.floor(max(los)) + 1):
             yield la, lo
 
+def tessere_linea(coords):
+    """Le tessere che la linea attraversa davvero (campionata ogni ~0,1°), non tutto il suo riquadro."""
+    out = set()
+    for (a, b), (c, d) in zip(coords, coords[1:]):
+        n = max(1, int(max(abs(c - a), abs(d - b)) / 0.1))
+        for k in range(n + 1):
+            out.add((math.floor(a + (c - a) * k / n), math.floor(b + (d - b) * k / n)))
+    if len(coords) == 1: out.add((math.floor(coords[0][0]), math.floor(coords[0][1])))
+    return out
+
 def main():
     global MARE
     src, maskf, out = sys.argv[1:4]
@@ -160,20 +170,28 @@ def main():
     for (i, st, la, lo, p) in h.pts:
         T[(math.floor(la), math.floor(lo))]['pts'].append([i, st, la, lo, p])
     for (i, k, pts, p) in h.lines:
-        for c in tessere_bbox(pts): T[c]['lines'].append([i, k, [[a, b] for a, b in pts], p])
+        for c in tessere_linea(pts): T[c]['lines'].append([i, k, [[a, b] for a, b in pts], p])
     for (i, k, rings, p) in h.areas:
         allp = [q for r in rings for q in r['pts']]
         for c in tessere_bbox(allp):
             T[c]['areas'].append([i, k, [{'hole': r.get('hole', 0), 'pts': [[a, b] for a, b in r['pts']]} for r in rings], p])
+    # solo le tessere del Mediterraneo con del mare (quelle dei fondali): una release regge al più 1.000 file
+    validi = None
+    if len(sys.argv) > 5 and os.path.exists(sys.argv[5]):
+        validi = set(json.load(open(sys.argv[5]))['tiles'].keys())
     indice = {}
+    fuori = 0
     for (la, lo), d in sorted(T.items()):
         n = nome_t(la, lo)
+        if validi is not None and n not in validi:
+            fuori += 1; continue
         f = os.path.join(out, f's_{n}.json.gz')
         with gzip.open(f, 'wt', encoding='utf-8', compresslevel=9) as fh:
             json.dump({'v': 1, 'tile': n, 'date': data, **d}, fh, ensure_ascii=False, separators=(',', ':'))
         indice[n] = [os.path.getsize(f), len(d['pts']), len(d['lines']), len(d['areas'])]
     json.dump({'v': 1, 'source': '© OpenStreetMap contributors, ODbL (OpenSeaMap seamarks)', 'made': data, 'tiles': indice},
               open(os.path.join(out, 'segni.json'), 'w'), separators=(',', ':'))
+    print(f'{fuori} tessere fuori dal Mediterraneo lasciate')
     print(f'{len(h.pts)} punti, {len(h.lines)} linee, {len(h.areas)} zone ({h.n_pro_scartate} aree protette scartate), {len(indice)} tessere, '
           f'{sum(v[0] for v in indice.values())/1e6:.1f} MB')
 

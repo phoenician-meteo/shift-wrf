@@ -1,0 +1,12 @@
+#! estratti
+# Caso Porticello (20/12): 111 m, secondo tentativo. Il primo si è fermato 20 s dopo l'accensione del 111 m
+# senza messaggi: passo del 111 m più corto (rapporto 4), epssm 0.9 (onde sonore sui pendii ripidi)
+.
+physics mp_physics = 8, 8, 8, 8,
+physics do_radar_ref = 1
+time_control nwp_diagnostics = 1
+domains parent_time_step_ratio = 1, 3, 4, 4,
+dynamics epssm = 0.5, 0.5, 0.5, 0.9,
+dynamics diff_6th_opt = 2, 2, 2, 2,
+dopo_real time_control end_hour = 03, 03, 02, 02,
+dopo_real time_control end_minute = 00, 00, 30, 30,

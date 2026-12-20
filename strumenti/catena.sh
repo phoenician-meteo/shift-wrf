@@ -60,7 +60,10 @@ wrf)
   cp rsl.error.0000 $REG/wrf.rsl.error.0000 2>/dev/null; tail -4 rsl.error.0000
   for f in wrfout_d0*; do [ -e "$f" ] && mv "$f" "$L/uscite/${f//:/_}"; done
   ls -l $L/uscite | awk 'NR>1{print $5, $9}'
-  grep -q "SUCCESS COMPLETE WRF" rsl.error.0000 || { echo "wrf non è riuscito"; grep -iE "cfl|error|nan" rsl.error.0000 | head -10; exit 1; }
+  grep -q "SUCCESS COMPLETE WRF" rsl.error.0000 || { echo "wrf non è riuscito"; grep -iE "cfl|error|nan" rsl.error.0000 | head -10
+    # 20/12: dove e perché si è fermato (anche gli altri processi e mpirun)
+    for f in rsl.error.*; do echo "== $f"; grep -iE "cfl|error|fatal|nan|signal|segment|abort|w-cfl|points exceeded" "$f" | tail -8; tail -3 "$f"; done
+    tail -30 $REG/wrf.mpirun.txt; exit 1; }
   ;;
 *)
   echo "fase sconosciuta: $FASE"; exit 2 ;;

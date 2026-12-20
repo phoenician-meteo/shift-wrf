@@ -1,0 +1,123 @@
+dati fissi in /lavoro/geog/WPS_GEOG/; risoluzione del rilievo dei domini fini: copdem+default; partenza ritardata: 3:3
+geogrid: codice 0 in 5 s
+!  Successful completion of geogrid.        !
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+geo_em.d01.nc
+geo_em.d02.nc
+geo_em.d03.nc
+geo_em.d04.nc
+# Costa e uso del suolo da WorldCover
+
+| File | Maglia | Celle coperte | Cambiate in terra | Cambiate in mare | Terra falsa prima → dopo | Mare falso prima → dopo |
+|---|---|---|---|---|---|---|
+| geo_em.d01.nc | 3000 m | – | saltato (maglia larga) | | | |
+| geo_em.d02.nc | 1000 m | 11088 di 11088 | 25 | 223 | 112 → 0 | 15 → 0 |
+| geo_em.d03.nc | 333 m | 11583 di 11583 | 30 | 650 | 525 → 0 | 21 → 0 |
+| geo_em.d04.nc | 111 m | 9720 di 9720 | 0 | 1635 | 1566 → 0 | 0 → 0 |
+
+Terra falsa: celle segnate terra con il centro in mare vero a più di mezza maglia dalla costa (la prova di Fable chiede 0 dopo). Mare falso: il contrario.
+metgrid: codice 0 in 3 s
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+Note: The following floating-point exceptions are signalling: IEEE_OVERFLOW_FLAG
+met_em.d01.2024-08-18_21:00:00.nc
+met_em.d01.2024-08-19_00:00:00.nc
+met_em.d01.2024-08-19_03:00:00.nc
+met_em.d02.2024-08-18_21:00:00.nc
+met_em.d02.2024-08-19_00:00:00.nc
+met_em.d02.2024-08-19_03:00:00.nc
+met_em.d03.2024-08-19_00:00:00.nc
+met_em.d03.2024-08-19_03:00:00.nc
+met_em.d04.2024-08-19_00:00:00.nc
+met_em.d04.2024-08-19_03:00:00.nc
+livelli di metgrid: 14
+variante: &physics mp_physics = 8, 8, 8, 8,
+variante: &physics do_radar_ref = 1
+variante: &time_control nwp_diagnostics = 1
+variante: &domains parent_time_step_ratio = 1, 3, 4, 4,
+variante: &dynamics epssm = 0.5, 0.5, 0.5, 0.9,
+variante: &dynamics diff_6th_opt = 2, 2, 2, 2,
+processori: 4
+ulimit -s non cambiato
+/lavoro/repo/strumenti/catena.sh: line 49: ulimit: stack size: cannot modify limit: Operation not permitted
+real: codice 0 in 5 s
+d04 2024-08-19_00:00:00 Timing for loop #    1 =          1 s.
+d01 2024-08-19_03:00:00 real_em: SUCCESS COMPLETE REAL_EM INIT
+variante: &time_control end_hour = 03, 03, 02, 02,
+variante: &time_control end_minute = 00, 00, 30, 30,
+11:33 avanzamento: Timing for main: time 2024-08-18_21:45:24 on domain   2:    0.63973 elapsed seconds
+11:43 avanzamento: Timing for main: time 2024-08-18_22:46:30 on domain   1:    2.81801 elapsed seconds
+11:53 avanzamento: Timing for main: time 2024-08-18_23:49:30 on domain   1:    2.80302 elapsed seconds
+12:03 avanzamento: Timing for main: time 2024-08-19_00:03:46 on domain   4:    0.47851 elapsed seconds
+12:13 avanzamento: Timing for main: time 2024-08-19_00:08:24 on domain   1:   39.35471 elapsed seconds
+12:23 avanzamento: Timing for main: time 2024-08-19_00:13:04 on domain   4:    0.49127 elapsed seconds
+12:33 avanzamento: Timing for main: time 2024-08-19_00:17:47 on domain   4:    0.50522 elapsed seconds
+12:43 avanzamento: Timing for main: time 2024-08-19_00:22:28 on domain   3:    2.85948 elapsed seconds
+12:53 avanzamento: Timing for main: time 2024-08-19_00:27:09 on domain   4:    0.46046 elapsed seconds
+13:03 avanzamento: Timing for main: time 2024-08-19_00:31:48 on domain   4:    0.51567 elapsed seconds
+13:13 avanzamento: Timing for main: time 2024-08-19_00:36:27 on domain   3:    2.84743 elapsed seconds
+13:23 avanzamento: Timing for main: time 2024-08-19_00:41:01 on domain   3:    4.10390 elapsed seconds
+13:33 avanzamento: Timing for main: time 2024-08-19_00:45:36 on domain   1:   38.46132 elapsed seconds
+13:43 avanzamento: Timing for main: time 2024-08-19_00:50:11 on domain   4:    0.48603 elapsed seconds
+13:53 avanzamento: Timing for main: time 2024-08-19_00:54:45 on domain   3:    2.93249 elapsed seconds
+14:03 avanzamento: Timing for main: time 2024-08-19_00:59:19 on domain   4:    0.47470 elapsed seconds
+14:13 avanzamento: Timing for main: time 2024-08-19_01:03:57 on domain   4:    0.52259 elapsed seconds
+14:23 avanzamento: Timing for main: time 2024-08-19_01:08:39 on domain   3:    2.77320 elapsed seconds
+14:33 avanzamento: Timing for main: time 2024-08-19_01:13:18 on domain   2:   12.23480 elapsed seconds
+14:43 avanzamento: Timing for main: time 2024-08-19_01:17:54 on domain   4:    0.51449 elapsed seconds
+14:53 avanzamento: Timing for main: time 2024-08-19_01:22:28 on domain   3:    2.86307 elapsed seconds
+15:03 avanzamento: Timing for main: time 2024-08-19_01:27:06 on domain   2:   13.79786 elapsed seconds
+15:13 avanzamento: Timing for main: time 2024-08-19_01:31:35 on domain   4:    0.48140 elapsed seconds
+15:23 avanzamento: Timing for main: time 2024-08-19_01:36:10 on domain   4:    0.47338 elapsed seconds
+15:33 avanzamento: Timing for main: time 2024-08-19_01:40:48 on domain   1:   37.88862 elapsed seconds
+15:43 avanzamento: Timing for main: time 2024-08-19_01:45:28 on domain   4:    0.47000 elapsed seconds
+15:53 avanzamento: Timing for main: time 2024-08-19_01:50:01 on domain   4:    0.52628 elapsed seconds
+16:03 avanzamento: Timing for main: time 2024-08-19_01:54:34 on domain   3:    2.83056 elapsed seconds
+16:13 avanzamento: Timing for main: time 2024-08-19_01:59:11 on domain   4:    0.50024 elapsed seconds
+16:23 avanzamento: Timing for main: time 2024-08-19_02:03:43 on domain   3:    2.89802 elapsed seconds
+16:33 avanzamento: Timing for main: time 2024-08-19_02:08:16 on domain   3:    2.97157 elapsed seconds
+16:43 avanzamento: Timing for main: time 2024-08-19_02:12:51 on domain   3:    2.96550 elapsed seconds
+16:53 avanzamento: Timing for main: time 2024-08-19_02:17:22 on domain   4:    0.46994 elapsed seconds
+wrf fermato dal tetto di 330 minuti: salvo le uscite che ci sono
+wrf: codice 124 in 19801 s
+Timing for main: time 2024-08-19_02:17:22 on domain   4:    0.46582 elapsed seconds
+Timing for main: time 2024-08-19_02:17:22 on domain   4:    0.50512 elapsed seconds
+Timing for main: time 2024-08-19_02:17:22 on domain   3:    2.89845 elapsed seconds
+Timing for main: time 2024-08-19_02:17:22 on domain   4:    0.46994 elapsed seconds
+60542211 wrfout_d01_2024-08-18_21_00_00
+73085912 wrfout_d01_2024-08-19_00_00_00
+86043924 wrfout_d02_2024-08-18_21_00_00
+98129349 wrfout_d02_2024-08-18_22_00_00
+98399985 wrfout_d02_2024-08-18_23_00_00
+98993173 wrfout_d02_2024-08-19_00_00_00
+99163780 wrfout_d02_2024-08-19_01_00_00
+50273111 wrfout_d02_2024-08-19_02_00_00
+88075550 wrfout_d03_2024-08-19_00_00_00
+97480500 wrfout_d03_2024-08-19_01_00_00
+49518078 wrfout_d03_2024-08-19_02_00_00
+280698270 wrfout_d04_2024-08-19_00_00_00
+284245772 wrfout_d04_2024-08-19_00_30_00
+284409434 wrfout_d04_2024-08-19_01_00_00
+285333986 wrfout_d04_2024-08-19_01_30_00
+171414005 wrfout_d04_2024-08-19_02_00_00
+wrf non è riuscito
+== rsl.error.0000
+Timing for main: time 2024-08-19_02:17:22 on domain   4:    0.50512 elapsed seconds
+Timing for main: time 2024-08-19_02:17:22 on domain   3:    2.89845 elapsed seconds
+Timing for main: time 2024-08-19_02:17:22 on domain   4:    0.46994 elapsed seconds
+== rsl.error.0001
+ mediation_integrate.G        1257  grid%id            4  grid%oid            5
+ mediation_integrate.G        1256 DATASET=HISTORY
+ mediation_integrate.G        1257  grid%id            1  grid%oid            1
+== rsl.error.0002
+ mediation_integrate.G        1257  grid%id            4  grid%oid            5
+ mediation_integrate.G        1256 DATASET=HISTORY
+ mediation_integrate.G        1257  grid%id            1  grid%oid            1
+== rsl.error.0003
+ mediation_integrate.G        1257  grid%id            4  grid%oid            5
+ mediation_integrate.G        1256 DATASET=HISTORY
+ mediation_integrate.G        1257  grid%id            1  grid%oid            1
+ starting wrf task            0  of            4
+ starting wrf task            3  of            4
+ starting wrf task            2  of            4
+ starting wrf task            1  of            4
+fine: 19834 s

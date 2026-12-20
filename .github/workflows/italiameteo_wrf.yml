@@ -1,0 +1,90 @@
+name: WRF ItaliaMeteo per il routing
+
+# Giano 20/12: il WRF a 1,5 km degli open data di MeteoHub (Agenzia ItaliaMeteo) ritagliato in GRIB per il routing di
+# Shift: WRF_OL (CIMA, 48 ore, corsa 00, esce verso le 07 UTC) e WRF (ItaliaMeteo-CIMA-LaMMA, 72 ore, quando c'è).
+# Zone e campi in strumenti/italiameteo_wrf.py. Release `italiameteo`, con nomi fissi per Shift:
+#   italiameteo_wrf-ol_<zona>_ultima.grb2   italiameteo_wrf_<zona>_ultima.grb2
+# e i file datati degli ultimi 3 giorni. Licenze: CC BY-SA 4.0 (WRF_OL, CIMA) e CC BY 4.0 (WRF), nel LEGGIMI.
+
+on:
+  schedule:
+    - cron: "41 7 * * *"
+    - cron: "41 13 * * *"
+    - cron: "41 19 * * *"
+  workflow_dispatch:
+    inputs:
+      rifai: {description: "Rifai anche se la corsa è già fatta (si/no)", default: "no"}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: italiameteo
+  cancel-in-progress: false
+
+jobs:
+  ritaglia:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      GH_TOKEN: ${{ github.token }}
+      RIFAI: ${{ inputs.rifai || 'no' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - name: Librerie
+        run: pip install -q eccodes numpy pyproj
+      - name: Release
+        run: |
+          gh release view italiameteo >/dev/null 2>&1 || gh release create italiameteo --title "WRF ItaliaMeteo per il routing" \
+            --notes "Ritagli del WRF a 1,5 km degli open data di MeteoHub (Agenzia ItaliaMeteo). Vedi LEGGIMI.txt."
+          cat > LEGGIMI.txt <<'T'
+          Ritagli per il routing (vento a 10 m, pressione al livello del mare, temperatura a 2 m; griglia 0,015 gradi; ogni ora).
+
+          italiameteo_wrf-ol_*: WRF_OL a 1,5 km della Fondazione CIMA (CIMA Research Foundation, https://www.cimafoundation.org/en/),
+            dagli open data di MeteoHub (Agenzia ItaliaMeteo, https://meteohub.agenziaitaliameteo.it). Licenza CC BY-SA 4.0
+            (https://creativecommons.org/licenses/by-sa/4.0/). Questi ritagli sono un'opera derivata: stessa licenza.
+          italiameteo_wrf_*: WRF a 1,5 km della catena operativa Agenzia ItaliaMeteo - consorzio WRF (CIMA-LaMMA), dagli open
+            data di MeteoHub. Licenza CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/legalcode).
+          Modifiche: ritaglio, interpolazione bilineare su griglia lat/lon, vento riportato al nord vero, scrittura GRIB2.
+          Nessuna garanzia; non sostituisce i bollettini ufficiali.
+          T
+          sed -i 's/^          //' LEGGIMI.txt
+          gh release upload italiameteo LEGGIMI.txt --clobber
+      - name: Scarica e ritaglia
+        run: |
+          set -o pipefail
+          H=https://meteohub.agenziaitaliameteo.it/api
+          gh release view italiameteo --json assets -q '.assets[].name' > presenti.txt
+          mkdir -p uscite
+          for ds in WRF_OL WRF; do
+            curl -sS -m 120 "$H/datasets/$ds/opendata" -o od.json || { echo "$ds: elenco non raggiungibile"; continue; }
+            read -r fn quando < <(python3 -c "
+          import json
+          d=json.load(open('od.json')); d=[x for x in d if isinstance(x,dict) and x.get('filename')]
+          d.sort(key=lambda x:(str(x.get('date')),str(x.get('run')),x['filename']))
+          print(d[-1]['filename'], (str(d[-1]['date']).replace('-','')+str(d[-1]['run'])[:2]) if d else '') if d else print('', '')")
+            [ -z "$fn" ] && { echo "$ds: nessun pacchetto"; continue; }
+            sigla=$(echo $ds | tr 'A-Z_' 'a-z-')
+            echo "$ds: ultimo pacchetto $fn (corsa $quando)"
+            if [ "$RIFAI" != si ] && grep -q "italiameteo_${sigla}_.*_${quando}\.grb2" presenti.txt; then echo "  già fatto"; continue; fi
+            curl -sS -m 1500 -L "$H/opendata/$fn" -o pacco.grib || { echo "  scaricamento fallito"; continue; }
+            ls -l pacco.grib
+            python strumenti/italiameteo_wrf.py "$ds" pacco.grib uscite || { echo "  ritaglio fallito"; continue; }
+            rm -f pacco.grib
+          done
+          [ -s uscite/fatti.txt ] || { echo "niente di nuovo"; exit 0; }
+          cd uscite
+          while read -r f; do
+            [ -z "$f" ] && continue
+            fisso=$(echo "$f" | sed -E 's/_[0-9]{10}\.grb2$/_ultima.grb2/'); cp "$f" "$fisso"
+            gh release upload italiameteo "$f" "$fisso" --clobber
+            echo "| $f | $(du -h "$f" | cut -f1) |" >> "$GITHUB_STEP_SUMMARY"
+          done < fatti.txt
+      - name: Via i file più vecchi di 3 giorni
+        run: |
+          lim=$(date -u -d "3 days ago" +%Y%m%d)
+          gh release view italiameteo --json assets -q '.assets[].name' | grep -E '_[0-9]{10}\.grb2$' | while read -r a; do
+            d=$(echo "$a" | grep -oE '[0-9]{10}\.grb2$' | cut -c1-8); [ "$d" -lt "$lim" ] && gh release delete-asset italiameteo "$a" -y
+          done; true

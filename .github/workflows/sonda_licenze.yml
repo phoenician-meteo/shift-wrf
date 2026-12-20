@@ -24,6 +24,15 @@ jobs:
             curl -sS -m 60 "$u" -o a.js; echo "== $u $(wc -c < a.js)"
             grep -o '"/api/[A-Za-z0-9_/{}:.-]*"\|`/api/[^`]*`\|api/licen[A-Za-z0-9_/-]*' a.js | sort -u | head -80
           done
+          for q in "licenceSpecs=true" "licenseSpecs=true" "licence_specs=true" "license_specs=true"; do
+            curl -sS -m 60 "$S/api/datasets?$q" -o q.json; echo "--- ?$q $(wc -c < q.json)"
+            python3 -c "
+          import json; d=json.load(open('q.json'))
+          d=d if isinstance(d,list) else []
+          for x in d:
+              if 'WRF' in x.get('id','') or 'ICON_2I_SURFACE' in x.get('id',''): print({k:x.get(k) for k in ('id','license','license_description','license_url','group_license','group_license_description','attribution','attribution_description','attribution_url')})
+          " 2>&1 | head -8
+          done
           echo "--- dataset WRF_OL e WRF"; for d in WRF_OL WRF; do curl -sS -m 120 "$S/api/datasets/$d" | head -c 2500; echo; done
           echo "--- testi di licenza dentro l'app"
           curl -sS -m 60 "$S/app/main.afbb817b1da3acfa.js" -o m.js

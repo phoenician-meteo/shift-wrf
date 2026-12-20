@@ -8,6 +8,7 @@ on:
   workflow_dispatch:
     inputs:
       filtro: {description: "Parola nei nomi dei pacchetti", default: "wrf"}
+      solo: {description: "Scarica solo i pacchetti con questa parte di nome (vuoto = tutti)", default: ""}
 
 jobs:
   sonda:
@@ -19,6 +20,7 @@ jobs:
       - name: Elenco e pacchetti
         env: {FILTRO: "${{ inputs.filtro }}"}
         run: |
+          set +e
           H=https://meteohub.agenziaitaliameteo.it/api
           B=$H/opendata
           curl -sS -m 60 "$H/datasets" -o insiemi.json; echo "insiemi: $(wc -c < insiemi.json) byte"; head -c 800 insiemi.json; echo
@@ -61,12 +63,17 @@ jobs:
             esac
             find x -type f | head -20; echo "file: $(find x -type f | wc -l)"
             g=$(find x -type f | sort | head -1)
-            echo "--- griglia e area (primo messaggio di $g)"
-            grib_dump -O -p gridType,Ni,Nj,latitudeOfFirstGridPointInDegrees,longitudeOfFirstGridPointInDegrees,latitudeOfLastGridPointInDegrees,longitudeOfLastGridPointInDegrees,iDirectionIncrementInDegrees,jDirectionIncrementInDegrees,DxInMetres,DyInMetres,centre,subCentre,generatingProcessIdentifier -w count=1 "$g" 2>&1 | grep -v "^#" | head -20
-            grib_get -w count=1 -p gridType,Ni,Nj,latitudeOfFirstGridPointInDegrees,longitudeOfFirstGridPointInDegrees,latitudeOfLastGridPointInDegrees,longitudeOfLastGridPointInDegrees,iDirectionIncrementInDegrees,jDirectionIncrementInDegrees "$g"
+            echo "--- griglia"
+            grib_get -w count=1 -p gridType,Nx,Ny,DxInMetres,DyInMetres,latitudeOfFirstGridPointInDegrees,longitudeOfFirstGridPointInDegrees,LaDInDegrees,LoVInDegrees,Latin1InDegrees,Latin2InDegrees,uvRelativeToGrid,centre,subCentre "$g" || true
+            python3 -m pip install -q eccodes numpy >/dev/null 2>&1; python3 - "$g" <<'Q' || true
+          import sys, eccodes, numpy as np
+          f = open(sys.argv[1], "rb"); h = eccodes.codes_grib_new_from_file(f)
+          la = eccodes.codes_get_array(h, "latitudes"); lo = eccodes.codes_get_array(h, "longitudes"); lo = np.where(lo > 180, lo - 360, lo)
+          print(f"area: lat {la.min():.2f}..{la.max():.2f}  lon {lo.min():.2f}..{lo.max():.2f}")
+          Q
             echo "--- variabili e livelli (tutti i file)"
-            find x -type f -exec grib_get -p shortName,typeOfLevel,level,stepRange,dataDate,dataTime {} \; 2>/dev/null | awk '{print $1,$2,$3}' | sort | uniq -c | head -60
+            grib_get -p shortName,typeOfLevel,level x/uno.grib 2>/dev/null | sort | uniq -c | head -80 || true
             echo "--- passi"
-            find x -type f -exec grib_get -p stepRange {} \; 2>/dev/null | sort -n | uniq | tr '\n' ' '; echo
+            grib_get -p stepRange,stepType x/uno.grib 2>/dev/null | sort -n | uniq | tr '\n' ' '; echo; grib_get -w shortName=10u -p dataDate,dataTime,stepRange x/uno.grib | head -3
             echo "--- dimensione totale: $(du -sh x | cut -f1)"
-          done < scelti.txt
+          done < <(grep -i "${{ inputs.solo }}" scelti.txt)

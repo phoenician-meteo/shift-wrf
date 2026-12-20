@@ -1,0 +1,28 @@
+name: Sonda MeteoHub (licenze)
+
+# Giano 20/12: quale licenza hanno i WRF degli open data di MeteoHub? La pagina delle licenze è un'app che si apre
+# solo nel browser: qui si leggono gli indirizzi che l'app chiama e le voci complete dei WRF.
+on: workflow_dispatch
+jobs:
+  sonda:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - run: |
+          set +e
+          S=https://meteohub.agenziaitaliameteo.it
+          curl -sS -m 30 "$S/api/datasets" -o d.json
+          python3 -c "
+          import json; d=json.load(open('d.json'))
+          print('chiavi:', sorted(d[0].keys()))
+          for x in d:
+              if 'WRF' in x['id'] or x.get('license'): print(json.dumps(x, ensure_ascii=False)[:900])
+          "
+          curl -sS -m 30 "$S/app/license" -o p.html; grep -o 'src="[^"]*\.js"' p.html | head
+          for js in $(grep -o 'src="[^"]*\.js"' p.html | sed 's/src="//;s/"//'); do
+            case "$js" in http*) u=$js ;; /*) u=$S$js ;; *) u=$S/app/$js ;; esac
+            curl -sS -m 60 "$u" -o a.js; echo "== $u $(wc -c < a.js)"
+            grep -o '"/api/[A-Za-z0-9_/{}:.-]*"\|`/api/[^`]*`\|api/licen[A-Za-z0-9_/-]*' a.js | sort -u | head -80
+          done
+          for u in api/licenses api/licences api/license-groups api/licgroups api/license_groups api/datasets/WRF_OL/licenses api/attributions; do
+            echo "--- $u: $(curl -sS -m 20 -o r.txt -w '%{http_code}' $S/$u) $(head -c 700 r.txt)"; done

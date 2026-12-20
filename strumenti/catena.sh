@@ -59,9 +59,9 @@ wrf)
   # di GitHub il tempo di salvare le uscite già scritte, invece di perdere tutto al limite delle 6 ore.
   ( while sleep 600; do echo "$(date -u +%H:%M) avanzamento: $(grep -h 'Timing for main' rsl.error.0000 2>/dev/null | tail -1 | cut -c1-90)"; done ) &
   AVANZ=$!
-  timeout ${WRF_MAX_MIN:-330}m mpirun --allow-run-as-root --oversubscribe -np $NP ./wrf.exe > $REG/wrf.mpirun.txt 2>&1
+  timeout ${WRF_MAX_MIN:-315}m mpirun --allow-run-as-root --oversubscribe -np $NP ./wrf.exe > $REG/wrf.mpirun.txt 2>&1
   cod=$?; kill $AVANZ 2>/dev/null
-  [ $cod = 124 ] && echo "wrf fermato dal tetto di ${WRF_MAX_MIN:-330} minuti: salvo le uscite che ci sono"
+  [ $cod = 124 ] && echo "wrf fermato dal tetto di ${WRF_MAX_MIN:-315} minuti: salvo le uscite che ci sono"
   echo "wrf: codice $cod in $(( $(secondi) - t )) s"
   cp rsl.error.0000 $REG/wrf.rsl.error.0000 2>/dev/null; tail -4 rsl.error.0000
   for f in wrfout_d0*; do [ -e "$f" ] && mv "$f" "$L/uscite/${f//:/_}"; done

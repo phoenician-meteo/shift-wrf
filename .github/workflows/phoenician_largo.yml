@@ -5,9 +5,9 @@ name: Phoenician largo 1 km ogni giorno (prova)
 # Kothon, senza togliere niente, e confrontarli prima di decidere; 10:10: partire dopo le corse a 111 m di Porticello
 # (al più tardi a mezzogiorno), per non caricare GitHub.
 #
-# Una volta al giorno, sulla corsa ECMWF delle 00 (pronta verso le 09:30 UTC). Cinque pezzi da 13 ore di calcolo, le prime
-# 3 di avvio (fuori dal GRIB), 10 buone: dalle 18 UTC del giorno della corsa alle 16 UTC del secondo giorno dopo (46 ore,
-# un'ora di sovrapposizione tra i pezzi). Prova del 19/12: 13 ore in 5 h 37 (sotto il limite di 6 h di GitHub).
+# Una volta al giorno, sulla corsa ECMWF delle 00 (pronta verso le 09:30 UTC). Cinque pezzi da 12 ore di calcolo, le prime
+# 3 di avvio (fuori dal GRIB), 9 buone: dalle 18 UTC del giorno della corsa alle 15 UTC del secondo giorno dopo (45 ore).
+# 20/12: con 13 ore un pezzo ha toccato il limite di 6 h di GitHub (WRF 5 h 38) e un altro è stato fermato: ora 12.
 # GRIB: phoenician_sicilia-no_<corsa>_h<inizio>_inv-no_2dom_1km.grb2 nella release prove-grib. Niente mappe per ora.
 #
 # GitHub salta spesso i lanci a orario: se manca, si lancia a mano da Actions → "Phoenician largo 1 km ogni giorno (prova)".
@@ -74,9 +74,9 @@ jobs:
           done
           for p in 15 24 33 42 51; do
             gh workflow run prova_wrf.yml -R "$GITHUB_REPOSITORY" --ref main \
-              -f area=$AREA_L -f corsa="$corsa" -f inizio=$p -f ore=13 -f max_dom=2 \
+              -f area=$AREA_L -f corsa="$corsa" -f inizio=$p -f ore=12 -f max_dom=2 \
               -f rilievo=copdem+default -f inviluppo=no -f costa=si -f grib=si -f domini_grib=2 -f avvio_grib=3
-            echo "- pezzo da +$p (buone da +$((p+3)) a +$((p+13)))" >> "$GITHUB_STEP_SUMMARY"
+            echo "- pezzo da +$p (buone da +$((p+3)) a +$((p+12)))" >> "$GITHUB_STEP_SUMMARY"
             sleep 3
           done
           echo "### Phoenician largo 1 km, corsa $corsa: cinque pezzi lanciati" >> "$GITHUB_STEP_SUMMARY"

@@ -1,0 +1,62 @@
+name: Sonda MeteoHub (WRF di ItaliaMeteo)
+
+# Giano 20/12: il WRF a 1,5 km che ItaliaMeteo mette negli open data di MeteoHub si può scaricare come GRIB per il routing?
+# Questa sonda guarda l'elenco degli open data, scarica l'ultimo pacchetto di ogni WRF e dice che cosa c'è dentro
+# (griglia, area, passo, variabili, ore). Non salva i dati da nessuna parte: solo il resoconto.
+
+on:
+  workflow_dispatch:
+    inputs:
+      filtro: {description: "Parola nei nomi dei pacchetti", default: "wrf"}
+
+jobs:
+  sonda:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - name: Strumenti
+        run: sudo apt-get -qq update && sudo apt-get -qq install -y libeccodes-tools >/dev/null
+      - name: Elenco e pacchetti
+        env: {FILTRO: "${{ inputs.filtro }}"}
+        run: |
+          B=https://meteohub.agenziaitaliameteo.it/api/opendata
+          curl -sS -m 60 "$B" -o elenco.json; echo "elenco: $(wc -c < elenco.json) byte"; head -c 1500 elenco.json; echo
+          python3 - <<'P' > scelti.txt
+          import json, os, re
+          f = os.environ["FILTRO"].lower()
+          d = json.load(open("elenco.json"))
+          if isinstance(d, dict): d = d.get("data") or d.get("items") or list(d.values())[0]
+          voci = [x for x in d if f in json.dumps(x).lower()]
+          import collections, sys
+          print(f"{len(d)} voci in tutto, {len(voci)} con '{f}'", file=sys.stderr)
+          per = collections.defaultdict(list)
+          for x in voci:
+              per[x.get("dataset") or x.get("name") or "?"].append(x)
+          for k, v in per.items():
+              v.sort(key=lambda x: json.dumps(x.get("date", "")) + json.dumps(x.get("run", "")))
+              print(f"{k}: {len(v)} pacchetti, ultimo {json.dumps(v[-1])[:400]}", file=sys.stderr)
+              print(v[-1].get("filename") or v[-1].get("name"))
+          P
+          cat scelti.txt
+          while read -r fn; do
+            [ -z "$fn" ] && continue
+            echo "=================== $fn"
+            curl -sS -m 900 -L "$B/$fn" -o pacco || { echo "scaricamento fallito"; continue; }
+            ls -l pacco; file pacco
+            mkdir -p x && rm -rf x/*
+            case "$(file -b pacco)" in
+              *Zip*) unzip -q pacco -d x ;;
+              *tar*|*gzip*|*bzip2*|*XZ*) tar -xf pacco -C x ;;
+              *) cp pacco x/uno.grib ;;
+            esac
+            find x -type f | head -20; echo "file: $(find x -type f | wc -l)"
+            g=$(find x -type f | sort | head -1)
+            echo "--- griglia e area (primo messaggio di $g)"
+            grib_dump -O -p gridType,Ni,Nj,latitudeOfFirstGridPointInDegrees,longitudeOfFirstGridPointInDegrees,latitudeOfLastGridPointInDegrees,longitudeOfLastGridPointInDegrees,iDirectionIncrementInDegrees,jDirectionIncrementInDegrees,DxInMetres,DyInMetres,centre,subCentre,generatingProcessIdentifier -w count=1 "$g" 2>&1 | grep -v "^#" | head -20
+            grib_get -w count=1 -p gridType,Ni,Nj,latitudeOfFirstGridPointInDegrees,longitudeOfFirstGridPointInDegrees,latitudeOfLastGridPointInDegrees,longitudeOfLastGridPointInDegrees,iDirectionIncrementInDegrees,jDirectionIncrementInDegrees "$g"
+            echo "--- variabili e livelli (tutti i file)"
+            find x -type f -exec grib_get -p shortName,typeOfLevel,level,stepRange,dataDate,dataTime {} \; 2>/dev/null | awk '{print $1,$2,$3}' | sort | uniq -c | head -60
+            echo "--- passi"
+            find x -type f -exec grib_get -p stepRange {} \; 2>/dev/null | sort -n | uniq | tr '\n' ' '; echo
+            echo "--- dimensione totale: $(du -sh x | cut -f1)"
+          done < scelti.txt

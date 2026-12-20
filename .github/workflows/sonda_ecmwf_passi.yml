@@ -1,0 +1,15 @@
+name: Sonda ECMWF (passi della 0p1)
+on: workflow_dispatch
+jobs:
+  s:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - run: |
+          for G in https://data.ecmwf.int/forecasts https://storage.googleapis.com/ecmwf-open-data; do
+            for c in 20261220/00z 20261219/12z; do
+              d=${c%/*}; h=${c#*/}; h=${h%z}; out=""
+              for s in $(seq 0 1 96); do curl -sfI -m 20 -o /dev/null "$G/$c/ifs/0p1/oper/${d}${h}0000-${s}h-oper-fc-sfc.index" && out="$out $s"; done
+              echo "$G $c sfc:$out"
+            done
+          done

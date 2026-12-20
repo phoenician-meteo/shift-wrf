@@ -57,7 +57,9 @@ jobs:
           elif [ "$(date -u +%H)" -ge 17 ]; then prima="${oggi}_12"; dopo="${oggi}_00"; corsa=""; attese=21
           else prima="${oggi}_00"; dopo="${ieri}_12"; corsa=""; attese=21; fi
           # l'ultima ora che serve: le 17 UTC del secondo giorno dopo la corsa
-          ultima_ora() { echo $(( ( $(date -u -d "${1:0:4}-${1:4:2}-${1:6:2} 17:00" +%s) + 2*86400 - $(ts "$1") ) / 3600 )); }
+          # 20/12: la 0p1 di ECMWF esce solo ogni 3 ore (sonda del 20/12): +65 o +53 non esistono mai, e la corsa nuova non
+          # risultava mai pronta (3,5 ore di attesa e poi la corsa vecchia). Si arrotonda al passo di 3 ore successivo.
+          ultima_ora() { local o=$(( ( $(date -u -d "${1:0:4}-${1:4:2}-${1:6:2} 17:00" +%s) + 2*86400 - $(ts "$1") ) / 3600 )); echo $(( (o + 2) / 3 * 3 )); }
           if [ -z "$corsa" ]; then
             n=0
             until pronta "$prima" "$(ultima_ora "$prima")"; do

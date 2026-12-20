@@ -18,6 +18,27 @@ def in_mare(lat, lon):
     if r < 0 or c < 0 or r >= m['mask'].shape[0] or c >= m['mask'].shape[1]: return False
     return bool(m['mask'][r, c])
 
+APERTO = None  # celle di 1' di mare con tutte le vicine di mare: almeno un primo dalla costa
+
+def mare_aperto(rings):
+    """Vero se dentro la zona c'è almeno una cella di mare aperto (le riserve a terra lungo la costa non ne hanno)."""
+    from matplotlib.path import Path as MPath
+    m = MARE
+    outer = [r for r in rings if r]
+    las = [q[0] for r in outer for q in r]; los = [q[1] for r in outer for q in r]
+    r0 = max(0, int((m['n'] - max(las)) * 60)); r1 = min(APERTO.shape[0] - 1, int((m['n'] - min(las)) * 60))
+    c0 = max(0, int((min(los) - m['w']) * 60)); c1 = min(APERTO.shape[1] - 1, int((max(los) - m['w']) * 60))
+    if r1 < r0 or c1 < c0: return False
+    sub = APERTO[r0:r1 + 1, c0:c1 + 1]
+    rr, cc = np.nonzero(sub)
+    if len(rr) == 0: return False
+    lat = m['n'] - (rr + r0 + 0.5) / 60.0; lon = m['w'] + (cc + c0 + 0.5) / 60.0
+    pts = np.stack([lon, lat], 1)
+    dentro = np.zeros(len(pts), bool)
+    for r in outer:
+        dentro ^= MPath(np.array([[q[1], q[0]] for q in r])).contains_points(pts)
+    return bool(dentro.any())
+
 def tocca_mare(rings):
     for ring in rings:
         step = max(1, len(ring) // 200)
@@ -78,6 +99,7 @@ class H(osmium.SimpleHandler):
         super().__init__()
         self.pts, self.lines, self.areas = [], [], []
         self.n_pro_scartate = 0
+        self.n_mil_scartate = 0
     def node(self, n):
         t = {k: v for k, v in n.tags}
         st = t.get('seamark:type')
@@ -129,14 +151,15 @@ class H(osmium.SimpleHandler):
         rings = [r for r in rings if r and len(r) >= 4]
         if not rings: return
         solo = [[q for q in r if q] for r in rings]
-        if k == 'PRO?' :
-            if not tocca_mare(solo): self.n_pro_scartate += 1; return
-            # tocca il mare ma il nome non dice "marino": la teniamo solo se buona parte dei vertici è in mare
-            tot = sum(len(r) for r in solo); dentro = sum(1 for r in solo for q in r if in_mare(*q))
-            if dentro < 0.2 * tot: self.n_pro_scartate += 1; return
+        if k == 'PRO?':
+            # il nome non dice "marino": la teniamo solo se contiene del mare aperto (le riserve a terra lungo la costa no)
+            if not tocca_mare(solo) or not mare_aperto(solo): self.n_pro_scartate += 1; return
             k = 'PRO'
-        elif k in ('MIL', 'PRO') and not tocca_mare(solo):
+        elif k == 'PRO' and not tocca_mare(solo):
             return
+        elif k == 'MIL' and not t.get('seamark:type') and not mare_aperto(solo):
+            # poligoni di tiro e zone militari a terra: fuori
+            self.n_mil_scartate += 1; return
         out = []
         for r in rings:
             if r[-1] is None: out.append({'hole': 1, 'pts': r[:-1]})
@@ -163,7 +186,13 @@ def main():
     global MARE
     src, maskf, out = sys.argv[1:4]
     data = sys.argv[4] if len(sys.argv) > 4 else datetime.date.today().isoformat()
+    global APERTO
     z = np.load(maskf); MARE = dict(mask=z['mask'], n=int(z['n']), w=int(z['w']), s=int(z['s']), e=int(z['e']))
+    mk = MARE['mask']; a = mk.copy()
+    for dr in (-1, 0, 1):
+        for dc in (-1, 0, 1):
+            a &= np.roll(np.roll(mk, dr, 0), dc, 1)
+    APERTO = a
     os.makedirs(out, exist_ok=True)
     h = H(); h.apply_file(src, locations=True)
     T = defaultdict(lambda: {'pts': [], 'lines': [], 'areas': []})
@@ -192,7 +221,7 @@ def main():
     json.dump({'v': 1, 'source': '© OpenStreetMap contributors, ODbL (OpenSeaMap seamarks)', 'made': data, 'tiles': indice},
               open(os.path.join(out, 'segni.json'), 'w'), separators=(',', ':'))
     print(f'{fuori} tessere fuori dal Mediterraneo lasciate')
-    print(f'{len(h.pts)} punti, {len(h.lines)} linee, {len(h.areas)} zone ({h.n_pro_scartate} aree protette scartate), {len(indice)} tessere, '
+    print(f'{len(h.pts)} punti, {len(h.lines)} linee, {len(h.areas)} zone ({h.n_pro_scartate} aree protette e {h.n_mil_scartate} zone militari a terra scartate), {len(indice)} tessere, '
           f'{sum(v[0] for v in indice.values())/1e6:.1f} MB')
 
 if __name__ == '__main__':

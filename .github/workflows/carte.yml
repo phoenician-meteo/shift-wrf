@@ -57,7 +57,7 @@ jobs:
           python-version: "3.12"
       - run: |
           sudo apt-get update -q && sudo apt-get install -y -q osmium-tool
-          pip install numpy osmium
+          pip install numpy osmium matplotlib
       - name: Estratti OSM dei paesi del Mediterraneo, filtrati
         run: |
           mkdir -p osm && cd osm

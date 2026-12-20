@@ -1,0 +1,2 @@
+# Raffica massima di ogni passo (Giano 20/12): WRF tiene WSPD10MAX tra due uscite, wrf_grib.py la usa.
+time_control nwp_diagnostics = 1

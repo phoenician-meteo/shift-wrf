@@ -131,7 +131,7 @@ def leggi_wrfout(percorso):
         for k in range(nc.variables["Times"].shape[0]):
             t = "".join(c.decode() for c in nc.variables["Times"][k])
             d = {n: np.array(nc.variables[n][k], dtype=float) for n in ("U10", "V10", "T2", "PSFC", "HGT", "XLAT", "XLONG")}
-            for n in ("SINALPHA", "COSALPHA", "UST", "PBLH", "HFX"):
+            for n in ("SINALPHA", "COSALPHA", "UST", "PBLH", "HFX", "WSPD10MAX"):
                 d[n] = np.array(nc.variables[n][k], dtype=float) if n in nc.variables else None
             d["U850"] = d["U925"] = None
             if all(n in nc.variables for n in ("U", "V", "P", "PB")):
@@ -194,6 +194,12 @@ def campi_terra(d):
     out = {"u10": u, "v10": v, "prmsl": prmsl, "t2m": d["T2"]}
     if d.get("UST") is not None:
         out["gust"] = raffica_ecmwf(d, u, v)
+        if d.get("WSPD10MAX") is not None:
+            # Giano 20/12: un colpo di 10-15 minuti tra due uscite non deve sparire. Con nwp_diagnostics = 1 WRF tiene
+            # il vento massimo a 10 m di tutti i passi dall'uscita prima (WSPD10MAX): gli si aggiunge la stessa parte di
+            # turbolenza e convezione della formula di ECMWF, e si tiene il più forte dei due.
+            extra = out["gust"] - np.hypot(u, v)
+            out["gust"] = np.maximum(out["gust"], d["WSPD10MAX"] + extra)
     return out
 
 

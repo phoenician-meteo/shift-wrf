@@ -207,6 +207,8 @@ def pezzi_area(area, corsa, cartella, ris):
     """{inizio: file} dei pezzi di Phoenician della corsa."""
     out = {}
     for f in glob.glob(os.path.join(cartella, f"phoenician_{area}_{corsa}_h*_*_{ris}.grb2")):
+        if "_var-" in os.path.basename(f):
+            continue  # le prove con le varianti non entrano nelle mappe di ogni giorno
         m = re.search(r"_h(\d+)_", os.path.basename(f))
         out[int(m.group(1))] = f
     return dict(sorted(out.items()))

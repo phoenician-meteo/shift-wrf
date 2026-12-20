@@ -23,6 +23,7 @@ jobs:
           set +e
           H=https://meteohub.agenziaitaliameteo.it/api
           B=$H/opendata
+          for u in licenses license datasets/WRF_OL datasets/WRF_OL/license; do echo "--- $u"; curl -sS -m 30 "$H/$u" | head -c 1500; echo; done
           curl -sS -m 60 "$H/datasets" -o insiemi.json; echo "insiemi: $(wc -c < insiemi.json) byte"; head -c 800 insiemi.json; echo
           python3 - <<'P' > ids.txt
           import json, os, sys

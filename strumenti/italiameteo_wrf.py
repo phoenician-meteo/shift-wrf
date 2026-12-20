@@ -45,6 +45,7 @@ class Sorgente:
 
     def __init__(self, h):
         self.tipo = ec.codes_get(h, "gridType")
+        self.scansione = (ec.codes_get(h, "iScansNegatively"), ec.codes_get(h, "jScansPositively"))
         self.nx, self.ny = ec.codes_get(h, "Nx"), ec.codes_get(h, "Ny")
         self.rel = ec.codes_get(h, "uvRelativeToGrid") if self.tipo != "mercator" else 0
         la = ec.codes_get_array(h, "latitudes").reshape(self.ny, self.nx)
@@ -124,7 +125,7 @@ def main():
     src = Sorgente(prima)
     rif = min(k[0] for k in dati)
     passi = sorted(p for (r, p) in dati if r == rif)
-    print(f"{insieme}: griglia {src.tipo} {src.nx}x{src.ny}, vento relativo alla griglia {src.rel}, "
+    print(f"{insieme}: griglia {src.tipo} {src.nx}x{src.ny}, vento relativo alla griglia {src.rel}, scansione {src.scansione}, "
           f"corsa {rif:%Y-%m-%d %H} UTC, passi {passi[0]}-{passi[-1]} ({len(passi)})")
     nomi = []
     for z in ZONE:

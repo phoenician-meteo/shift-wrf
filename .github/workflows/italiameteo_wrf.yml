@@ -86,5 +86,5 @@ jobs:
         run: |
           lim=$(date -u -d "3 days ago" +%Y%m%d)
           gh release view italiameteo --json assets -q '.assets[].name' | grep -E '_[0-9]{10}\.grb2$' | while read -r a; do
-            d=$(echo "$a" | grep -oE '[0-9]{10}\.grb2$' | cut -c1-8); [ "$d" -lt "$lim" ] && gh release delete-asset italiameteo "$a" -y
-          done; true
+            d=$(echo "$a" | grep -oE '[0-9]{10}\.grb2$' | cut -c1-8); if [ "$d" -lt "$lim" ]; then gh release delete-asset italiameteo "$a" -y; fi
+          done || true

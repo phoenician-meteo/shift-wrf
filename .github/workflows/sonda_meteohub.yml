@@ -19,24 +19,34 @@ jobs:
       - name: Elenco e pacchetti
         env: {FILTRO: "${{ inputs.filtro }}"}
         run: |
-          B=https://meteohub.agenziaitaliameteo.it/api/opendata
-          curl -sS -m 60 "$B" -o elenco.json; echo "elenco: $(wc -c < elenco.json) byte"; head -c 1500 elenco.json; echo
-          python3 - <<'P' > scelti.txt
-          import json, os, re
+          H=https://meteohub.agenziaitaliameteo.it/api
+          B=$H/opendata
+          curl -sS -m 60 "$H/datasets" -o insiemi.json; echo "insiemi: $(wc -c < insiemi.json) byte"; head -c 800 insiemi.json; echo
+          python3 - <<'P' > ids.txt
+          import json, os, sys
           f = os.environ["FILTRO"].lower()
-          d = json.load(open("elenco.json"))
+          d = json.load(open("insiemi.json"))
           if isinstance(d, dict): d = d.get("data") or d.get("items") or list(d.values())[0]
-          voci = [x for x in d if f in json.dumps(x).lower()]
-          import collections, sys
-          print(f"{len(d)} voci in tutto, {len(voci)} con '{f}'", file=sys.stderr)
-          per = collections.defaultdict(list)
-          for x in voci:
-              per[x.get("dataset") or x.get("name") or "?"].append(x)
-          for k, v in per.items():
-              v.sort(key=lambda x: json.dumps(x.get("date", "")) + json.dumps(x.get("run", "")))
-              print(f"{k}: {len(v)} pacchetti, ultimo {json.dumps(v[-1])[:400]}", file=sys.stderr)
-              print(v[-1].get("filename") or v[-1].get("name"))
+          for x in d:
+              t = json.dumps(x).lower()
+              if f in t:
+                  print(json.dumps({k: x.get(k) for k in ("id", "name", "description", "category", "is_public", "format", "license")})[:500], file=sys.stderr)
+                  print(x.get("id") or x.get("name"))
           P
+          : > scelti.txt
+          while read -r id; do
+            curl -sS -m 60 "$H/datasets/$id/opendata" -o od.json
+            echo "--- opendata di $id: $(wc -c < od.json) byte"; head -c 700 od.json; echo
+            python3 -c "
+          import json,sys
+          d=json.load(open('od.json'))
+          if isinstance(d,dict): d=d.get('data') or d.get('items') or []
+          d=[x for x in d if isinstance(x,dict)]
+          d.sort(key=lambda x: str(x.get('date',''))+str(x.get('run','')))
+          print(len(d),'pacchetti; ultimi:',[ {k:x.get(k) for k in ('filename','date','run','size')} for x in d[-3:]], file=sys.stderr)
+          if d: print(d[-1].get('filename'))
+          " >> scelti.txt || true
+          done < ids.txt
           cat scelti.txt
           while read -r fn; do
             [ -z "$fn" ] && continue

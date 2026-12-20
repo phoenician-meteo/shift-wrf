@@ -24,5 +24,9 @@ jobs:
             curl -sS -m 60 "$u" -o a.js; echo "== $u $(wc -c < a.js)"
             grep -o '"/api/[A-Za-z0-9_/{}:.-]*"\|`/api/[^`]*`\|api/licen[A-Za-z0-9_/-]*' a.js | sort -u | head -80
           done
+          echo "--- dataset WRF_OL e WRF"; for d in WRF_OL WRF; do curl -sS -m 120 "$S/api/datasets/$d" | head -c 2500; echo; done
+          echo "--- testi di licenza dentro l'app"
+          curl -sS -m 60 "$S/app/main.afbb817b1da3acfa.js" -o m.js
+          grep -oiE '.{0,200}(CC[- ]BY[^"]{0,30}|Creative Commons|IODL|Open Data Licen[cs]e|licen[sz][ae]).{0,200}' m.js | grep -viE 'license-key|licenseKey' | head -25
           for u in api/licenses api/licences api/license-groups api/licgroups api/license_groups api/datasets/WRF_OL/licenses api/attributions; do
             echo "--- $u: $(curl -sS -m 20 -o r.txt -w '%{http_code}' $S/$u) $(head -c 700 r.txt)"; done

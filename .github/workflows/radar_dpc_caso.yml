@@ -10,6 +10,7 @@ on:
       fine: {default: "2024-08-19T05:00"}
       nome: {default: "porticello_20240819"}
       finestra: {default: "6000"}
+      indici: {description: "Indici esatti degli istanti (da-a), se già noti; vuoto = stima", default: ""}
 permissions:
   contents: write
 jobs:
@@ -33,7 +34,10 @@ jobs:
           t0 = dt.datetime.fromisoformat("${{ inputs.inizio }}"); t1 = dt.datetime.fromisoformat("${{ inputs.fine }}")
           i0 = N - int((fine - t0).total_seconds() // 300); i1 = N - int((fine - t1).total_seconds() // 300)
           w = int("${{ inputs.finestra }}")
-          for i in range(max(0, i0 - w), min(N, i1 + w // 4)):
+          a, b = (max(0, i0 - w), min(N, i1 + w // 4))
+          if "${{ inputs.indici }}":
+              a, b = (int(x) for x in "${{ inputs.indici }}".split("-")); b += 1
+          for i in range(a, b):
               print(f"italian-radar-dpc-sri.zarr/RR/{i}.0.0")
           for p in ("time/0", "x/0", "y/0", "lat/0.0", "lon/0.0", "missing_times/0", "crs/0"):
               print(f"italian-radar-dpc-sri.zarr/{p}")

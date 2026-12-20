@@ -1,0 +1,82 @@
+name: Phoenician largo 1 km ogni giorno (prova)
+
+# Phoenician a 1 km su un'area larga (sicilia-no: 1 km 190 x 145, dentro un 3 km 124 x 100), tutte le ore, non solo
+# quelle di luce. Giano, 19/12 11:06: "facciamo così... 24 ore su 24?"; 20/12 10:08: farlo girare qualche giorno ACCANTO a
+# Kothon, senza togliere niente, e confrontarli prima di decidere; 10:10: partire dopo le corse a 111 m di Porticello
+# (al più tardi a mezzogiorno), per non caricare GitHub.
+#
+# Una volta al giorno, sulla corsa ECMWF delle 00 (pronta verso le 09:30 UTC). Cinque pezzi da 13 ore di calcolo, le prime
+# 3 di avvio (fuori dal GRIB), 10 buone: dalle 18 UTC del giorno della corsa alle 16 UTC del secondo giorno dopo (46 ore,
+# un'ora di sovrapposizione tra i pezzi). Prova del 19/12: 13 ore in 5 h 37 (sotto il limite di 6 h di GitHub).
+# GRIB: phoenician_sicilia-no_<corsa>_h<inizio>_inv-no_2dom_1km.grb2 nella release prove-grib. Niente mappe per ora.
+#
+# GitHub salta spesso i lanci a orario: se manca, si lancia a mano da Actions → "Phoenician largo 1 km ogni giorno (prova)".
+
+run-name: "Phoenician largo 1 km · ${{ inputs.corsa || 'corsa più recente' }}"
+
+on:
+  schedule:
+    - cron: "17 11 * * *"   # corsa delle 00 (Kothon parte alle 10:47)
+  workflow_dispatch:
+    inputs:
+      corsa:
+        description: "Corsa ECMWF delle 00 (AAAAMMGG_00); vuoto = la più recente pronta"
+        default: ""
+
+permissions:
+  actions: write
+
+concurrency:
+  group: phoenician-largo
+  cancel-in-progress: false
+
+jobs:
+  lancia:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    env:
+      GH_TOKEN: ${{ github.token }}
+      CORSA: ${{ inputs.corsa }}
+      AREA_L: sicilia-no
+    steps:
+      - name: Cinque pezzi del 1 km largo
+        run: |
+          set -u
+          # 12/12: pronta se è completa sul sito ECMWF oppure sulla copia Google
+          pronta() { local d=${1%_*} h=${1#*_} G
+            for G in https://data.ecmwf.int/forecasts https://storage.googleapis.com/ecmwf-open-data; do
+              ok=1; for t in sfc pl; do curl -sfI -m 30 -o /dev/null "$G/$d/${h}z/ifs/0p1/oper/${d}${h}0000-${2}h-oper-fc-$t.index" || ok=0; done; [ $ok = 1 ] && return 0; done; return 1; }
+          ts() { date -u -d "${1:0:4}-${1:4:2}-${1:6:2} ${1:9:2}:00" +%s; }
+          oggi=$(date -u +%Y%m%d); ieri=$(date -u -d yesterday +%Y%m%d)
+          if [ -n "$CORSA" ]; then corsa="$CORSA"; prima="$CORSA"; dopo="$CORSA"; attese=0
+          else prima="${oggi}_00"; dopo="${ieri}_00"; corsa=""; attese=21; fi
+          # l'ultima ora che serve: +66 (le 18 UTC del secondo giorno dopo la corsa)
+          ultima_ora() { echo 66; }
+          if [ -z "$corsa" ]; then
+            n=0
+            until pronta "$prima" "$(ultima_ora "$prima")"; do
+              n=$((n+1)); [ $n -gt $attese ] && break
+              echo "$(date -u +%H:%M) ECMWF $prima non ancora pronta: riprovo tra 10 minuti ($n di $attese)"; sleep 600
+            done
+            if pronta "$prima" "$(ultima_ora "$prima")"; then corsa="$prima"; else corsa="$dopo"; echo "ripiego sulla corsa $dopo"; fi
+          fi
+          primo=15
+          if gh run list -R "$GITHUB_REPOSITORY" --workflow prova_wrf.yml --limit 100 --json displayTitle,conclusion \
+               -q '.[] | select(.conclusion != "failure" and .conclusion != "cancelled") | .displayTitle' \
+               | grep -q "Prova WRF · $AREA_L · corsa $corsa +$primo "; then
+            echo "### Phoenician largo, corsa $corsa: già lanciata, salto" >> "$GITHUB_STEP_SUMMARY"; exit 0
+          fi
+          # posti: almeno 5 liberi su 20 (al più due ore di attesa)
+          for i in $(seq 1 12); do
+            occ=$(gh run list -R "$GITHUB_REPOSITORY" --limit 100 --json status -q '[.[] | select(.status=="in_progress" or .status=="queued")] | length')
+            [ "$occ" -le 12 ] && break
+            echo "$(date -u +%H:%M) $occ lavori in corso: aspetto 10 minuti"; sleep 600
+          done
+          for p in 15 24 33 42 51; do
+            gh workflow run prova_wrf.yml -R "$GITHUB_REPOSITORY" --ref main \
+              -f area=$AREA_L -f corsa="$corsa" -f inizio=$p -f ore=13 -f max_dom=2 \
+              -f rilievo=copdem+default -f inviluppo=no -f costa=si -f grib=si -f domini_grib=2 -f avvio_grib=3
+            echo "- pezzo da +$p (buone da +$((p+3)) a +$((p+13)))" >> "$GITHUB_STEP_SUMMARY"
+            sleep 3
+          done
+          echo "### Phoenician largo 1 km, corsa $corsa: cinque pezzi lanciati" >> "$GITHUB_STEP_SUMMARY"

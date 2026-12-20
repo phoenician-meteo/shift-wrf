@@ -16,7 +16,7 @@
  fine_input_stream        = 0, 0, 2, 2,
  io_form_auxinput2        = 2,
  history_interval         = 60, 15, 15, 2,
- frames_per_outfile       = 1000, 1000, 1000, 1000,
+ frames_per_outfile       = 3, 4, 4, 15,
  restart                  = .false.,
  restart_interval         = 100000,
  io_form_history          = 2,

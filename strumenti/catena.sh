@@ -55,8 +55,14 @@ wrf)
   rm -f rsl.*
   [ -f $L/variante.txt ] && grep -q "^dopo_real" $L/variante.txt && { python3 $R/strumenti/variante.py namelist.input $L/variante.txt --dopo-real || exit 1; cp namelist.input $REG/namelist.input.wrf; }
   t=$(secondi)
-  mpirun --allow-run-as-root --oversubscribe -np $NP ./wrf.exe > $REG/wrf.mpirun.txt 2>&1
-  echo "wrf: codice $? in $(( $(secondi) - t )) s"
+  # 20/12: a che punto è, ogni 10 minuti nel registro; e un tetto di tempo (WRF_MAX_MIN, 330 minuti) che lascia al lavoro
+  # di GitHub il tempo di salvare le uscite già scritte, invece di perdere tutto al limite delle 6 ore.
+  ( while sleep 600; do echo "$(date -u +%H:%M) avanzamento: $(grep -h 'Timing for main' rsl.error.0000 2>/dev/null | tail -1 | cut -c1-90)"; done ) &
+  AVANZ=$!
+  timeout ${WRF_MAX_MIN:-330}m mpirun --allow-run-as-root --oversubscribe -np $NP ./wrf.exe > $REG/wrf.mpirun.txt 2>&1
+  cod=$?; kill $AVANZ 2>/dev/null
+  [ $cod = 124 ] && echo "wrf fermato dal tetto di ${WRF_MAX_MIN:-330} minuti: salvo le uscite che ci sono"
+  echo "wrf: codice $cod in $(( $(secondi) - t )) s"
   cp rsl.error.0000 $REG/wrf.rsl.error.0000 2>/dev/null; tail -4 rsl.error.0000
   for f in wrfout_d0*; do [ -e "$f" ] && mv "$f" "$L/uscite/${f//:/_}"; done
   ls -l $L/uscite | awk 'NR>1{print $5, $9}'

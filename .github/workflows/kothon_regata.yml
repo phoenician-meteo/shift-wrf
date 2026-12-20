@@ -54,7 +54,7 @@ jobs:
           elif [ "$(date -u +%H)" -ge 17 ]; then prima="${oggi}_12"; dopo="${oggi}_00"; corsa=""; attese=15
           else prima="${oggi}_00"; dopo="${ieri}_12"; corsa=""; attese=18; fi
           if [ -z "$corsa" ]; then
-            n=0; ultimo=$(( $(ore_a "$prima" 08) + 10 ))
+            n=0; ultimo=$(( ( $(ore_a "$prima" 08) + 10 + 2 ) / 3 * 3 ))  # 0p1 ogni 3 ore (20/12)
             until pronta "$prima" "$ultimo"; do
               n=$((n+1)); [ $n -gt $attese ] && break
               echo "$(date -u +%H:%M) ECMWF $prima non ancora pronta fino a +$ultimo: riprovo tra 10 minuti ($n di $attese)"; sleep 600

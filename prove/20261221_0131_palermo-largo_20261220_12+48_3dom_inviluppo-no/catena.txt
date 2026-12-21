@@ -1,0 +1,58 @@
+dati fissi in /lavoro/geog/WPS_GEOG/; risoluzione del rilievo dei domini fini: copdem+default; partenza ritardata: 3:3
+geogrid: codice 0 in 6 s
+!  Successful completion of geogrid.        !
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+geo_em.d01.nc
+geo_em.d02.nc
+geo_em.d03.nc
+# Costa e uso del suolo da WorldCover
+
+| File | Maglia | Celle coperte | Cambiate in terra | Cambiate in mare | Terra falsa prima → dopo | Mare falso prima → dopo |
+|---|---|---|---|---|---|---|
+| geo_em.d01.nc | 3000 m | – | saltato (maglia larga) | | | |
+| geo_em.d02.nc | 1000 m | 11088 di 11088 | 25 | 223 | 112 → 0 | 15 → 0 |
+| geo_em.d03.nc | 333 m | 11583 di 11583 | 4 | 598 | 494 → 0 | 0 → 0 |
+
+Terra falsa: celle segnate terra con il centro in mare vero a più di mezza maglia dalla costa (la prova di Fable chiede 0 dopo). Mare falso: il contrario.
+metgrid: codice 0 in 3 s
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+Note: The following floating-point exceptions are signalling: IEEE_OVERFLOW_FLAG
+met_em.d01.2026-12-22_12:00:00.nc
+met_em.d01.2026-12-22_15:00:00.nc
+met_em.d01.2026-12-22_18:00:00.nc
+met_em.d02.2026-12-22_12:00:00.nc
+met_em.d02.2026-12-22_15:00:00.nc
+met_em.d02.2026-12-22_18:00:00.nc
+met_em.d03.2026-12-22_15:00:00.nc
+met_em.d03.2026-12-22_18:00:00.nc
+livelli di metgrid: 15
+/lavoro/repo/strumenti/catena.sh: line 49: ulimit: stack size: cannot modify limit: Operation not permitted
+processori: 4
+ulimit -s non cambiato
+real: codice 0 in 5 s
+d03 2026-12-22_15:00:00 Timing for loop #    1 =          1 s.
+d01 2026-12-22_18:00:00 real_em: SUCCESS COMPLETE REAL_EM INIT
+23:09 avanzamento: Timing for main: time 2026-12-22_12:31:42 on domain   2:    0.78472 elapsed seconds
+23:19 avanzamento: Timing for main: time 2026-12-22_13:15:36 on domain   1:    3.88316 elapsed seconds
+23:29 avanzamento: Timing for main: time 2026-12-22_13:58:36 on domain   2:    0.78839 elapsed seconds
+23:39 avanzamento: Timing for main: time 2026-12-22_14:41:00 on domain   2:    0.84673 elapsed seconds
+23:49 avanzamento: Timing for main: time 2026-12-22_15:06:01 on domain   3:    0.87297 elapsed seconds
+23:59 avanzamento: Timing for main: time 2026-12-22_15:16:52 on domain   3:    0.79926 elapsed seconds
+00:09 avanzamento: Timing for main: time 2026-12-22_15:27:33 on domain   3:    0.89491 elapsed seconds
+00:19 avanzamento: Timing for main: time 2026-12-22_15:38:34 on domain   3:    0.82889 elapsed seconds
+00:29 avanzamento: Timing for main: time 2026-12-22_15:49:42 on domain   2:    4.98492 elapsed seconds
+00:39 avanzamento: Timing for main: time 2026-12-22_16:00:40 on domain   3:    0.85851 elapsed seconds
+00:49 avanzamento: Timing for main: time 2026-12-22_16:12:00 on domain   1:   15.46600 elapsed seconds
+00:59 avanzamento: Timing for main: time 2026-12-22_16:23:22 on domain   3:    0.85475 elapsed seconds
+01:09 avanzamento: Timing for main: time 2026-12-22_16:34:42 on domain   2:    4.82358 elapsed seconds
+01:19 avanzamento: Timing for main: time 2026-12-22_16:46:10 on domain   3:    0.86679 elapsed seconds
+01:29 avanzamento: Timing for main: time 2026-12-22_16:57:34 on domain   3:    0.85148 elapsed seconds
+wrf: codice 0 in 9127 s
+Timing for Writing wrfout_d02_2026-12-22_17:00:00 for domain        2:    1.17173 elapsed seconds
+Timing for main: time 2026-12-22_17:00:00 on domain   1:   17.40797 elapsed seconds
+Timing for Writing wrfout_d01_2026-12-22_17:00:00 for domain        1:    1.17516 elapsed seconds
+d01 2026-12-22_17:00:00 wrf: SUCCESS COMPLETE WRF
+148841568 wrfout_d01_2026-12-22_12_00_00
+579483812 wrfout_d02_2026-12-22_12_00_00
+239869019 wrfout_d03_2026-12-22_15_00_00
+fine: 9154 s

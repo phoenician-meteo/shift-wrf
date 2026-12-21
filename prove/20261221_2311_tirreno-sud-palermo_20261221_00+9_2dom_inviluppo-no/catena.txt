@@ -1,0 +1,63 @@
+dati fissi in /lavoro/geog/WPS_GEOG/; risoluzione del rilievo dei domini fini: copdem+default; partenza ritardata: nessuna
+geogrid: codice 0 in 4 s
+!  Successful completion of geogrid.        !
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+geo_em.d01.nc
+geo_em.d02.nc
+# Costa e uso del suolo da WorldCover
+
+| File | Maglia | Celle coperte | Cambiate in terra | Cambiate in mare | Terra falsa prima → dopo | Mare falso prima → dopo |
+|---|---|---|---|---|---|---|
+| geo_em.d01.nc | 3000 m | – | saltato (maglia larga) | | | |
+| geo_em.d02.nc | 1000 m | 4536 di 4536 | 4 | 124 | 62 → 0 | 1 → 0 |
+
+Terra falsa: celle segnate terra con il centro in mare vero a più di mezza maglia dalla costa (la prova di Fable chiede 0 dopo). Mare falso: il contrario.
+metgrid: codice 0 in 5 s
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+Note: The following floating-point exceptions are signalling: IEEE_OVERFLOW_FLAG
+met_em.d01.2026-12-21_09:00:00.nc
+met_em.d01.2026-12-21_12:00:00.nc
+met_em.d01.2026-12-21_15:00:00.nc
+met_em.d01.2026-12-21_18:00:00.nc
+met_em.d01.2026-12-21_21:00:00.nc
+met_em.d01.2026-12-22_00:00:00.nc
+met_em.d02.2026-12-21_09:00:00.nc
+met_em.d02.2026-12-21_12:00:00.nc
+met_em.d02.2026-12-21_15:00:00.nc
+met_em.d02.2026-12-21_18:00:00.nc
+met_em.d02.2026-12-21_21:00:00.nc
+met_em.d02.2026-12-22_00:00:00.nc
+livelli di metgrid: 15
+/lavoro/repo/strumenti/catena.sh: line 49: ulimit: stack size: cannot modify limit: Operation not permitted
+processori: 4
+ulimit -s non cambiato
+real: codice 0 in 7 s
+d02 2026-12-21_09:00:00 Timing for loop #    1 =          0 s.
+d01 2026-12-22_00:00:00 real_em: SUCCESS COMPLETE REAL_EM INIT
+20:05 avanzamento: Timing for main: time 2026-12-21_09:38:24 on domain   1:    3.28627 elapsed seconds
+20:15 avanzamento: Timing for main: time 2026-12-21_10:21:54 on domain   1:    3.45019 elapsed seconds
+20:25 avanzamento: Timing for main: time 2026-12-21_11:05:42 on domain   1:    3.43383 elapsed seconds
+20:35 avanzamento: Timing for main: time 2026-12-21_11:48:18 on domain   1:    3.42866 elapsed seconds
+20:45 avanzamento: Timing for main: time 2026-12-21_12:33:30 on domain   2:    0.22833 elapsed seconds
+20:55 avanzamento: Timing for main: time 2026-12-21_13:17:24 on domain   1:    3.41856 elapsed seconds
+21:05 avanzamento: Timing for main: time 2026-12-21_14:02:06 on domain   1:    3.43933 elapsed seconds
+21:15 avanzamento: Timing for main: time 2026-12-21_14:46:30 on domain   1:    3.38857 elapsed seconds
+21:25 avanzamento: Timing for main: time 2026-12-21_15:31:30 on domain   1:    3.44830 elapsed seconds
+21:35 avanzamento: Timing for main: time 2026-12-21_16:17:48 on domain   2:    0.26061 elapsed seconds
+21:45 avanzamento: Timing for main: time 2026-12-21_17:06:36 on domain   1:    3.47981 elapsed seconds
+21:55 avanzamento: Timing for main: time 2026-12-21_17:54:54 on domain   1:    9.12921 elapsed seconds
+22:05 avanzamento: Timing for main: time 2026-12-21_18:43:48 on domain   1:    3.39683 elapsed seconds
+22:15 avanzamento: Timing for main: time 2026-12-21_19:32:30 on domain   2:    0.24830 elapsed seconds
+22:25 avanzamento: Timing for main: time 2026-12-21_20:21:18 on domain   1:    3.44528 elapsed seconds
+22:35 avanzamento: Timing for main: time 2026-12-21_21:09:54 on domain   1:    3.62915 elapsed seconds
+22:45 avanzamento: Timing for main: time 2026-12-21_21:57:36 on domain   1:    3.57716 elapsed seconds
+22:55 avanzamento: Timing for main: time 2026-12-21_22:45:18 on domain   1:    3.39080 elapsed seconds
+23:05 avanzamento: Timing for main: time 2026-12-21_23:35:42 on domain   1:    3.39646 elapsed seconds
+wrf: codice 0 in 11691 s
+Timing for Writing wrfout_d02_2026-12-22_00:00:00 for domain        2:    0.32763 elapsed seconds
+Timing for main: time 2026-12-22_00:00:00 on domain   1:    3.73980 elapsed seconds
+Timing for Writing wrfout_d01_2026-12-22_00:00:00 for domain        1:    3.50646 elapsed seconds
+d01 2026-12-22_00:00:00 wrf: SUCCESS COMPLETE WRF
+1687263696 wrfout_d01_2026-12-21_09_00_00
+172231343 wrfout_d02_2026-12-21_09_00_00
+fine: 11736 s

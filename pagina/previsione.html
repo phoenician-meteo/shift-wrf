@@ -93,9 +93,9 @@ const BASE = "https://raw.githubusercontent.com/Phoenician-Meteo/shift-wrf/previ
 // dal più largo al più fine: il più fine si disegna sopra, gli altri restano intorno (Giano, 10/12)
 const LIVELLI = [
   { k: "tirreno-sud", nome: "Phoenician 3 km", corto: "3 km", colore: "#9cc3df" },
-  // 20/12 (Giano): il 1 km largo sulla Sicilia nord-occidentale, in prova accanto a Kothon
-  { k: "sicilia-largo", nome: "Phoenician 1 km largo", corto: "1 km largo", colore: "#b9d47a" },
-  { k: "golfo-palermo", nome: "Phoenician 1 km", corto: "1 km", colore: "#7fbf8f" },
+  // 20/12 (Giano): il 1 km largo sulla Sicilia nord-occidentale. 21/12 (Giano): due 1 km insieme non hanno senso,
+  // resta solo il largo; il 1 km piccolo del golfo (golfo-palermo) non è più sulla pagina.
+  { k: "sicilia-largo", nome: "Phoenician 1 km", corto: "1 km", colore: "#7fbf8f" },
   { k: "kothon-golfo", nome: "Kothon 333 m", corto: "333 m", colore: "#e8b04f" },
 ];
 // il fondo fisso: rilievo e curve di livello, sempre, anche dove i modelli non ci sono

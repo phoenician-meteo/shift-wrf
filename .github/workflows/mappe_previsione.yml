@@ -16,7 +16,7 @@ on:
   workflow_dispatch:
     inputs:
       area:
-        description: "eolie (1 km), tirreno-sud (3 km), golfo-palermo (1 km), kothon-palermo (333 m)"
+        description: "tirreno-sud (3 km), sicilia-largo (1 km), kothon-golfo (333 m); anche golfo-palermo, eolie a mano"
         default: ""
       corsa:
         description: "AAAAMMGG_HH; vuoto = l'ultima corsa intera"
@@ -45,7 +45,7 @@ jobs:
       - name: Immagini, area per area
         run: |
           # con il lancio a orario: tutte le aree, ognuna solo se ha una corsa intera nuova; a mano: l'area scelta
-          if [ "${{ github.event_name }}" != workflow_dispatch ] || [ -z "${{ inputs.area }}" ]; then LISTA="tirreno-sud sicilia-largo golfo-palermo kothon-golfo"; else LISTA="$AREA"; fi
+          if [ "${{ github.event_name }}" != workflow_dispatch ] || [ -z "${{ inputs.area }}" ]; then LISTA="tirreno-sud sicilia-largo kothon-golfo"  # 21/12: il 1 km piccolo del golfo non si disegna più; else LISTA="$AREA"; fi
           id=$(gh api repos/${{ github.repository }}/releases/tags/prove-grib --jq .id)
           gh api --paginate "repos/${{ github.repository }}/releases/$id/assets?per_page=100" --jq '.[].name' > nomi.txt
           : > fatte.txt

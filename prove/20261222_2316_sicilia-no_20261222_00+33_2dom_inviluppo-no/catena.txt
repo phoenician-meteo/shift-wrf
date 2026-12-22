@@ -1,0 +1,95 @@
+dati fissi in /lavoro/geog/WPS_GEOG/; risoluzione del rilievo dei domini fini: copdem+default; partenza ritardata: nessuna
+geogrid: codice 0 in 5 s
+!  Successful completion of geogrid.        !
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+geo_em.d01.nc
+geo_em.d02.nc
+# Costa e uso del suolo da WorldCover
+
+| File | Maglia | Celle coperte | Cambiate in terra | Cambiate in mare | Terra falsa prima → dopo | Mare falso prima → dopo |
+|---|---|---|---|---|---|---|
+| geo_em.d01.nc | 3000 m | – | saltato (maglia larga) | | | |
+| geo_em.d02.nc | 1000 m | 27216 di 27216 | 43 | 294 | 125 → 0 | 15 → 0 |
+
+Terra falsa: celle segnate terra con il centro in mare vero a più di mezza maglia dalla costa (la prova di Fable chiede 0 dopo). Mare falso: il contrario.
+metgrid: codice 0 in 5 s
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+Note: The following floating-point exceptions are signalling: IEEE_OVERFLOW_FLAG IEEE_UNDERFLOW_FLAG IEEE_DENORMAL
+met_em.d01.2026-12-23_09:00:00.nc
+met_em.d01.2026-12-23_12:00:00.nc
+met_em.d01.2026-12-23_15:00:00.nc
+met_em.d01.2026-12-23_18:00:00.nc
+met_em.d01.2026-12-23_21:00:00.nc
+met_em.d02.2026-12-23_09:00:00.nc
+met_em.d02.2026-12-23_12:00:00.nc
+met_em.d02.2026-12-23_15:00:00.nc
+met_em.d02.2026-12-23_18:00:00.nc
+met_em.d02.2026-12-23_21:00:00.nc
+livelli di metgrid: 15
+/lavoro/repo/strumenti/catena.sh: line 49: ulimit: stack size: cannot modify limit: Operation not permitted
+processori: 4
+ulimit -s non cambiato
+real: codice 0 in 6 s
+d02 2026-12-23_09:00:00 Timing for loop #    1 =          3 s.
+d01 2026-12-23_21:00:00 real_em: SUCCESS COMPLETE REAL_EM INIT
+18:10 avanzamento: Timing for main: time 2026-12-23_09:15:18 on domain   1:    9.89279 elapsed seconds
+18:20 avanzamento: Timing for main: time 2026-12-23_09:37:30 on domain   1:    8.28770 elapsed seconds
+18:30 avanzamento: Timing for main: time 2026-12-23_09:59:36 on domain   2:    1.88750 elapsed seconds
+18:40 avanzamento: Timing for main: time 2026-12-23_10:21:06 on domain   2:    1.86690 elapsed seconds
+18:50 avanzamento: Timing for main: time 2026-12-23_10:43:12 on domain   1:    7.68545 elapsed seconds
+19:00 avanzamento: Timing for main: time 2026-12-23_11:05:00 on domain   2:    1.93357 elapsed seconds
+19:10 avanzamento: Timing for main: time 2026-12-23_11:27:06 on domain   2:    1.89620 elapsed seconds
+19:20 avanzamento: Timing for main: time 2026-12-23_11:49:00 on domain   2:    1.90294 elapsed seconds
+19:30 avanzamento: Timing for main: time 2026-12-23_12:10:42 on domain   2:    1.94989 elapsed seconds
+19:40 avanzamento: Timing for main: time 2026-12-23_12:32:42 on domain   1:    7.40085 elapsed seconds
+19:50 avanzamento: Timing for main: time 2026-12-23_12:55:12 on domain   1:    7.41748 elapsed seconds
+20:00 avanzamento: Timing for main: time 2026-12-23_13:17:18 on domain   2:    1.90452 elapsed seconds
+20:10 avanzamento: Timing for main: time 2026-12-23_13:39:36 on domain   1:    7.40473 elapsed seconds
+20:20 avanzamento: Timing for main: time 2026-12-23_14:01:30 on domain   1:    7.46009 elapsed seconds
+20:30 avanzamento: Timing for main: time 2026-12-23_14:24:00 on domain   1:    7.39831 elapsed seconds
+20:40 avanzamento: Timing for main: time 2026-12-23_14:46:30 on domain   1:    7.45119 elapsed seconds
+20:50 avanzamento: Timing for main: time 2026-12-23_15:09:00 on domain   1:    7.34568 elapsed seconds
+21:00 avanzamento: Timing for main: time 2026-12-23_15:30:54 on domain   1:    7.37078 elapsed seconds
+21:10 avanzamento: Timing for main: time 2026-12-23_15:53:54 on domain   2:    1.86186 elapsed seconds
+21:20 avanzamento: Timing for main: time 2026-12-23_16:17:18 on domain   2:    1.86237 elapsed seconds
+21:30 avanzamento: Timing for main: time 2026-12-23_16:40:42 on domain   2:    1.86742 elapsed seconds
+21:40 avanzamento: Timing for main: time 2026-12-23_17:04:12 on domain   1:    7.37437 elapsed seconds
+21:50 avanzamento: Timing for main: time 2026-12-23_17:27:48 on domain   2:    1.85971 elapsed seconds
+22:00 avanzamento: Timing for main: time 2026-12-23_17:51:18 on domain   1:    7.21066 elapsed seconds
+22:10 avanzamento: Timing for main: time 2026-12-23_18:15:00 on domain   1:    7.30475 elapsed seconds
+22:20 avanzamento: Timing for main: time 2026-12-23_18:38:42 on domain   1:    7.24416 elapsed seconds
+22:30 avanzamento: Timing for main: time 2026-12-23_19:02:18 on domain   2:    1.79338 elapsed seconds
+22:40 avanzamento: Timing for main: time 2026-12-23_19:26:06 on domain   1:    7.29374 elapsed seconds
+22:50 avanzamento: Timing for main: time 2026-12-23_19:49:48 on domain   1:    7.29232 elapsed seconds
+23:00 avanzamento: Timing for main: time 2026-12-23_20:13:12 on domain   1:    7.96266 elapsed seconds
+23:10 avanzamento: Timing for main: time 2026-12-23_20:36:48 on domain   2:    1.88229 elapsed seconds
+wrf fermato dal tetto di 315 minuti: salvo le uscite che ci sono
+wrf: codice 124 in 18901 s
+Timing for main: time 2026-12-23_20:48:18 on domain   2:    1.95894 elapsed seconds
+Timing for main: time 2026-12-23_20:48:18 on domain   1:    8.25581 elapsed seconds
+Timing for main: time 2026-12-23_20:48:24 on domain   2:    1.85597 elapsed seconds
+Timing for main: time 2026-12-23_20:48:30 on domain   2:    1.92507 elapsed seconds
+313906333 wrfout_d01_2026-12-23_09_00_00
+2724097850 wrfout_d02_2026-12-23_09_00_00
+wrf non è riuscito
+== rsl.error.0000
+Timing for main: time 2026-12-23_20:48:18 on domain   1:    8.25581 elapsed seconds
+Timing for main: time 2026-12-23_20:48:24 on domain   2:    1.85597 elapsed seconds
+Timing for main: time 2026-12-23_20:48:30 on domain   2:    1.92507 elapsed seconds
+== rsl.error.0001
+d01 2026-12-23_12:00:00  Input data is acceptable to use:
+d01 2026-12-23_15:00:00  Input data is acceptable to use:
+d01 2026-12-23_18:00:00  Input data is acceptable to use:
+== rsl.error.0002
+d01 2026-12-23_12:00:00  Input data is acceptable to use:
+d01 2026-12-23_15:00:00  Input data is acceptable to use:
+d01 2026-12-23_18:00:00  Input data is acceptable to use:
+== rsl.error.0003
+d01 2026-12-23_12:00:00  Input data is acceptable to use:
+d01 2026-12-23_15:00:00  Input data is acceptable to use:
+d01 2026-12-23_18:00:00  Input data is acceptable to use:
+ starting wrf task            0  of            4
+ starting wrf task            1  of            4
+ starting wrf task            3  of            4
+ starting wrf task            2  of            4
+fine: 18935 s

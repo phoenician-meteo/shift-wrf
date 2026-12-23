@@ -1,0 +1,65 @@
+dati fissi in /lavoro/geog/WPS_GEOG/; risoluzione del rilievo dei domini fini: copdem+default; partenza ritardata: 3:3
+geogrid: codice 0 in 4 s
+!  Successful completion of geogrid.        !
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+geo_em.d01.nc
+geo_em.d02.nc
+geo_em.d03.nc
+# Costa e uso del suolo da WorldCover
+
+| File | Maglia | Celle coperte | Cambiate in terra | Cambiate in mare | Terra falsa prima → dopo | Mare falso prima → dopo |
+|---|---|---|---|---|---|---|
+| geo_em.d01.nc | 3000 m | – | saltato (maglia larga) | | | |
+| geo_em.d02.nc | 1000 m | 11088 di 11088 | 25 | 223 | 112 → 0 | 15 → 0 |
+| geo_em.d03.nc | 333 m | 11583 di 11583 | 4 | 598 | 494 → 0 | 0 → 0 |
+
+Terra falsa: celle segnate terra con il centro in mare vero a più di mezza maglia dalla costa (la prova di Fable chiede 0 dopo). Mare falso: il contrario.
+metgrid: codice 0 in 3 s
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+Note: The following floating-point exceptions are signalling: IEEE_OVERFLOW_FLAG
+met_em.d01.2026-12-24_06:00:00.nc
+met_em.d01.2026-12-24_09:00:00.nc
+met_em.d01.2026-12-24_12:00:00.nc
+met_em.d01.2026-12-24_15:00:00.nc
+met_em.d02.2026-12-24_06:00:00.nc
+met_em.d02.2026-12-24_09:00:00.nc
+met_em.d02.2026-12-24_12:00:00.nc
+met_em.d02.2026-12-24_15:00:00.nc
+met_em.d03.2026-12-24_09:00:00.nc
+met_em.d03.2026-12-24_12:00:00.nc
+met_em.d03.2026-12-24_15:00:00.nc
+livelli di metgrid: 15
+/lavoro/repo/strumenti/catena.sh: line 49: ulimit: stack size: cannot modify limit: Operation not permitted
+processori: 4
+ulimit -s non cambiato
+real: codice 0 in 5 s
+d03 2026-12-24_09:00:00 Timing for loop #    1 =          1 s.
+d01 2026-12-24_15:00:00 real_em: SUCCESS COMPLETE REAL_EM INIT
+21:27 avanzamento: Timing for main: time 2026-12-24_06:43:12 on domain   1:    2.97264 elapsed seconds
+21:37 avanzamento: Timing for main: time 2026-12-24_07:38:54 on domain   2:    0.66629 elapsed seconds
+21:47 avanzamento: Timing for main: time 2026-12-24_08:34:48 on domain   1:    2.90751 elapsed seconds
+21:57 avanzamento: Timing for main: time 2026-12-24_09:08:00 on domain   2:    3.60718 elapsed seconds
+22:07 avanzamento: Timing for main: time 2026-12-24_09:22:18 on domain   3:    0.67313 elapsed seconds
+22:17 avanzamento: Timing for main: time 2026-12-24_09:36:54 on domain   1:   11.96825 elapsed seconds
+22:27 avanzamento: Timing for main: time 2026-12-24_09:51:19 on domain   3:    0.60202 elapsed seconds
+22:37 avanzamento: Timing for main: time 2026-12-24_10:06:18 on domain   1:   11.72260 elapsed seconds
+22:47 avanzamento: Timing for main: time 2026-12-24_10:20:58 on domain   3:    0.60767 elapsed seconds
+22:57 avanzamento: Timing for main: time 2026-12-24_10:35:51 on domain   3:    0.64896 elapsed seconds
+23:07 avanzamento: Timing for main: time 2026-12-24_10:50:19 on domain   3:    0.61775 elapsed seconds
+23:17 avanzamento: Timing for main: time 2026-12-24_11:05:06 on domain   1:   11.96964 elapsed seconds
+23:27 avanzamento: Timing for main: time 2026-12-24_11:19:45 on domain   3:    0.66436 elapsed seconds
+23:37 avanzamento: Timing for main: time 2026-12-24_11:34:18 on domain   2:    3.61043 elapsed seconds
+23:47 avanzamento: Timing for main: time 2026-12-24_11:48:54 on domain   1:   11.93247 elapsed seconds
+23:57 avanzamento: Timing for main: time 2026-12-24_12:03:24 on domain   2:    3.67862 elapsed seconds
+00:07 avanzamento: Timing for main: time 2026-12-24_12:18:04 on domain   3:    0.62154 elapsed seconds
+00:17 avanzamento: Timing for main: time 2026-12-24_12:32:42 on domain   1:   11.81938 elapsed seconds
+00:27 avanzamento: Timing for main: time 2026-12-24_12:47:37 on domain   3:    0.61346 elapsed seconds
+wrf: codice 0 in 11900 s
+Timing for Writing wrfout_d02_2026-12-24_13:00:00 for domain        2:    0.88428 elapsed seconds
+Timing for main: time 2026-12-24_13:00:00 on domain   1:   13.57413 elapsed seconds
+Timing for Writing wrfout_d01_2026-12-24_13:00:00 for domain        1:    0.84362 elapsed seconds
+d01 2026-12-24_13:00:00 wrf: SUCCESS COMPLETE WRF
+186087326 wrfout_d01_2026-12-24_06_00_00
+718516284 wrfout_d02_2026-12-24_06_00_00
+382164480 wrfout_d03_2026-12-24_09_00_00
+fine: 11931 s

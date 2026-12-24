@@ -1,0 +1,10 @@
+# Passo di tempo adattivo (24/12, per sicilia-nord): WRF allunga il passo finché il numero di Courant lo permette.
+# Di solito 30-50 % più veloce con venti normali; più lento solo con venti fortissimi. Da provare prima di usarlo.
+domains use_adaptive_time_step = .true.
+domains step_to_output_time = .true.
+domains target_cfl = 1.2, 1.2, 1.2,
+domains target_hcfl = 0.84, 0.84, 0.84,
+domains max_step_increase_pct = 5, 51, 51,
+domains starting_time_step = -1, -1, -1,
+domains max_time_step = -1, -1, -1,
+domains min_time_step = -1, -1, -1,

@@ -119,8 +119,10 @@ jobs:
           test -s "lavoro/ecmwf_${RE}_${CORSA}z.grib2" || { echo "ECMWF $CORSA non disponibile"; exit 1; }
           python strumenti/intermedi.py "lavoro/ecmwf_${RE}_${CORSA}z.grib2" lavoro/intermedi "$passi"
           rm -f lavoro/*.grib2
-          echo "T0=$(date -u -d "${d} ${CORSA#*_}:00 +${INIZIO} hours" +%Y-%m-%d_%H)" >> "$GITHUB_ENV"
-          echo "T1=$(date -u -d "${d} ${CORSA#*_}:00 +${ultimo} hours" +%Y-%m-%d_%H)" >> "$GITHUB_ENV"
+          # 25/12: in secondi, non con "+N hours": sul runner ARM (e in altri sistemi) "00:00 +15" si legge come fuso orario +15
+          e0=$(date -u -d "${d} ${CORSA#*_}:00" +%s)
+          echo "T0=$(date -u -d @$(( e0 + INIZIO * 3600 )) +%Y-%m-%d_%H)" >> "$GITHUB_ENV"
+          echo "T1=$(date -u -d @$(( e0 + ultimo * 3600 )) +%Y-%m-%d_%H)" >> "$GITHUB_ENV"
       - name: Dati fissi
         run: |
           # F59.5 (8/12/2026): le tessere di Kothon (aree/eolie-tessera-*) usano i dati fissi dell'area eolie

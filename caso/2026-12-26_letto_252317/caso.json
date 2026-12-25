@@ -1,0 +1,2713 @@
+{
+ "giorno": "2026-12-26",
+ "disaccordi_eolie": [
+  {
+   "ora": 0,
+   "a": "ECMWF 0,25",
+   "b": "GFS",
+   "quota_pc": 48
+  },
+  {
+   "ora": 0,
+   "a": "ECMWF HRES",
+   "b": "GFS",
+   "quota_pc": 43
+  },
+  {
+   "ora": 1,
+   "a": "ECMWF 0,25",
+   "b": "GFS",
+   "quota_pc": 38
+  },
+  {
+   "ora": 1,
+   "a": "ECMWF HRES",
+   "b": "GFS",
+   "quota_pc": 46
+  },
+  {
+   "ora": 3,
+   "a": "ECMWF 0,25",
+   "b": "ICON-2I",
+   "quota_pc": 26
+  },
+  {
+   "ora": 3,
+   "a": "GFS",
+   "b": "ICON globale",
+   "quota_pc": 28
+  },
+  {
+   "ora": 3,
+   "a": "ICON-EU",
+   "b": "ICON-2I",
+   "quota_pc": 27
+  },
+  {
+   "ora": 3,
+   "a": "ICON globale",
+   "b": "ICON-2I",
+   "quota_pc": 36
+  },
+  {
+   "ora": 4,
+   "a": "ECMWF 0,25",
+   "b": "ICON-2I",
+   "quota_pc": 27
+  },
+  {
+   "ora": 4,
+   "a": "ECMWF HRES",
+   "b": "ICON-2I",
+   "quota_pc": 26
+  },
+  {
+   "ora": 4,
+   "a": "GFS",
+   "b": "ICON-EU",
+   "quota_pc": 27
+  },
+  {
+   "ora": 4,
+   "a": "GFS",
+   "b": "ICON globale",
+   "quota_pc": 31
+  },
+  {
+   "ora": 4,
+   "a": "ICON-EU",
+   "b": "ICON-2I",
+   "quota_pc": 28
+  },
+  {
+   "ora": 4,
+   "a": "ICON globale",
+   "b": "ICON-2I",
+   "quota_pc": 32
+  },
+  {
+   "ora": 5,
+   "a": "GFS",
+   "b": "ICON-EU",
+   "quota_pc": 27
+  },
+  {
+   "ora": 5,
+   "a": "GFS",
+   "b": "ICON globale",
+   "quota_pc": 34
+  },
+  {
+   "ora": 5,
+   "a": "ICON globale",
+   "b": "ICON-2I",
+   "quota_pc": 29
+  },
+  {
+   "ora": 6,
+   "a": "GFS",
+   "b": "ICON-EU",
+   "quota_pc": 26
+  },
+  {
+   "ora": 6,
+   "a": "GFS",
+   "b": "ICON globale",
+   "quota_pc": 27
+  },
+  {
+   "ora": 7,
+   "a": "GFS",
+   "b": "ICON globale",
+   "quota_pc": 27
+  },
+  {
+   "ora": 8,
+   "a": "GFS",
+   "b": "ICON-EU",
+   "quota_pc": 29
+  },
+  {
+   "ora": 8,
+   "a": "GFS",
+   "b": "ICON globale",
+   "quota_pc": 27
+  },
+  {
+   "ora": 8,
+   "a": "GFS",
+   "b": "ICON-2I",
+   "quota_pc": 35
+  },
+  {
+   "ora": 9,
+   "a": "GFS",
+   "b": "ICON-2I",
+   "quota_pc": 33
+  },
+  {
+   "ora": 10,
+   "a": "GFS",
+   "b": "ICON-2I",
+   "quota_pc": 26
+  },
+  {
+   "ora": 15,
+   "a": "GFS",
+   "b": "ICON-EU",
+   "quota_pc": 35
+  },
+  {
+   "ora": 15,
+   "a": "GFS",
+   "b": "ICON globale",
+   "quota_pc": 29
+  },
+  {
+   "ora": 15,
+   "a": "GFS",
+   "b": "ICON-2I",
+   "quota_pc": 39
+  },
+  {
+   "ora": 16,
+   "a": "GFS",
+   "b": "ICON-EU",
+   "quota_pc": 36
+  },
+  {
+   "ora": 16,
+   "a": "GFS",
+   "b": "ICON globale",
+   "quota_pc": 28
+  },
+  {
+   "ora": 16,
+   "a": "GFS",
+   "b": "ICON-2I",
+   "quota_pc": 52
+  },
+  {
+   "ora": 17,
+   "a": "GFS",
+   "b": "ICON-EU",
+   "quota_pc": 33
+  },
+  {
+   "ora": 17,
+   "a": "GFS",
+   "b": "ICON-2I",
+   "quota_pc": 57
+  },
+  {
+   "ora": 18,
+   "a": "GFS",
+   "b": "ICON-EU",
+   "quota_pc": 57
+  },
+  {
+   "ora": 18,
+   "a": "GFS",
+   "b": "ICON globale",
+   "quota_pc": 53
+  },
+  {
+   "ora": 18,
+   "a": "GFS",
+   "b": "ICON-2I",
+   "quota_pc": 60
+  },
+  {
+   "ora": 19,
+   "a": "ECMWF HRES",
+   "b": "ICON-2I",
+   "quota_pc": 27
+  },
+  {
+   "ora": 19,
+   "a": "GFS",
+   "b": "ICON-EU",
+   "quota_pc": 62
+  },
+  {
+   "ora": 19,
+   "a": "GFS",
+   "b": "ICON globale",
+   "quota_pc": 65
+  },
+  {
+   "ora": 19,
+   "a": "GFS",
+   "b": "ICON-2I",
+   "quota_pc": 59
+  },
+  {
+   "ora": 20,
+   "a": "ECMWF HRES",
+   "b": "ICON-2I",
+   "quota_pc": 33
+  },
+  {
+   "ora": 20,
+   "a": "GFS",
+   "b": "ICON-EU",
+   "quota_pc": 54
+  },
+  {
+   "ora": 20,
+   "a": "GFS",
+   "b": "ICON globale",
+   "quota_pc": 50
+  },
+  {
+   "ora": 20,
+   "a": "GFS",
+   "b": "ICON-2I",
+   "quota_pc": 62
+  },
+  {
+   "ora": 21,
+   "a": "GFS",
+   "b": "ICON-EU",
+   "quota_pc": 33
+  },
+  {
+   "ora": 21,
+   "a": "GFS",
+   "b": "ICON-2I",
+   "quota_pc": 47
+  },
+  {
+   "ora": 22,
+   "a": "GFS",
+   "b": "ICON-2I",
+   "quota_pc": 31
+  },
+  {
+   "ora": 23,
+   "a": "GFS",
+   "b": "ICON-EU",
+   "quota_pc": 29
+  },
+  {
+   "ora": 23,
+   "a": "GFS",
+   "b": "ICON-2I",
+   "quota_pc": 27
+  }
+ ],
+ "letto_alle_utc": "2026-12-25 23:17",
+ "punti": {
+  "largo (oltre 30 km da terra)": 211,
+  "Eolie (entro 40 km dalle isole)": 124
+ },
+ "note": [
+  "Phoenician: "
+ ],
+ "risultati": {
+  "largo (oltre 30 km da terra)": {
+   "0": {
+    "ECMWF 0,25": {
+     "da_gradi": 11,
+     "nodi": 20.6,
+     "nordest_pc": 98,
+     "nordovest_pc": 2,
+     "sotto5_pc": 0,
+     "punti": 211
+    },
+    "ECMWF HRES": {
+     "da_gradi": 11,
+     "nodi": 20.5,
+     "nordest_pc": 98,
+     "nordovest_pc": 2,
+     "sotto5_pc": 0,
+     "punti": 211
+    },
+    "GFS": {
+     "da_gradi": 15,
+     "nodi": 26.8,
+     "nordest_pc": 98,
+     "nordovest_pc": 2,
+     "sotto5_pc": 0,
+     "punti": 211
+    },
+    "ICON-EU": {
+     "da_gradi": 11,
+     "nodi": 23.8,
+     "nordest_pc": 98,
+     "nordovest_pc": 2,
+     "sotto5_pc": 0,
+     "punti": 211
+    },
+    "ICON globale": {
+     "da_gradi": 11,
+     "nodi": 23.7,
+     "nordest_pc": 99,
+     "nordovest_pc": 1,
+     "sotto5_pc": 0,
+     "punti": 211
+    },
+    "ICON-2I": {
+     "da_gradi": 12,
+     "nodi": 23.8,
+     "nordest_pc": 99,
+     "nordovest_pc": 1,
+     "sotto5_pc": 0,
+     "punti": 211
+    }
+   },
+   "1": {
+    "ECMWF 0,25": {
+     "da_gradi": 13,
+     "nodi": 21.6,
+     "nordest_pc": 99,
+     "nordovest_pc": 1,
+     "sotto5_pc": 0,
+     "punti": 211
+    },
+    "ECMWF HRES": {
+     "da_gradi": 11,
+     "nodi": 21.1,
+     "nordest_pc": 99,
+     "nordovest_pc": 1,
+     "sotto5_pc": 0,
+     "punti": 211
+    },
+    "GFS": {
+     "da_gradi": 17,
+     "nodi": 27.0,
+     "nordest_pc": 100,
+     "nordovest_pc": 0,
+     "sotto5_pc": 0,
+     "punti": 211
+    },
+    "ICON-EU": {
+     "da_gradi": 13,
+     "nodi": 23.8,
+     "nordest_pc": 99,
+     "nordovest_pc": 1,
+     "sotto5_pc": 0,
+     "punti": 211
+    },
+    "ICON globale": {
+     "da_gradi": 13,
+     "nodi": 23.8,
+     "nordest_pc": 99,
+     "nordovest_pc": 1,
+     "sotto5_pc": 0,
+     "punti": 211
+    },
+    "ICON-2I": {
+     "da_gradi": 14,
+     "nodi": 24.3,
+     "nordest_pc": 99,
+     "nordovest_pc": 1,
+     "sotto5_pc": 0,
+     "punti": 211
+    }
+   },
+   "2": {
+    "ECMWF 0,25": {
+     "da_gradi": 16,
+     "nodi": 22.4,
+     "nordest_pc": 99,
+     "nordovest_pc": 1,
+     "sotto5_pc": 0,
+     "punti": 211
+    },
+    "ECMWF HRES": {
+     "da_gradi": 15,
+     "nodi": 22.0,
+     "nordest_pc": 99,
+     "nordovest_pc": 1,
+     "sotto5_pc": 0,
+     "punti": 211
+    },
+    "GFS": {
+     "da_gradi": 19,
+     "nodi": 25.9,
+     "nordest_pc": 100,
+     "nordovest_pc": 0,
+     "sotto5_pc": 0,
+     "punti": 211
+    },
+    "ICON-EU": {
+     "da_gradi": 17,
+     "nodi": 23.4,
+     "nordest_pc": 100,
+     "nordovest_pc": 0,
+     "sotto5_pc": 0,
+     "punti": 211
+    },
+    "ICON globale": {
+     "da_gradi": 17,
+     "nodi": 23.4,
+     "nordest_pc": 100,
+     "nordovest_pc": 0,
+     "sotto5_pc": 0,
+     "punti": 211
+    },
+    "ICON-2I": {
+     "da_gradi": 16,
+     "nodi": 24.4,
+     "nordest_pc": 100,
+     "nordovest_pc": 0,
+     "sotto5_pc": 0,
+     "punti": 211
+    }
+   },
+   "3": {
+    "ECMWF 0,25": {
+     "da_gradi": 18,
+     "nodi": 22.8,
+     "nordest_pc": 99,
+     "nordovest_pc": 1,
+     "sotto5_pc": 0,
+     "punti": 211
+    },
+    "ECMWF HRES": {
+     "da_gradi": 19,
+     "nodi": 22.7,
+     "nordest_pc": 100,
+     "nordovest_pc": 0,
+     "sotto5_pc": 0,
+     "punti": 211
+    },
+    "GFS": {
+     "da_gradi": 20,
+     "nodi": 25.0,
+     "nordest_pc": 100,
+     "nordovest_pc": 0,
+     "sotto5_pc": 0,
+     "punti": 211
+    },
+    "ICON-EU": {
+     "da_gradi": 20,
+     "nodi": 23.4,
+     "nordest_pc": 100,
+     "nordovest_pc": 0,
+     "sotto5_pc": 0,
+     "punti": 211
+    },
+    "ICON globale": {
+     "da_gradi": 20,
+     "nodi": 23.2,
+     "nordest_pc": 100,
+     "nordovest_pc": 0,
+     "sotto5_pc": 0,
+     "punti": 211
+    },
+    "ICON-2I": {
+     "da_gradi": 20,
+     "nodi": 24.3,
+     "nordest_pc": 100,
+     "nordovest_pc": 0,
+     "sotto5_pc": 0,
+     "punti": 211
+    }
+   },
+   "4": {
+    "ECMWF 0,25": {
+     "da_gradi": 20,
+     "nodi": 22.9,
+     "nordest_pc": 99,
+     "nordovest_pc": 1,
+     "sotto5_pc": 0,
+     "punti": 211
+    },
+    "ECMWF HRES": {
+     "da_gradi": 20,
+     "nodi": 22.4,
+     "nordest_pc": 100,
+     "nordovest_pc": 0,
+     "sotto5_pc": 0,
+     "punti": 211
+    },
+    "GFS": {
+     "da_gradi": 19,
+     "nodi": 23.8,
+     "nordest_pc": 100,
+     "nordovest_pc": 0,
+     "sotto5_pc": 0,
+     "punti": 211
+    },
+    "ICON-EU": {
+     "da_gradi": 20,
+     "nodi": 23.2,
+     "nordest_pc": 100,
+     "nordovest_pc": 0,
+     "sotto5_pc": 0,
+     "punti": 211
+    },
+    "ICON globale": {
+     "da_gradi": 20,
+     "nodi": 23.2,
+     "nordest_pc": 100,
+     "nordovest_pc": 0,
+     "sotto5_pc": 0,
+     "punti": 211
+    },
+    "ICON-2I": {
+     "da_gradi": 19,
+     "nodi": 23.2,
+     "nordest_pc": 100,
+     "nordovest_pc": 0,
+     "sotto5_pc": 0,
+     "punti": 211
+    }
+   },
+   "5": {
+    "ECMWF 0,25": {
+     "da_gradi": 20,
+     "nodi": 22.5,
+     "nordest_pc": 100,
+     "nordovest_pc": 0,
+     "sotto5_pc": 0,
+     "punti": 211
+    },
+    "ECMWF HRES": {
+     "da_gradi": 19,
+     "nodi": 22.2,
+     "nordest_pc": 100,
+     "nordovest_pc": 0,
+     "sotto5_pc": 0,
+     "punti": 211
+    },
+    "GFS": {
+     "da_gradi": 19,
+     "nodi": 22.9,
+     "nordest_pc": 100,
+     "nordovest_pc": 0,
+     "sotto5_pc": 0,
+     "punti": 211
+    },
+    "ICON-EU": {
+     "da_gradi": 20,
+     "nodi": 22.7,
+     "nordest_pc": 100,
+     "nordovest_pc": 0,
+     "sotto5_pc": 0,
+     "punti": 211
+    },
+    "ICON globale": {
+     "da_gradi": 20,
+     "nodi": 22.7,
+     "nordest_pc": 100,
+     "nordovest_pc": 0,
+     "sotto5_pc": 0,
+     "punti": 211
+    },
+    "ICON-2I": {
+     "da_gradi": 18,
+     "nodi": 22.5,
+     "nordest_pc": 100,
+     "nordovest_pc": 0,
+     "sotto5_pc": 0,
+     "punti": 211
+    }
+   },
+   "6": {
+    "ECMWF 0,25": {
+     "da_gradi": 21,
+     "nodi": 22.0,
+     "nordest_pc": 99,
+     "nordovest_pc": 1,
+     "sotto5_pc": 0,
+     "punti": 211
+    },
+    "ECMWF HRES": {
+     "da_gradi": 21,
+     "nodi": 21.9,
+     "nordest_pc": 100,
+     "nordovest_pc": 0,
+     "sotto5_pc": 0,
+     "punti": 211
+    },
+    "GFS": {
+     "da_gradi": 20,
+     "nodi": 22.4,
+     "nordest_pc": 100,
+     "nordovest_pc": 0,
+     "sotto5_pc": 0,
+     "punti": 211
+    },
+    "ICON-EU": {
+     "da_gradi": 21,
+     "nodi": 22.6,
+     "nordest_pc": 100,
+     "nordovest_pc": 0,
+     "sotto5_pc": 0,
+     "punti": 211
+    },
+    "ICON globale": {
+     "da_gradi": 20,
+     "nodi": 22.7,
+     "nordest_pc": 100,
+     "nordovest_pc": 0,
+     "sotto5_pc": 0,
+     "punti": 211
+    },
+    "ICON-2I": {
+     "da_gradi": 19,
+     "nodi": 22.3,
+     "nordest_pc": 100,
+     "nordovest_pc": 0,
+     "sotto5_pc": 0,
+     "punti": 211
+    }
+   },
+   "7": {
+    "ECMWF 0,25": {
+     "da_gradi": 20,
+     "nodi": 21.4,
+     "nordest_pc": 97,
+     "nordovest_pc": 3,
+     "sotto5_pc": 0,
+     "punti": 211
+    },
+    "ECMWF HRES": {
+     "da_gradi": 20,
+     "nodi": 21.1,
+     "nordest_pc": 94,
+     "nordovest_pc": 6,
+     "sotto5_pc": 0,
+     "punti": 211
+    },
+    "GFS": {
+     "da_gradi": 21,
+     "nodi": 21.6,
+     "nordest_pc": 100,
+     "nordovest_pc": 0,
+     "sotto5_pc": 0,
+     "punti": 211
+    },
+    "ICON-EU": {
+     "da_gradi": 22,
+     "nodi": 22.3,
+     "nordest_pc": 100,
+     "nordovest_pc": 0,
+     "sotto5_pc": 0,
+     "punti": 211
+    },
+    "ICON globale": {
+     "da_gradi": 22,
+     "nodi": 22.3,
+     "nordest_pc": 100,
+     "nordovest_pc": 0,
+     "sotto5_pc": 0,
+     "punti": 211
+    },
+    "ICON-2I": {
+     "da_gradi": 22,
+     "nodi": 22.2,
+     "nordest_pc": 100,
+     "nordovest_pc": 0,
+     "sotto5_pc": 0,
+     "punti": 211
+    }
+   },
+   "8": {
+    "ECMWF 0,25": {
+     "da_gradi": 19,
+     "nodi": 20.7,
+     "nordest_pc": 97,
+     "nordovest_pc": 3,
+     "sotto5_pc": 0,
+     "punti": 211
+    },
+    "ECMWF HRES": {
+     "da_gradi": 19,
+     "nodi": 20.5,
+     "nordest_pc": 91,
+     "nordovest_pc": 9,
+     "sotto5_pc": 0,
+     "punti": 211
+    },
+    "GFS": {
+     "da_gradi": 22,
+     "nodi": 21.1,
+     "nordest_pc": 100,
+     "nordovest_pc": 0,
+     "sotto5_pc": 0,
+     "punti": 211
+    },
+    "ICON-EU": {
+     "da_gradi": 23,
+     "nodi": 22.3,
+     "nordest_pc": 100,
+     "nordovest_pc": 0,
+     "sotto5_pc": 0,
+     "punti": 211
+    },
+    "ICON globale": {
+     "da_gradi": 23,
+     "nodi": 22.3,
+     "nordest_pc": 100,
+     "nordovest_pc": 0,
+     "sotto5_pc": 0,
+     "punti": 211
+    },
+    "ICON-2I": {
+     "da_gradi": 26,
+     "nodi": 21.4,
+     "nordest_pc": 100,
+     "nordovest_pc": 0,
+     "sotto5_pc": 0,
+     "punti": 211
+    }
+   },
+   "9": {
+    "ECMWF 0,25": {
+     "da_gradi": 18,
+     "nodi": 19.8,
+     "nordest_pc": 97,
+     "nordovest_pc": 3,
+     "sotto5_pc": 0,
+     "punti": 211
+    },
+    "ECMWF HRES": {
+     "da_gradi": 18,
+     "nodi": 19.7,
+     "nordest_pc": 96,
+     "nordovest_pc": 4,
+     "sotto5_pc": 0,
+     "punti": 211
+    },
+    "GFS": {
+     "da_gradi": 25,
+     "nodi": 20.5,
+     "nordest_pc": 100,
+     "nordovest_pc": 0,
+     "sotto5_pc": 0,
+     "punti": 211
+    },
+    "ICON-EU": {
+     "da_gradi": 23,
+     "nodi": 21.9,
+     "nordest_pc": 98,
+     "nordovest_pc": 2,
+     "sotto5_pc": 0,
+     "punti": 211
+    },
+    "ICON globale": {
+     "da_gradi": 23,
+     "nodi": 21.9,
+     "nordest_pc": 98,
+     "nordovest_pc": 2,
+     "sotto5_pc": 0,
+     "punti": 211
+    },
+    "ICON-2I": {
+     "da_gradi": 26,
+     "nodi": 20.5,
+     "nordest_pc": 99,
+     "nordovest_pc": 1,
+     "sotto5_pc": 0,
+     "punti": 211
+    }
+   },
+   "10": {
+    "ECMWF 0,25": {
+     "da_gradi": 19,
+     "nodi": 18.7,
+     "nordest_pc": 94,
+     "nordovest_pc": 6,
+     "sotto5_pc": 0,
+     "punti": 211
+    },
+    "ECMWF HRES": {
+     "da_gradi": 19,
+     "nodi": 18.5,
+     "nordest_pc": 95,
+     "nordovest_pc": 5,
+     "sotto5_pc": 0,
+     "punti": 211
+    },
+    "GFS": {
+     "da_gradi": 28,
+     "nodi": 19.4,
+     "nordest_pc": 100,
+     "nordovest_pc": 0,
+     "sotto5_pc": 0,
+     "punti": 211
+    },
+    "ICON-EU": {
+     "da_gradi": 22,
+     "nodi": 21.4,
+     "nordest_pc": 95,
+     "nordovest_pc": 5,
+     "sotto5_pc": 0,
+     "punti": 211
+    },
+    "ICON globale": {
+     "da_gradi": 21,
+     "nodi": 21.4,
+     "nordest_pc": 95,
+     "nordovest_pc": 5,
+     "sotto5_pc": 0,
+     "punti": 211
+    },
+    "ICON-2I": {
+     "da_gradi": 26,
+     "nodi": 19.3,
+     "nordest_pc": 98,
+     "nordovest_pc": 2,
+     "sotto5_pc": 0,
+     "punti": 211
+    }
+   },
+   "11": {
+    "ECMWF 0,25": {
+     "da_gradi": 20,
+     "nodi": 17.5,
+     "nordest_pc": 93,
+     "nordovest_pc": 7,
+     "sotto5_pc": 0,
+     "punti": 211
+    },
+    "ECMWF HRES": {
+     "da_gradi": 20,
+     "nodi": 17.2,
+     "nordest_pc": 97,
+     "nordovest_pc": 3,
+     "sotto5_pc": 0,
+     "punti": 211
+    },
+    "GFS": {
+     "da_gradi": 29,
+     "nodi": 18.4,
+     "nordest_pc": 99,
+     "nordovest_pc": 1,
+     "sotto5_pc": 0,
+     "punti": 211
+    },
+    "ICON-EU": {
+     "da_gradi": 22,
+     "nodi": 20.9,
+     "nordest_pc": 98,
+     "nordovest_pc": 2,
+     "sotto5_pc": 0,
+     "punti": 211
+    },
+    "ICON globale": {
+     "da_gradi": 21,
+     "nodi": 21.0,
+     "nordest_pc": 95,
+     "nordovest_pc": 5,
+     "sotto5_pc": 0,
+     "punti": 211
+    },
+    "ICON-2I": {
+     "da_gradi": 26,
+     "nodi": 18.2,
+     "nordest_pc": 98,
+     "nordovest_pc": 2,
+     "sotto5_pc": 1,
+     "punti": 211
+    }
+   },
+   "12": {
+    "ECMWF 0,25": {
+     "da_gradi": 20,
+     "nodi": 16.5,
+     "nordest_pc": 93,
+     "nordovest_pc": 7,
+     "sotto5_pc": 0,
+     "punti": 211
+    },
+    "ECMWF HRES": {
+     "da_gradi": 20,
+     "nodi": 16.3,
+     "nordest_pc": 95,
+     "nordovest_pc": 5,
+     "sotto5_pc": 0,
+     "punti": 211
+    },
+    "GFS": {
+     "da_gradi": 33,
+     "nodi": 17.4,
+     "nordest_pc": 98,
+     "nordovest_pc": 2,
+     "sotto5_pc": 0,
+     "punti": 211
+    },
+    "ICON-EU": {
+     "da_gradi": 23,
+     "nodi": 19.7,
+     "nordest_pc": 95,
+     "nordovest_pc": 5,
+     "sotto5_pc": 0,
+     "punti": 211
+    },
+    "ICON globale": {
+     "da_gradi": 23,
+     "nodi": 19.8,
+     "nordest_pc": 96,
+     "nordovest_pc": 4,
+     "sotto5_pc": 0,
+     "punti": 211
+    },
+    "ICON-2I": {
+     "da_gradi": 27,
+     "nodi": 17.3,
+     "nordest_pc": 97,
+     "nordovest_pc": 3,
+     "sotto5_pc": 0,
+     "punti": 211
+    }
+   },
+   "13": {
+    "ECMWF 0,25": {
+     "da_gradi": 20,
+     "nodi": 15.8,
+     "nordest_pc": 96,
+     "nordovest_pc": 4,
+     "sotto5_pc": 0,
+     "punti": 211
+    },
+    "ECMWF HRES": {
+     "da_gradi": 21,
+     "nodi": 15.7,
+     "nordest_pc": 94,
+     "nordovest_pc": 6,
+     "sotto5_pc": 0,
+     "punti": 211
+    },
+    "GFS": {
+     "da_gradi": 33,
+     "nodi": 16.2,
+     "nordest_pc": 100,
+     "nordovest_pc": 0,
+     "sotto5_pc": 0,
+     "punti": 211
+    },
+    "ICON-EU": {
+     "da_gradi": 24,
+     "nodi": 18.2,
+     "nordest_pc": 97,
+     "nordovest_pc": 3,
+     "sotto5_pc": 0,
+     "punti": 211
+    },
+    "ICON globale": {
+     "da_gradi": 24,
+     "nodi": 18.3,
+     "nordest_pc": 100,
+     "nordovest_pc": 0,
+     "sotto5_pc": 0,
+     "punti": 211
+    },
+    "ICON-2I": {
+     "da_gradi": 23,
+     "nodi": 16.3,
+     "nordest_pc": 96,
+     "nordovest_pc": 4,
+     "sotto5_pc": 0,
+     "punti": 211
+    }
+   },
+   "14": {
+    "ECMWF 0,25": {
+     "da_gradi": 19,
+     "nodi": 15.5,
+     "nordest_pc": 97,
+     "nordovest_pc": 3,
+     "sotto5_pc": 0,
+     "punti": 211
+    },
+    "ECMWF HRES": {
+     "da_gradi": 20,
+     "nodi": 15.1,
+     "nordest_pc": 97,
+     "nordovest_pc": 3,
+     "sotto5_pc": 0,
+     "punti": 211
+    },
+    "GFS": {
+     "da_gradi": 31,
+     "nodi": 14.7,
+     "nordest_pc": 100,
+     "nordovest_pc": 0,
+     "sotto5_pc": 0,
+     "punti": 211
+    },
+    "ICON-EU": {
+     "da_gradi": 23,
+     "nodi": 17.2,
+     "nordest_pc": 100,
+     "nordovest_pc": 0,
+     "sotto5_pc": 0,
+     "punti": 211
+    },
+    "ICON globale": {
+     "da_gradi": 23,
+     "nodi": 17.4,
+     "nordest_pc": 100,
+     "nordovest_pc": 0,
+     "sotto5_pc": 0,
+     "punti": 211
+    },
+    "ICON-2I": {
+     "da_gradi": 19,
+     "nodi": 15.9,
+     "nordest_pc": 100,
+     "nordovest_pc": 0,
+     "sotto5_pc": 0,
+     "punti": 211
+    }
+   },
+   "15": {
+    "ECMWF 0,25": {
+     "da_gradi": 18,
+     "nodi": 15.1,
+     "nordest_pc": 97,
+     "nordovest_pc": 3,
+     "sotto5_pc": 0,
+     "punti": 211
+    },
+    "ECMWF HRES": {
+     "da_gradi": 18,
+     "nodi": 14.9,
+     "nordest_pc": 100,
+     "nordovest_pc": 0,
+     "sotto5_pc": 0,
+     "punti": 211
+    },
+    "GFS": {
+     "da_gradi": 27,
+     "nodi": 13.0,
+     "nordest_pc": 100,
+     "nordovest_pc": 0,
+     "sotto5_pc": 0,
+     "punti": 211
+    },
+    "ICON-EU": {
+     "da_gradi": 22,
+     "nodi": 16.7,
+     "nordest_pc": 100,
+     "nordovest_pc": 0,
+     "sotto5_pc": 0,
+     "punti": 211
+    },
+    "ICON globale": {
+     "da_gradi": 22,
+     "nodi": 16.7,
+     "nordest_pc": 100,
+     "nordovest_pc": 0,
+     "sotto5_pc": 0,
+     "punti": 211
+    },
+    "ICON-2I": {
+     "da_gradi": 18,
+     "nodi": 16.0,
+     "nordest_pc": 99,
+     "nordovest_pc": 1,
+     "sotto5_pc": 0,
+     "punti": 211
+    }
+   },
+   "16": {
+    "ECMWF 0,25": {
+     "da_gradi": 19,
+     "nodi": 14.3,
+     "nordest_pc": 100,
+     "nordovest_pc": 0,
+     "sotto5_pc": 0,
+     "punti": 211
+    },
+    "ECMWF HRES": {
+     "da_gradi": 20,
+     "nodi": 14.9,
+     "nordest_pc": 100,
+     "nordovest_pc": 0,
+     "sotto5_pc": 0,
+     "punti": 211
+    },
+    "GFS": {
+     "da_gradi": 20,
+     "nodi": 11.8,
+     "nordest_pc": 100,
+     "nordovest_pc": 0,
+     "sotto5_pc": 0,
+     "punti": 211
+    },
+    "ICON-EU": {
+     "da_gradi": 23,
+     "nodi": 16.1,
+     "nordest_pc": 100,
+     "nordovest_pc": 0,
+     "sotto5_pc": 0,
+     "punti": 211
+    },
+    "ICON globale": {
+     "da_gradi": 22,
+     "nodi": 16.1,
+     "nordest_pc": 100,
+     "nordovest_pc": 0,
+     "sotto5_pc": 0,
+     "punti": 211
+    },
+    "ICON-2I": {
+     "da_gradi": 19,
+     "nodi": 16.2,
+     "nordest_pc": 97,
+     "nordovest_pc": 3,
+     "sotto5_pc": 0,
+     "punti": 211
+    }
+   },
+   "17": {
+    "ECMWF 0,25": {
+     "da_gradi": 21,
+     "nodi": 13.5,
+     "nordest_pc": 100,
+     "nordovest_pc": 0,
+     "sotto5_pc": 0,
+     "punti": 211
+    },
+    "ECMWF HRES": {
+     "da_gradi": 23,
+     "nodi": 14.3,
+     "nordest_pc": 100,
+     "nordovest_pc": 0,
+     "sotto5_pc": 0,
+     "punti": 211
+    },
+    "GFS": {
+     "da_gradi": 15,
+     "nodi": 10.9,
+     "nordest_pc": 91,
+     "nordovest_pc": 9,
+     "sotto5_pc": 0,
+     "punti": 211
+    },
+    "ICON-EU": {
+     "da_gradi": 21,
+     "nodi": 15.3,
+     "nordest_pc": 100,
+     "nordovest_pc": 0,
+     "sotto5_pc": 0,
+     "punti": 211
+    },
+    "ICON globale": {
+     "da_gradi": 21,
+     "nodi": 15.2,
+     "nordest_pc": 100,
+     "nordovest_pc": 0,
+     "sotto5_pc": 0,
+     "punti": 211
+    },
+    "ICON-2I": {
+     "da_gradi": 20,
+     "nodi": 16.1,
+     "nordest_pc": 98,
+     "nordovest_pc": 2,
+     "sotto5_pc": 0,
+     "punti": 211
+    }
+   },
+   "18": {
+    "ECMWF 0,25": {
+     "da_gradi": 21,
+     "nodi": 12.7,
+     "nordest_pc": 100,
+     "nordovest_pc": 0,
+     "sotto5_pc": 3,
+     "punti": 211
+    },
+    "ECMWF HRES": {
+     "da_gradi": 21,
+     "nodi": 12.8,
+     "nordest_pc": 100,
+     "nordovest_pc": 0,
+     "sotto5_pc": 1,
+     "punti": 211
+    },
+    "GFS": {
+     "da_gradi": 6,
+     "nodi": 9.7,
+     "nordest_pc": 64,
+     "nordovest_pc": 36,
+     "sotto5_pc": 6,
+     "punti": 211
+    },
+    "ICON-EU": {
+     "da_gradi": 17,
+     "nodi": 14.6,
+     "nordest_pc": 100,
+     "nordovest_pc": 0,
+     "sotto5_pc": 0,
+     "punti": 211
+    },
+    "ICON globale": {
+     "da_gradi": 17,
+     "nodi": 14.5,
+     "nordest_pc": 100,
+     "nordovest_pc": 0,
+     "sotto5_pc": 0,
+     "punti": 211
+    },
+    "ICON-2I": {
+     "da_gradi": 16,
+     "nodi": 15.6,
+     "nordest_pc": 94,
+     "nordovest_pc": 6,
+     "sotto5_pc": 0,
+     "punti": 211
+    }
+   },
+   "19": {
+    "ECMWF 0,25": {
+     "da_gradi": 14,
+     "nodi": 12.0,
+     "nordest_pc": 97,
+     "nordovest_pc": 3,
+     "sotto5_pc": 4,
+     "punti": 211
+    },
+    "ECMWF HRES": {
+     "da_gradi": 13,
+     "nodi": 11.5,
+     "nordest_pc": 91,
+     "nordovest_pc": 9,
+     "sotto5_pc": 5,
+     "punti": 211
+    },
+    "GFS": {
+     "da_gradi": 351,
+     "nodi": 9.8,
+     "nordest_pc": 22,
+     "nordovest_pc": 77,
+     "sotto5_pc": 6,
+     "punti": 211
+    },
+    "ICON-EU": {
+     "da_gradi": 10,
+     "nodi": 14.2,
+     "nordest_pc": 97,
+     "nordovest_pc": 3,
+     "sotto5_pc": 0,
+     "punti": 211
+    },
+    "ICON globale": {
+     "da_gradi": 10,
+     "nodi": 14.1,
+     "nordest_pc": 97,
+     "nordovest_pc": 3,
+     "sotto5_pc": 0,
+     "punti": 211
+    },
+    "ICON-2I": {
+     "da_gradi": 11,
+     "nodi": 15.0,
+     "nordest_pc": 87,
+     "nordovest_pc": 13,
+     "sotto5_pc": 0,
+     "punti": 211
+    }
+   },
+   "20": {
+    "ECMWF 0,25": {
+     "da_gradi": 4,
+     "nodi": 11.7,
+     "nordest_pc": 58,
+     "nordovest_pc": 42,
+     "sotto5_pc": 4,
+     "punti": 211
+    },
+    "ECMWF HRES": {
+     "da_gradi": 3,
+     "nodi": 11.1,
+     "nordest_pc": 57,
+     "nordovest_pc": 43,
+     "sotto5_pc": 6,
+     "punti": 211
+    },
+    "GFS": {
+     "da_gradi": 347,
+     "nodi": 10.5,
+     "nordest_pc": 16,
+     "nordovest_pc": 84,
+     "sotto5_pc": 3,
+     "punti": 211
+    },
+    "ICON-EU": {
+     "da_gradi": 4,
+     "nodi": 14.5,
+     "nordest_pc": 76,
+     "nordovest_pc": 24,
+     "sotto5_pc": 0,
+     "punti": 211
+    },
+    "ICON globale": {
+     "da_gradi": 4,
+     "nodi": 14.3,
+     "nordest_pc": 74,
+     "nordovest_pc": 26,
+     "sotto5_pc": 0,
+     "punti": 211
+    },
+    "ICON-2I": {
+     "da_gradi": 5,
+     "nodi": 14.7,
+     "nordest_pc": 73,
+     "nordovest_pc": 27,
+     "sotto5_pc": 0,
+     "punti": 211
+    }
+   },
+   "21": {
+    "ECMWF 0,25": {
+     "da_gradi": 357,
+     "nodi": 11.8,
+     "nordest_pc": 50,
+     "nordovest_pc": 49,
+     "sotto5_pc": 4,
+     "punti": 211
+    },
+    "ECMWF HRES": {
+     "da_gradi": 357,
+     "nodi": 11.8,
+     "nordest_pc": 46,
+     "nordovest_pc": 53,
+     "sotto5_pc": 4,
+     "punti": 211
+    },
+    "GFS": {
+     "da_gradi": 347,
+     "nodi": 11.0,
+     "nordest_pc": 12,
+     "nordovest_pc": 88,
+     "sotto5_pc": 2,
+     "punti": 211
+    },
+    "ICON-EU": {
+     "da_gradi": 3,
+     "nodi": 14.2,
+     "nordest_pc": 65,
+     "nordovest_pc": 35,
+     "sotto5_pc": 0,
+     "punti": 211
+    },
+    "ICON globale": {
+     "da_gradi": 2,
+     "nodi": 14.0,
+     "nordest_pc": 66,
+     "nordovest_pc": 34,
+     "sotto5_pc": 0,
+     "punti": 211
+    },
+    "ICON-2I": {
+     "da_gradi": 1,
+     "nodi": 14.2,
+     "nordest_pc": 53,
+     "nordovest_pc": 46,
+     "sotto5_pc": 0,
+     "punti": 211
+    }
+   },
+   "22": {
+    "ECMWF 0,25": {
+     "da_gradi": 357,
+     "nodi": 11.4,
+     "nordest_pc": 47,
+     "nordovest_pc": 52,
+     "sotto5_pc": 4,
+     "punti": 211
+    },
+    "ECMWF HRES": {
+     "da_gradi": 359,
+     "nodi": 11.5,
+     "nordest_pc": 51,
+     "nordovest_pc": 49,
+     "sotto5_pc": 4,
+     "punti": 211
+    },
+    "GFS": {
+     "da_gradi": 346,
+     "nodi": 10.4,
+     "nordest_pc": 12,
+     "nordovest_pc": 88,
+     "sotto5_pc": 4,
+     "punti": 211
+    },
+    "ICON-EU": {
+     "da_gradi": 2,
+     "nodi": 13.4,
+     "nordest_pc": 65,
+     "nordovest_pc": 35,
+     "sotto5_pc": 0,
+     "punti": 211
+    },
+    "ICON globale": {
+     "da_gradi": 2,
+     "nodi": 13.4,
+     "nordest_pc": 63,
+     "nordovest_pc": 37,
+     "sotto5_pc": 0,
+     "punti": 211
+    },
+    "ICON-2I": {
+     "da_gradi": 359,
+     "nodi": 13.5,
+     "nordest_pc": 35,
+     "nordovest_pc": 64,
+     "sotto5_pc": 0,
+     "punti": 211
+    }
+   },
+   "23": {
+    "ECMWF 0,25": {
+     "da_gradi": 359,
+     "nodi": 10.8,
+     "nordest_pc": 52,
+     "nordovest_pc": 48,
+     "sotto5_pc": 6,
+     "punti": 211
+    },
+    "ECMWF HRES": {
+     "da_gradi": 0,
+     "nodi": 10.8,
+     "nordest_pc": 48,
+     "nordovest_pc": 52,
+     "sotto5_pc": 3,
+     "punti": 211
+    },
+    "GFS": {
+     "da_gradi": 344,
+     "nodi": 9.7,
+     "nordest_pc": 10,
+     "nordovest_pc": 90,
+     "sotto5_pc": 7,
+     "punti": 211
+    },
+    "ICON-EU": {
+     "da_gradi": 2,
+     "nodi": 12.3,
+     "nordest_pc": 55,
+     "nordovest_pc": 45,
+     "sotto5_pc": 0,
+     "punti": 211
+    },
+    "ICON globale": {
+     "da_gradi": 1,
+     "nodi": 12.2,
+     "nordest_pc": 57,
+     "nordovest_pc": 43,
+     "sotto5_pc": 0,
+     "punti": 211
+    },
+    "ICON-2I": {
+     "da_gradi": 358,
+     "nodi": 12.5,
+     "nordest_pc": 32,
+     "nordovest_pc": 67,
+     "sotto5_pc": 1,
+     "punti": 211
+    }
+   }
+  },
+  "Eolie (entro 40 km dalle isole)": {
+   "0": {
+    "ECMWF 0,25": {
+     "da_gradi": 6,
+     "nodi": 19.0,
+     "nordest_pc": 90,
+     "nordovest_pc": 10,
+     "sotto5_pc": 0,
+     "punti": 124
+    },
+    "ECMWF HRES": {
+     "da_gradi": 5,
+     "nodi": 19.2,
+     "nordest_pc": 88,
+     "nordovest_pc": 12,
+     "sotto5_pc": 0,
+     "punti": 124
+    },
+    "GFS": {
+     "da_gradi": 2,
+     "nodi": 23.6,
+     "nordest_pc": 57,
+     "nordovest_pc": 43,
+     "sotto5_pc": 0,
+     "punti": 124
+    },
+    "ICON-EU": {
+     "da_gradi": 7,
+     "nodi": 21.2,
+     "nordest_pc": 86,
+     "nordovest_pc": 14,
+     "sotto5_pc": 0,
+     "punti": 124
+    },
+    "ICON globale": {
+     "da_gradi": 6,
+     "nodi": 20.6,
+     "nordest_pc": 89,
+     "nordovest_pc": 11,
+     "sotto5_pc": 0,
+     "punti": 124
+    },
+    "ICON-2I": {
+     "da_gradi": 3,
+     "nodi": 22.1,
+     "nordest_pc": 65,
+     "nordovest_pc": 35,
+     "sotto5_pc": 0,
+     "punti": 124
+    }
+   },
+   "1": {
+    "ECMWF 0,25": {
+     "da_gradi": 8,
+     "nodi": 19.5,
+     "nordest_pc": 90,
+     "nordovest_pc": 10,
+     "sotto5_pc": 0,
+     "punti": 124
+    },
+    "ECMWF HRES": {
+     "da_gradi": 8,
+     "nodi": 19.1,
+     "nordest_pc": 92,
+     "nordovest_pc": 8,
+     "sotto5_pc": 0,
+     "punti": 124
+    },
+    "GFS": {
+     "da_gradi": 7,
+     "nodi": 24.1,
+     "nordest_pc": 84,
+     "nordovest_pc": 16,
+     "sotto5_pc": 0,
+     "punti": 124
+    },
+    "ICON-EU": {
+     "da_gradi": 10,
+     "nodi": 20.7,
+     "nordest_pc": 97,
+     "nordovest_pc": 3,
+     "sotto5_pc": 0,
+     "punti": 124
+    },
+    "ICON globale": {
+     "da_gradi": 10,
+     "nodi": 20.1,
+     "nordest_pc": 95,
+     "nordovest_pc": 5,
+     "sotto5_pc": 0,
+     "punti": 124
+    },
+    "ICON-2I": {
+     "da_gradi": 7,
+     "nodi": 22.1,
+     "nordest_pc": 71,
+     "nordovest_pc": 29,
+     "sotto5_pc": 1,
+     "punti": 124
+    }
+   },
+   "2": {
+    "ECMWF 0,25": {
+     "da_gradi": 10,
+     "nodi": 19.3,
+     "nordest_pc": 92,
+     "nordovest_pc": 8,
+     "sotto5_pc": 0,
+     "punti": 124
+    },
+    "ECMWF HRES": {
+     "da_gradi": 10,
+     "nodi": 19.5,
+     "nordest_pc": 100,
+     "nordovest_pc": 0,
+     "sotto5_pc": 0,
+     "punti": 124
+    },
+    "GFS": {
+     "da_gradi": 13,
+     "nodi": 23.0,
+     "nordest_pc": 100,
+     "nordovest_pc": 0,
+     "sotto5_pc": 0,
+     "punti": 124
+    },
+    "ICON-EU": {
+     "da_gradi": 14,
+     "nodi": 20.4,
+     "nordest_pc": 100,
+     "nordovest_pc": 0,
+     "sotto5_pc": 0,
+     "punti": 124
+    },
+    "ICON globale": {
+     "da_gradi": 14,
+     "nodi": 19.7,
+     "nordest_pc": 100,
+     "nordovest_pc": 0,
+     "sotto5_pc": 0,
+     "punti": 124
+    },
+    "ICON-2I": {
+     "da_gradi": 14,
+     "nodi": 21.9,
+     "nordest_pc": 100,
+     "nordovest_pc": 0,
+     "sotto5_pc": 0,
+     "punti": 124
+    }
+   },
+   "3": {
+    "ECMWF 0,25": {
+     "da_gradi": 13,
+     "nodi": 19.1,
+     "nordest_pc": 99,
+     "nordovest_pc": 1,
+     "sotto5_pc": 0,
+     "punti": 124
+    },
+    "ECMWF HRES": {
+     "da_gradi": 13,
+     "nodi": 19.3,
+     "nordest_pc": 94,
+     "nordovest_pc": 6,
+     "sotto5_pc": 0,
+     "punti": 124
+    },
+    "GFS": {
+     "da_gradi": 18,
+     "nodi": 21.5,
+     "nordest_pc": 100,
+     "nordovest_pc": 0,
+     "sotto5_pc": 0,
+     "punti": 124
+    },
+    "ICON-EU": {
+     "da_gradi": 18,
+     "nodi": 18.9,
+     "nordest_pc": 99,
+     "nordovest_pc": 1,
+     "sotto5_pc": 0,
+     "punti": 124
+    },
+    "ICON globale": {
+     "da_gradi": 17,
+     "nodi": 18.4,
+     "nordest_pc": 100,
+     "nordovest_pc": 0,
+     "sotto5_pc": 0,
+     "punti": 124
+    },
+    "ICON-2I": {
+     "da_gradi": 18,
+     "nodi": 22.0,
+     "nordest_pc": 100,
+     "nordovest_pc": 0,
+     "sotto5_pc": 0,
+     "punti": 124
+    }
+   },
+   "4": {
+    "ECMWF 0,25": {
+     "da_gradi": 16,
+     "nodi": 19.0,
+     "nordest_pc": 99,
+     "nordovest_pc": 1,
+     "sotto5_pc": 0,
+     "punti": 124
+    },
+    "ECMWF HRES": {
+     "da_gradi": 17,
+     "nodi": 18.3,
+     "nordest_pc": 94,
+     "nordovest_pc": 6,
+     "sotto5_pc": 3,
+     "punti": 124
+    },
+    "GFS": {
+     "da_gradi": 18,
+     "nodi": 20.7,
+     "nordest_pc": 100,
+     "nordovest_pc": 0,
+     "sotto5_pc": 0,
+     "punti": 124
+    },
+    "ICON-EU": {
+     "da_gradi": 20,
+     "nodi": 19.4,
+     "nordest_pc": 100,
+     "nordovest_pc": 0,
+     "sotto5_pc": 0,
+     "punti": 124
+    },
+    "ICON globale": {
+     "da_gradi": 19,
+     "nodi": 18.7,
+     "nordest_pc": 100,
+     "nordovest_pc": 0,
+     "sotto5_pc": 0,
+     "punti": 124
+    },
+    "ICON-2I": {
+     "da_gradi": 21,
+     "nodi": 21.9,
+     "nordest_pc": 99,
+     "nordovest_pc": 0,
+     "sotto5_pc": 0,
+     "punti": 124
+    }
+   },
+   "5": {
+    "ECMWF 0,25": {
+     "da_gradi": 19,
+     "nodi": 18.8,
+     "nordest_pc": 100,
+     "nordovest_pc": 0,
+     "sotto5_pc": 0,
+     "punti": 124
+    },
+    "ECMWF HRES": {
+     "da_gradi": 21,
+     "nodi": 18.6,
+     "nordest_pc": 98,
+     "nordovest_pc": 2,
+     "sotto5_pc": 2,
+     "punti": 124
+    },
+    "GFS": {
+     "da_gradi": 18,
+     "nodi": 20.3,
+     "nordest_pc": 100,
+     "nordovest_pc": 0,
+     "sotto5_pc": 0,
+     "punti": 124
+    },
+    "ICON-EU": {
+     "da_gradi": 20,
+     "nodi": 19.2,
+     "nordest_pc": 100,
+     "nordovest_pc": 0,
+     "sotto5_pc": 0,
+     "punti": 124
+    },
+    "ICON globale": {
+     "da_gradi": 20,
+     "nodi": 18.7,
+     "nordest_pc": 100,
+     "nordovest_pc": 0,
+     "sotto5_pc": 0,
+     "punti": 124
+    },
+    "ICON-2I": {
+     "da_gradi": 23,
+     "nodi": 20.3,
+     "nordest_pc": 100,
+     "nordovest_pc": 0,
+     "sotto5_pc": 2,
+     "punti": 124
+    }
+   },
+   "6": {
+    "ECMWF 0,25": {
+     "da_gradi": 22,
+     "nodi": 18.7,
+     "nordest_pc": 100,
+     "nordovest_pc": 0,
+     "sotto5_pc": 0,
+     "punti": 124
+    },
+    "ECMWF HRES": {
+     "da_gradi": 22,
+     "nodi": 18.7,
+     "nordest_pc": 100,
+     "nordovest_pc": 0,
+     "sotto5_pc": 2,
+     "punti": 124
+    },
+    "GFS": {
+     "da_gradi": 18,
+     "nodi": 19.7,
+     "nordest_pc": 100,
+     "nordovest_pc": 0,
+     "sotto5_pc": 0,
+     "punti": 124
+    },
+    "ICON-EU": {
+     "da_gradi": 20,
+     "nodi": 20.3,
+     "nordest_pc": 100,
+     "nordovest_pc": 0,
+     "sotto5_pc": 0,
+     "punti": 124
+    },
+    "ICON globale": {
+     "da_gradi": 20,
+     "nodi": 19.6,
+     "nordest_pc": 100,
+     "nordovest_pc": 0,
+     "sotto5_pc": 0,
+     "punti": 124
+    },
+    "ICON-2I": {
+     "da_gradi": 19,
+     "nodi": 20.4,
+     "nordest_pc": 99,
+     "nordovest_pc": 1,
+     "sotto5_pc": 0,
+     "punti": 124
+    }
+   },
+   "7": {
+    "ECMWF 0,25": {
+     "da_gradi": 22,
+     "nodi": 18.6,
+     "nordest_pc": 100,
+     "nordovest_pc": 0,
+     "sotto5_pc": 0,
+     "punti": 124
+    },
+    "ECMWF HRES": {
+     "da_gradi": 22,
+     "nodi": 18.8,
+     "nordest_pc": 100,
+     "nordovest_pc": 0,
+     "sotto5_pc": 0,
+     "punti": 124
+    },
+    "GFS": {
+     "da_gradi": 18,
+     "nodi": 19.1,
+     "nordest_pc": 100,
+     "nordovest_pc": 0,
+     "sotto5_pc": 0,
+     "punti": 124
+    },
+    "ICON-EU": {
+     "da_gradi": 23,
+     "nodi": 20.7,
+     "nordest_pc": 100,
+     "nordovest_pc": 0,
+     "sotto5_pc": 0,
+     "punti": 124
+    },
+    "ICON globale": {
+     "da_gradi": 22,
+     "nodi": 20.0,
+     "nordest_pc": 100,
+     "nordovest_pc": 0,
+     "sotto5_pc": 0,
+     "punti": 124
+    },
+    "ICON-2I": {
+     "da_gradi": 19,
+     "nodi": 20.6,
+     "nordest_pc": 100,
+     "nordovest_pc": 0,
+     "sotto5_pc": 0,
+     "punti": 124
+    }
+   },
+   "8": {
+    "ECMWF 0,25": {
+     "da_gradi": 22,
+     "nodi": 18.4,
+     "nordest_pc": 100,
+     "nordovest_pc": 0,
+     "sotto5_pc": 0,
+     "punti": 124
+    },
+    "ECMWF HRES": {
+     "da_gradi": 22,
+     "nodi": 18.4,
+     "nordest_pc": 100,
+     "nordovest_pc": 0,
+     "sotto5_pc": 0,
+     "punti": 124
+    },
+    "GFS": {
+     "da_gradi": 20,
+     "nodi": 18.6,
+     "nordest_pc": 100,
+     "nordovest_pc": 0,
+     "sotto5_pc": 0,
+     "punti": 124
+    },
+    "ICON-EU": {
+     "da_gradi": 24,
+     "nodi": 20.7,
+     "nordest_pc": 100,
+     "nordovest_pc": 0,
+     "sotto5_pc": 0,
+     "punti": 124
+    },
+    "ICON globale": {
+     "da_gradi": 24,
+     "nodi": 20.0,
+     "nordest_pc": 100,
+     "nordovest_pc": 0,
+     "sotto5_pc": 0,
+     "punti": 124
+    },
+    "ICON-2I": {
+     "da_gradi": 22,
+     "nodi": 20.3,
+     "nordest_pc": 100,
+     "nordovest_pc": 0,
+     "sotto5_pc": 0,
+     "punti": 124
+    }
+   },
+   "9": {
+    "ECMWF 0,25": {
+     "da_gradi": 21,
+     "nodi": 18.0,
+     "nordest_pc": 100,
+     "nordovest_pc": 0,
+     "sotto5_pc": 0,
+     "punti": 124
+    },
+    "ECMWF HRES": {
+     "da_gradi": 21,
+     "nodi": 18.0,
+     "nordest_pc": 100,
+     "nordovest_pc": 0,
+     "sotto5_pc": 0,
+     "punti": 124
+    },
+    "GFS": {
+     "da_gradi": 20,
+     "nodi": 18.2,
+     "nordest_pc": 100,
+     "nordovest_pc": 0,
+     "sotto5_pc": 0,
+     "punti": 124
+    },
+    "ICON-EU": {
+     "da_gradi": 24,
+     "nodi": 20.4,
+     "nordest_pc": 100,
+     "nordovest_pc": 0,
+     "sotto5_pc": 0,
+     "punti": 124
+    },
+    "ICON globale": {
+     "da_gradi": 23,
+     "nodi": 19.8,
+     "nordest_pc": 100,
+     "nordovest_pc": 0,
+     "sotto5_pc": 0,
+     "punti": 124
+    },
+    "ICON-2I": {
+     "da_gradi": 26,
+     "nodi": 19.5,
+     "nordest_pc": 100,
+     "nordovest_pc": 0,
+     "sotto5_pc": 0,
+     "punti": 124
+    }
+   },
+   "10": {
+    "ECMWF 0,25": {
+     "da_gradi": 20,
+     "nodi": 17.1,
+     "nordest_pc": 100,
+     "nordovest_pc": 0,
+     "sotto5_pc": 0,
+     "punti": 124
+    },
+    "ECMWF HRES": {
+     "da_gradi": 19,
+     "nodi": 17.2,
+     "nordest_pc": 100,
+     "nordovest_pc": 0,
+     "sotto5_pc": 0,
+     "punti": 124
+    },
+    "GFS": {
+     "da_gradi": 23,
+     "nodi": 17.5,
+     "nordest_pc": 100,
+     "nordovest_pc": 0,
+     "sotto5_pc": 0,
+     "punti": 124
+    },
+    "ICON-EU": {
+     "da_gradi": 22,
+     "nodi": 20.0,
+     "nordest_pc": 100,
+     "nordovest_pc": 0,
+     "sotto5_pc": 0,
+     "punti": 124
+    },
+    "ICON globale": {
+     "da_gradi": 22,
+     "nodi": 19.5,
+     "nordest_pc": 100,
+     "nordovest_pc": 0,
+     "sotto5_pc": 0,
+     "punti": 124
+    },
+    "ICON-2I": {
+     "da_gradi": 26,
+     "nodi": 18.8,
+     "nordest_pc": 100,
+     "nordovest_pc": 0,
+     "sotto5_pc": 0,
+     "punti": 124
+    }
+   },
+   "11": {
+    "ECMWF 0,25": {
+     "da_gradi": 19,
+     "nodi": 15.8,
+     "nordest_pc": 100,
+     "nordovest_pc": 0,
+     "sotto5_pc": 0,
+     "punti": 124
+    },
+    "ECMWF HRES": {
+     "da_gradi": 17,
+     "nodi": 16.2,
+     "nordest_pc": 100,
+     "nordovest_pc": 0,
+     "sotto5_pc": 0,
+     "punti": 124
+    },
+    "GFS": {
+     "da_gradi": 28,
+     "nodi": 16.1,
+     "nordest_pc": 100,
+     "nordovest_pc": 0,
+     "sotto5_pc": 0,
+     "punti": 124
+    },
+    "ICON-EU": {
+     "da_gradi": 22,
+     "nodi": 19.1,
+     "nordest_pc": 100,
+     "nordovest_pc": 0,
+     "sotto5_pc": 0,
+     "punti": 124
+    },
+    "ICON globale": {
+     "da_gradi": 22,
+     "nodi": 18.6,
+     "nordest_pc": 100,
+     "nordovest_pc": 0,
+     "sotto5_pc": 0,
+     "punti": 124
+    },
+    "ICON-2I": {
+     "da_gradi": 23,
+     "nodi": 18.1,
+     "nordest_pc": 99,
+     "nordovest_pc": 1,
+     "sotto5_pc": 0,
+     "punti": 124
+    }
+   },
+   "12": {
+    "ECMWF 0,25": {
+     "da_gradi": 18,
+     "nodi": 14.7,
+     "nordest_pc": 100,
+     "nordovest_pc": 0,
+     "sotto5_pc": 0,
+     "punti": 124
+    },
+    "ECMWF HRES": {
+     "da_gradi": 18,
+     "nodi": 14.8,
+     "nordest_pc": 100,
+     "nordovest_pc": 0,
+     "sotto5_pc": 0,
+     "punti": 124
+    },
+    "GFS": {
+     "da_gradi": 31,
+     "nodi": 15.0,
+     "nordest_pc": 100,
+     "nordovest_pc": 0,
+     "sotto5_pc": 0,
+     "punti": 124
+    },
+    "ICON-EU": {
+     "da_gradi": 22,
+     "nodi": 18.0,
+     "nordest_pc": 100,
+     "nordovest_pc": 0,
+     "sotto5_pc": 0,
+     "punti": 124
+    },
+    "ICON globale": {
+     "da_gradi": 21,
+     "nodi": 17.6,
+     "nordest_pc": 100,
+     "nordovest_pc": 0,
+     "sotto5_pc": 0,
+     "punti": 124
+    },
+    "ICON-2I": {
+     "da_gradi": 21,
+     "nodi": 17.0,
+     "nordest_pc": 100,
+     "nordovest_pc": 0,
+     "sotto5_pc": 0,
+     "punti": 124
+    }
+   },
+   "13": {
+    "ECMWF 0,25": {
+     "da_gradi": 18,
+     "nodi": 13.6,
+     "nordest_pc": 100,
+     "nordovest_pc": 0,
+     "sotto5_pc": 0,
+     "punti": 124
+    },
+    "ECMWF HRES": {
+     "da_gradi": 20,
+     "nodi": 13.6,
+     "nordest_pc": 100,
+     "nordovest_pc": 0,
+     "sotto5_pc": 0,
+     "punti": 124
+    },
+    "GFS": {
+     "da_gradi": 33,
+     "nodi": 13.9,
+     "nordest_pc": 100,
+     "nordovest_pc": 0,
+     "sotto5_pc": 0,
+     "punti": 124
+    },
+    "ICON-EU": {
+     "da_gradi": 22,
+     "nodi": 16.9,
+     "nordest_pc": 100,
+     "nordovest_pc": 0,
+     "sotto5_pc": 0,
+     "punti": 124
+    },
+    "ICON globale": {
+     "da_gradi": 22,
+     "nodi": 16.6,
+     "nordest_pc": 100,
+     "nordovest_pc": 0,
+     "sotto5_pc": 0,
+     "punti": 124
+    },
+    "ICON-2I": {
+     "da_gradi": 19,
+     "nodi": 15.4,
+     "nordest_pc": 99,
+     "nordovest_pc": 1,
+     "sotto5_pc": 0,
+     "punti": 124
+    }
+   },
+   "14": {
+    "ECMWF 0,25": {
+     "da_gradi": 18,
+     "nodi": 12.6,
+     "nordest_pc": 100,
+     "nordovest_pc": 0,
+     "sotto5_pc": 0,
+     "punti": 124
+    },
+    "ECMWF HRES": {
+     "da_gradi": 21,
+     "nodi": 12.6,
+     "nordest_pc": 100,
+     "nordovest_pc": 0,
+     "sotto5_pc": 0,
+     "punti": 124
+    },
+    "GFS": {
+     "da_gradi": 36,
+     "nodi": 12.1,
+     "nordest_pc": 100,
+     "nordovest_pc": 0,
+     "sotto5_pc": 0,
+     "punti": 124
+    },
+    "ICON-EU": {
+     "da_gradi": 23,
+     "nodi": 15.8,
+     "nordest_pc": 100,
+     "nordovest_pc": 0,
+     "sotto5_pc": 0,
+     "punti": 124
+    },
+    "ICON globale": {
+     "da_gradi": 24,
+     "nodi": 15.4,
+     "nordest_pc": 100,
+     "nordovest_pc": 0,
+     "sotto5_pc": 0,
+     "punti": 124
+    },
+    "ICON-2I": {
+     "da_gradi": 15,
+     "nodi": 14.0,
+     "nordest_pc": 98,
+     "nordovest_pc": 2,
+     "sotto5_pc": 0,
+     "punti": 124
+    }
+   },
+   "15": {
+    "ECMWF 0,25": {
+     "da_gradi": 17,
+     "nodi": 11.6,
+     "nordest_pc": 100,
+     "nordovest_pc": 0,
+     "sotto5_pc": 0,
+     "punti": 124
+    },
+    "ECMWF HRES": {
+     "da_gradi": 17,
+     "nodi": 11.7,
+     "nordest_pc": 100,
+     "nordovest_pc": 0,
+     "sotto5_pc": 0,
+     "punti": 124
+    },
+    "GFS": {
+     "da_gradi": 32,
+     "nodi": 10.1,
+     "nordest_pc": 100,
+     "nordovest_pc": 0,
+     "sotto5_pc": 2,
+     "punti": 124
+    },
+    "ICON-EU": {
+     "da_gradi": 23,
+     "nodi": 14.2,
+     "nordest_pc": 100,
+     "nordovest_pc": 0,
+     "sotto5_pc": 0,
+     "punti": 124
+    },
+    "ICON globale": {
+     "da_gradi": 23,
+     "nodi": 13.9,
+     "nordest_pc": 100,
+     "nordovest_pc": 0,
+     "sotto5_pc": 0,
+     "punti": 124
+    },
+    "ICON-2I": {
+     "da_gradi": 6,
+     "nodi": 13.4,
+     "nordest_pc": 94,
+     "nordovest_pc": 6,
+     "sotto5_pc": 0,
+     "punti": 124
+    }
+   },
+   "16": {
+    "ECMWF 0,25": {
+     "da_gradi": 12,
+     "nodi": 10.5,
+     "nordest_pc": 98,
+     "nordovest_pc": 2,
+     "sotto5_pc": 0,
+     "punti": 124
+    },
+    "ECMWF HRES": {
+     "da_gradi": 10,
+     "nodi": 11.0,
+     "nordest_pc": 91,
+     "nordovest_pc": 9,
+     "sotto5_pc": 0,
+     "punti": 124
+    },
+    "GFS": {
+     "da_gradi": 15,
+     "nodi": 8.4,
+     "nordest_pc": 93,
+     "nordovest_pc": 7,
+     "sotto5_pc": 6,
+     "punti": 124
+    },
+    "ICON-EU": {
+     "da_gradi": 20,
+     "nodi": 12.9,
+     "nordest_pc": 100,
+     "nordovest_pc": 0,
+     "sotto5_pc": 0,
+     "punti": 124
+    },
+    "ICON globale": {
+     "da_gradi": 20,
+     "nodi": 12.5,
+     "nordest_pc": 100,
+     "nordovest_pc": 0,
+     "sotto5_pc": 0,
+     "punti": 124
+    },
+    "ICON-2I": {
+     "da_gradi": 357,
+     "nodi": 13.4,
+     "nordest_pc": 34,
+     "nordovest_pc": 66,
+     "sotto5_pc": 0,
+     "punti": 124
+    }
+   },
+   "17": {
+    "ECMWF 0,25": {
+     "da_gradi": 5,
+     "nodi": 9.6,
+     "nordest_pc": 56,
+     "nordovest_pc": 44,
+     "sotto5_pc": 0,
+     "punti": 124
+    },
+    "ECMWF HRES": {
+     "da_gradi": 3,
+     "nodi": 10.4,
+     "nordest_pc": 58,
+     "nordovest_pc": 42,
+     "sotto5_pc": 0,
+     "punti": 124
+    },
+    "GFS": {
+     "da_gradi": 353,
+     "nodi": 7.6,
+     "nordest_pc": 26,
+     "nordovest_pc": 73,
+     "sotto5_pc": 12,
+     "punti": 124
+    },
+    "ICON-EU": {
+     "da_gradi": 16,
+     "nodi": 11.6,
+     "nordest_pc": 94,
+     "nordovest_pc": 6,
+     "sotto5_pc": 0,
+     "punti": 124
+    },
+    "ICON globale": {
+     "da_gradi": 16,
+     "nodi": 11.4,
+     "nordest_pc": 96,
+     "nordovest_pc": 4,
+     "sotto5_pc": 1,
+     "punti": 124
+    },
+    "ICON-2I": {
+     "da_gradi": 353,
+     "nodi": 13.2,
+     "nordest_pc": 22,
+     "nordovest_pc": 78,
+     "sotto5_pc": 0,
+     "punti": 124
+    }
+   },
+   "18": {
+    "ECMWF 0,25": {
+     "da_gradi": 355,
+     "nodi": 9.3,
+     "nordest_pc": 40,
+     "nordovest_pc": 60,
+     "sotto5_pc": 0,
+     "punti": 124
+    },
+    "ECMWF HRES": {
+     "da_gradi": 354,
+     "nodi": 9.4,
+     "nordest_pc": 38,
+     "nordovest_pc": 62,
+     "sotto5_pc": 1,
+     "punti": 124
+    },
+    "GFS": {
+     "da_gradi": 328,
+     "nodi": 7.6,
+     "nordest_pc": 1,
+     "nordovest_pc": 95,
+     "sotto5_pc": 8,
+     "punti": 124
+    },
+    "ICON-EU": {
+     "da_gradi": 10,
+     "nodi": 10.8,
+     "nordest_pc": 78,
+     "nordovest_pc": 22,
+     "sotto5_pc": 1,
+     "punti": 124
+    },
+    "ICON globale": {
+     "da_gradi": 11,
+     "nodi": 10.6,
+     "nordest_pc": 76,
+     "nordovest_pc": 24,
+     "sotto5_pc": 4,
+     "punti": 124
+    },
+    "ICON-2I": {
+     "da_gradi": 354,
+     "nodi": 12.8,
+     "nordest_pc": 36,
+     "nordovest_pc": 64,
+     "sotto5_pc": 0,
+     "punti": 124
+    }
+   },
+   "19": {
+    "ECMWF 0,25": {
+     "da_gradi": 342,
+     "nodi": 9.4,
+     "nordest_pc": 23,
+     "nordovest_pc": 77,
+     "sotto5_pc": 0,
+     "punti": 124
+    },
+    "ECMWF HRES": {
+     "da_gradi": 338,
+     "nodi": 9.1,
+     "nordest_pc": 20,
+     "nordovest_pc": 80,
+     "sotto5_pc": 5,
+     "punti": 124
+    },
+    "GFS": {
+     "da_gradi": 309,
+     "nodi": 8.7,
+     "nordest_pc": 0,
+     "nordovest_pc": 95,
+     "sotto5_pc": 2,
+     "punti": 124
+    },
+    "ICON-EU": {
+     "da_gradi": 1,
+     "nodi": 10.5,
+     "nordest_pc": 52,
+     "nordovest_pc": 48,
+     "sotto5_pc": 1,
+     "punti": 124
+    },
+    "ICON globale": {
+     "da_gradi": 1,
+     "nodi": 10.2,
+     "nordest_pc": 54,
+     "nordovest_pc": 46,
+     "sotto5_pc": 1,
+     "punti": 124
+    },
+    "ICON-2I": {
+     "da_gradi": 355,
+     "nodi": 12.2,
+     "nordest_pc": 40,
+     "nordovest_pc": 60,
+     "sotto5_pc": 0,
+     "punti": 124
+    }
+   },
+   "20": {
+    "ECMWF 0,25": {
+     "da_gradi": 330,
+     "nodi": 10.1,
+     "nordest_pc": 0,
+     "nordovest_pc": 100,
+     "sotto5_pc": 0,
+     "punti": 124
+    },
+    "ECMWF HRES": {
+     "da_gradi": 327,
+     "nodi": 9.6,
+     "nordest_pc": 2,
+     "nordovest_pc": 98,
+     "sotto5_pc": 2,
+     "punti": 124
+    },
+    "GFS": {
+     "da_gradi": 305,
+     "nodi": 10.6,
+     "nordest_pc": 0,
+     "nordovest_pc": 94,
+     "sotto5_pc": 0,
+     "punti": 124
+    },
+    "ICON-EU": {
+     "da_gradi": 352,
+     "nodi": 11.3,
+     "nordest_pc": 27,
+     "nordovest_pc": 73,
+     "sotto5_pc": 0,
+     "punti": 124
+    },
+    "ICON globale": {
+     "da_gradi": 352,
+     "nodi": 11.0,
+     "nordest_pc": 26,
+     "nordovest_pc": 74,
+     "sotto5_pc": 1,
+     "punti": 124
+    },
+    "ICON-2I": {
+     "da_gradi": 354,
+     "nodi": 12.2,
+     "nordest_pc": 46,
+     "nordovest_pc": 54,
+     "sotto5_pc": 0,
+     "punti": 124
+    }
+   },
+   "21": {
+    "ECMWF 0,25": {
+     "da_gradi": 323,
+     "nodi": 10.7,
+     "nordest_pc": 0,
+     "nordovest_pc": 100,
+     "sotto5_pc": 0,
+     "punti": 124
+    },
+    "ECMWF HRES": {
+     "da_gradi": 323,
+     "nodi": 11.0,
+     "nordest_pc": 0,
+     "nordovest_pc": 100,
+     "sotto5_pc": 0,
+     "punti": 124
+    },
+    "GFS": {
+     "da_gradi": 308,
+     "nodi": 11.8,
+     "nordest_pc": 1,
+     "nordovest_pc": 94,
+     "sotto5_pc": 0,
+     "punti": 124
+    },
+    "ICON-EU": {
+     "da_gradi": 348,
+     "nodi": 11.9,
+     "nordest_pc": 20,
+     "nordovest_pc": 79,
+     "sotto5_pc": 1,
+     "punti": 124
+    },
+    "ICON globale": {
+     "da_gradi": 347,
+     "nodi": 11.6,
+     "nordest_pc": 17,
+     "nordovest_pc": 83,
+     "sotto5_pc": 1,
+     "punti": 124
+    },
+    "ICON-2I": {
+     "da_gradi": 350,
+     "nodi": 12.5,
+     "nordest_pc": 20,
+     "nordovest_pc": 80,
+     "sotto5_pc": 0,
+     "punti": 124
+    }
+   },
+   "22": {
+    "ECMWF 0,25": {
+     "da_gradi": 324,
+     "nodi": 10.9,
+     "nordest_pc": 0,
+     "nordovest_pc": 100,
+     "sotto5_pc": 0,
+     "punti": 124
+    },
+    "ECMWF HRES": {
+     "da_gradi": 327,
+     "nodi": 11.7,
+     "nordest_pc": 0,
+     "nordovest_pc": 99,
+     "sotto5_pc": 0,
+     "punti": 124
+    },
+    "GFS": {
+     "da_gradi": 314,
+     "nodi": 11.5,
+     "nordest_pc": 0,
+     "nordovest_pc": 94,
+     "sotto5_pc": 0,
+     "punti": 124
+    },
+    "ICON-EU": {
+     "da_gradi": 348,
+     "nodi": 12.2,
+     "nordest_pc": 18,
+     "nordovest_pc": 81,
+     "sotto5_pc": 2,
+     "punti": 124
+    },
+    "ICON globale": {
+     "da_gradi": 347,
+     "nodi": 11.9,
+     "nordest_pc": 15,
+     "nordovest_pc": 85,
+     "sotto5_pc": 1,
+     "punti": 124
+    },
+    "ICON-2I": {
+     "da_gradi": 345,
+     "nodi": 12.8,
+     "nordest_pc": 0,
+     "nordovest_pc": 100,
+     "sotto5_pc": 0,
+     "punti": 124
+    }
+   },
+   "23": {
+    "ECMWF 0,25": {
+     "da_gradi": 328,
+     "nodi": 10.8,
+     "nordest_pc": 0,
+     "nordovest_pc": 100,
+     "sotto5_pc": 0,
+     "punti": 124
+    },
+    "ECMWF HRES": {
+     "da_gradi": 330,
+     "nodi": 11.4,
+     "nordest_pc": 0,
+     "nordovest_pc": 98,
+     "sotto5_pc": 0,
+     "punti": 124
+    },
+    "GFS": {
+     "da_gradi": 317,
+     "nodi": 10.5,
+     "nordest_pc": 0,
+     "nordovest_pc": 98,
+     "sotto5_pc": 0,
+     "punti": 124
+    },
+    "ICON-EU": {
+     "da_gradi": 348,
+     "nodi": 12.1,
+     "nordest_pc": 12,
+     "nordovest_pc": 86,
+     "sotto5_pc": 2,
+     "punti": 124
+    },
+    "ICON globale": {
+     "da_gradi": 347,
+     "nodi": 11.7,
+     "nordest_pc": 8,
+     "nordovest_pc": 92,
+     "sotto5_pc": 3,
+     "punti": 124
+    },
+    "ICON-2I": {
+     "da_gradi": 343,
+     "nodi": 12.3,
+     "nordest_pc": 0,
+     "nordovest_pc": 100,
+     "sotto5_pc": 0,
+     "punti": 124
+    }
+   }
+  }
+ }
+}

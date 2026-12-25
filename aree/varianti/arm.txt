@@ -1,0 +1,2 @@
+# Nessun cambio al modello (F117 A1, 25/12): serve solo a dare un altro nome ai GRIB delle prove sui runner ARM,
+# così non prendono il posto di quelli della previsione di ogni giorno e non entrano nelle mappe.

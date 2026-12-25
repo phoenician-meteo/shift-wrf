@@ -1,0 +1,44 @@
+name: Contenitore WRF per ARM
+
+# 25/12 (F117 A1): la stessa compilazione di "Contenitore WRF", ma su un runner ARM di GitHub
+# (ubuntu-24.04-arm, gratis nei depositi pubblici) e con un'etichetta sua: wrf-4.8.1-arm64.
+# Non tocca l'immagine x64 della previsione di ogni giorno. Solo a mano.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  costruisci:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Compila e salva
+        uses: docker/build-push-action@v6
+        with:
+          context: contenitore_arm
+          push: true
+          provenance: false
+          tags: ghcr.io/phoenician-meteo/shift-wrf:wrf-4.8.1-arm64
+      - name: Prova
+        run: |
+          nproc; lscpu | grep -E "Model name|Thread|Core|Socket|^CPU\(s\)" || true
+          docker run --rm ghcr.io/phoenician-meteo/shift-wrf:wrf-4.8.1-arm64 /opt/phoenician/prova.sh | tee prova.txt
+          {
+            echo '## Contenitore WRF per ARM'
+            echo '```'
+            nproc; lscpu | grep -E "Model name|Thread|Core" || true
+            cat prova.txt
+            echo '```'
+            docker image inspect ghcr.io/phoenician-meteo/shift-wrf:wrf-4.8.1-arm64 --format 'Dimensione: {{.Size}} byte'
+          } >> "$GITHUB_STEP_SUMMARY"

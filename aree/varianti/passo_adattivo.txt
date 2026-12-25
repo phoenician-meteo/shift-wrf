@@ -1,0 +1,12 @@
+# Passo di tempo adattivo (F117 B4, 25/12): WRF allunga il passo finché il numero di Courant lo permette.
+# Oggi il passo è fisso a 6 × dx (18 s sul 3 km, 6 s sul 1 km). Qui parte da lì e può salire fino a 9 × dx
+# (27 s e 9 s) o scendere fino a 3 × dx (9 s e 3 s). Il 333 m resta ai valori di WRF (-1).
+# Prova gemella: stessa corsa e stesso pezzo della previsione di ogni giorno, poi il confronto col criterio di F117.
+domains use_adaptive_time_step = .true.
+domains step_to_output_time = .true.
+domains target_cfl = 1.2, 1.2, 1.2,
+domains target_hcfl = 0.84, 0.84, 0.84,
+domains max_step_increase_pct = 5, 51, 51,
+domains starting_time_step = 18, 6, -1,
+domains max_time_step = 27, 9, -1,
+domains min_time_step = 9, 3, -1,

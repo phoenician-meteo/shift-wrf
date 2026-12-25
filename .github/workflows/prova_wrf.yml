@@ -4,7 +4,7 @@ name: Prova WRF
 # chiesto, metgrid, real, wrf), la velocità vera e un controllo delle uscite.
 # Registri nel ramo "sonde", cartella prove/; uscite come artefatto per 14 giorni.
 
-run-name: "Prova WRF · ${{ inputs.area || 'eolie' }} · corsa ${{ inputs.corsa }} +${{ inputs.inizio || '0' }} · ${{ inputs.ore }} h · ${{ inputs.max_dom }} dom · inviluppo ${{ inputs.inviluppo || 'no' }} · grib ${{ inputs.grib || 'no' }}${{ inputs.variante && format(' · variante {0}', inputs.variante) || '' }}${{ inputs.macchina && inputs.macchina != 'github' && format(' · noleggio {0}', inputs.macchina) || '' }}"
+run-name: "Prova WRF · ${{ inputs.area || 'eolie' }} · corsa ${{ inputs.corsa }} +${{ inputs.inizio || '0' }} · ${{ inputs.ore }} h · ${{ inputs.max_dom }} dom · inviluppo ${{ inputs.inviluppo || 'no' }} · grib ${{ inputs.grib || 'no' }}${{ inputs.variante && format(' · variante {0}', inputs.variante) || '' }}${{ inputs.macchina == 'github-arm' && ' · ARM' || inputs.macchina && inputs.macchina != 'github' && format(' · noleggio {0}', inputs.macchina) || '' }}"
 
 on:
   workflow_dispatch:
@@ -53,7 +53,7 @@ on:
         description: "Variante di prova (file in aree/varianti, senza .txt); vuoto = il modello di ogni giorno. I GRIB prendono un altro nome e non entrano nelle pagine"
         default: ""
       macchina:
-        description: "Dove gira WRF: github, oppure una macchina Hetzner a noleggio (ccx33, ccx53), creata e distrutta da questo lavoro"
+        description: "Dove gira WRF: github, github-arm (runner ARM gratuito, prova F117 del 25/12), oppure una macchina Hetzner a noleggio (ccx33, ccx53), creata e distrutta da questo lavoro"
         default: "github"
       avvio_grib:
         description: "Ore di avvio da non scrivere nel GRIB (0 = tutte; la previsione quotidiana usa 3)"
@@ -61,10 +61,11 @@ on:
 permissions:
   contents: write
   actions: write
+  packages: read
 
 jobs:
   prova:
-    runs-on: ubuntu-latest
+    runs-on: ${{ inputs.macchina == 'github-arm' && 'ubuntu-24.04-arm' || 'ubuntu-latest' }}
     timeout-minutes: 350
     env:
       GH_TOKEN: ${{ github.token }}
@@ -79,8 +80,8 @@ jobs:
       TARDI: ${{ inputs.tardi }}
       RIQ_INV: ${{ inputs.riquadro_inviluppo }}
       ANALISI: ${{ inputs.analisi }}
-      IMMAGINE: ghcr.io/giu-cloud/shift-wrf:wrf-4.8.1
-      MACCHINA: ${{ inputs.macchina || 'github' }}
+      IMMAGINE: ${{ inputs.macchina == 'github-arm' && 'ghcr.io/phoenician-meteo/shift-wrf:wrf-4.8.1-arm64' || 'ghcr.io/giu-cloud/shift-wrf:wrf-4.8.1' }}
+      MACCHINA: ${{ inputs.macchina == 'github-arm' && 'github' || inputs.macchina || 'github' }}
       VARIANTE: ${{ inputs.variante }}
       CMEMS_USER: ${{ secrets.CMEMS_USER }}
       CMEMS_PASS: ${{ secrets.CMEMS_PASS }}
@@ -90,6 +91,9 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Accesso all'immagine ARM
+        if: inputs.macchina == 'github-arm'
+        run: echo "$GH_TOKEN" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
       - name: Contenitore e librerie
         run: |
           docker pull -q $IMMAGINE

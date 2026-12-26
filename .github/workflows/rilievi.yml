@@ -1,0 +1,47 @@
+name: Rilievi per Shift, per area
+
+# Rilievi a blocchi di 4 x 4 gradi da scaricare in Shift per area, come la carta nautica (Giano, 26/12/2026: "mettiamo
+# tutto quanto, però scaricabili per area"). Fonte: Copernicus DEM GLO-90, ridotto a 15" (carte/rilievi.py). I blocchi
+# vanno nella release "rilievi" (r_<angolo sud-ovest>.rgr) e l'indice rilievi.json elenca quelli che ci sono.
+# Un'area nuova: si lancia con nome e riquadro (sud, nord, ovest, est, in gradi; sud e ovest negativi).
+
+on:
+  workflow_dispatch:
+    inputs:
+      area:
+        description: "nome dell'area (per esempio australia)"
+        default: "australia"
+      sud:
+        default: "-45"
+      nord:
+        default: "-9"
+      ovest:
+        default: "112"
+      est:
+        default: "154"
+
+permissions:
+  contents: write
+
+jobs:
+  rilievi:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install numpy requests rasterio
+      - name: Blocchi
+        run: python carte/rilievi.py out "${{ inputs.sud }}" "${{ inputs.nord }}" "${{ inputs.ovest }}" "${{ inputs.est }}" "${{ inputs.area }}"
+      - name: Release e indice
+        run: |
+          gh release view rilievi >/dev/null 2>&1 || gh release create rilievi --title "Rilievi per Shift" --notes "Rilievi a blocchi di 4 gradi (Copernicus DEM GLO-90 a 15\"), da scaricare in Shift per area. Indice: rilievi.json."
+          ls out/*.rgr >/dev/null 2>&1 && gh release upload rilievi out/*.rgr --clobber
+          gh release download rilievi -p rilievi.json -D vecchio 2>/dev/null || true
+          python carte/unisci_rilievi.py "$( [ -f vecchio/rilievi.json ] && echo vecchio/rilievi.json || echo - )" out/rilievi_${{ inputs.area }}.json > rilievi.json
+          gh release upload rilievi rilievi.json --clobber
+          python -c "import json; d=json.load(open('rilievi.json')); print(len(d['blocchi']), 'blocchi in tutto,', round(sum(b['byte'] for b in d['blocchi'].values())/1e6,1), 'MB')"

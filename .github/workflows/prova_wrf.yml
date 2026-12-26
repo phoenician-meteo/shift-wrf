@@ -95,6 +95,7 @@ jobs:
         if: inputs.macchina == 'github-arm'
         run: echo "$GH_TOKEN" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
       - name: Contenitore e librerie
+        id: contenitore
         run: |
           docker pull -q $IMMAGINE
           pip install eccodes numpy netCDF4 scipy matplotlib
@@ -158,6 +159,7 @@ jobs:
           tar czf - --exclude=.git --exclude=lavoro --exclude=chiave --exclude=chiave.pub . | $S "mkdir -p /root/w/lavoro/repo_src && tar xzf - -C /root/w/lavoro/repo_src"
           echo "inizio_noleggio=$(date +%s)" >> "$GITHUB_ENV"
       - name: Catena
+        id: catena
         run: |
           mkdir -p lavoro/registri
           [ -n "$VARIANTE" ] && { cp "aree/varianti/$VARIANTE.txt" lavoro/variante.txt || exit 1; }
@@ -251,3 +253,15 @@ jobs:
         if: always() && env.MACCHINA != 'github'
         run: |
           python strumenti/hetzner.py distruggi "gh-${{ github.run_id }}" | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Se su ARM non è andata, rifallo su x64
+        # 26/12 (Giano: «si» al 1 km largo su ARM, con la rete di sicurezza): se il contenitore ARM o WRF falliscono,
+        # lo stesso pezzo riparte sulla macchina di sempre. Arriva più tardi, ma arriva. Non scatta se il lavoro è stato annullato.
+        if: always() && inputs.macchina == 'github-arm' && (steps.contenitore.outcome == 'failure' || steps.catena.outcome == 'failure')
+        run: |
+          gh workflow run prova_wrf.yml -R "$GITHUB_REPOSITORY" --ref main \
+            -f area="$AREA" -f corsa="$CORSA" -f inizio="$INIZIO" -f ore="$ORE" -f max_dom="$MAXDOM" \
+            -f rilievo="$RIS" -f inviluppo="$INVILUPPO" -f costa="$COSTA" -f tardi="$TARDI" \
+            -f riquadro_inviluppo="$RIQ_INV" -f analisi="$ANALISI" -f grib="${{ inputs.grib }}" \
+            -f domini_grib="${{ inputs.domini_grib }}" -f variante="$VARIANTE" -f avvio_grib="${{ inputs.avvio_grib }}" \
+            -f macchina=github
+          echo "### Su ARM non è andata: lo stesso pezzo è ripartito su x64" >> "$GITHUB_STEP_SUMMARY"

@@ -10,6 +10,9 @@ name: Phoenician largo 1 km ogni giorno (prova)
 # 20/12: con 13 ore un pezzo ha toccato il limite di 6 h di GitHub (WRF 5 h 38) e un altro è stato fermato: ora 12.
 # GRIB: phoenician_sicilia-no_<corsa>_h<inizio>_inv-no_2dom_1km.grb2 nella release prove-grib. Niente mappe per ora.
 #
+# 26/12 (Giano «si»): i pezzi girano sui runner ARM gratuiti (−20 % di calcolo nella prova del 25/12, campi uguali);
+# se un pezzo su ARM fallisce, prova_wrf.yml lo rifà da solo su x64.
+#
 # GitHub salta spesso i lanci a orario: se manca, si lancia a mano da Actions → "Phoenician largo 1 km ogni giorno (prova)".
 
 run-name: "Phoenician largo 1 km · ${{ inputs.corsa || 'corsa più recente' }}"
@@ -75,7 +78,8 @@ jobs:
           for p in 15 24 33 42 51; do
             gh workflow run prova_wrf.yml -R "$GITHUB_REPOSITORY" --ref main \
               -f area=$AREA_L -f corsa="$corsa" -f inizio=$p -f ore=12 -f max_dom=2 \
-              -f rilievo=copdem+default -f inviluppo=no -f costa=si -f grib=si -f domini_grib=2 -f avvio_grib=3
+              -f rilievo=copdem+default -f inviluppo=no -f costa=si -f grib=si -f domini_grib=2 -f avvio_grib=3 \
+              -f macchina=github-arm
             echo "- pezzo da +$p (buone da +$((p+3)) a +$((p+12)))" >> "$GITHUB_STEP_SUMMARY"
             sleep 3
           done

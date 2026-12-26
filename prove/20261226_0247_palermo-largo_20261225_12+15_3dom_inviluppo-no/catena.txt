@@ -1,0 +1,64 @@
+dati fissi in /lavoro/geog/WPS_GEOG/; risoluzione del rilievo dei domini fini: copdem+default; partenza ritardata: 3:3
+geogrid: codice 0 in 4 s
+!  Successful completion of geogrid.        !
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+geo_em.d01.nc
+geo_em.d02.nc
+geo_em.d03.nc
+# Costa e uso del suolo da WorldCover
+
+| File | Maglia | Celle coperte | Cambiate in terra | Cambiate in mare | Terra falsa prima → dopo | Mare falso prima → dopo |
+|---|---|---|---|---|---|---|
+| geo_em.d01.nc | 3000 m | – | saltato (maglia larga) | | | |
+| geo_em.d02.nc | 1000 m | 11088 di 11088 | 25 | 223 | 112 → 0 | 15 → 0 |
+| geo_em.d03.nc | 333 m | 11583 di 11583 | 4 | 598 | 494 → 0 | 0 → 0 |
+
+Terra falsa: celle segnate terra con il centro in mare vero a più di mezza maglia dalla costa (la prova di Fable chiede 0 dopo). Mare falso: il contrario.
+metgrid: codice 0 in 3 s
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+Note: The following floating-point exceptions are signalling: IEEE_OVERFLOW_FLAG
+met_em.d01.2026-12-26_03:00:00.nc
+met_em.d01.2026-12-26_06:00:00.nc
+met_em.d01.2026-12-26_09:00:00.nc
+met_em.d01.2026-12-26_12:00:00.nc
+met_em.d02.2026-12-26_03:00:00.nc
+met_em.d02.2026-12-26_06:00:00.nc
+met_em.d02.2026-12-26_09:00:00.nc
+met_em.d02.2026-12-26_12:00:00.nc
+met_em.d03.2026-12-26_06:00:00.nc
+met_em.d03.2026-12-26_09:00:00.nc
+met_em.d03.2026-12-26_12:00:00.nc
+livelli di metgrid: 15
+/lavoro/repo/strumenti/catena.sh: line 49: ulimit: stack size: cannot modify limit: Operation not permitted
+processori: 4
+ulimit -s non cambiato
+real: codice 0 in 5 s
+d03 2026-12-26_06:00:00 Timing for loop #    1 =          1 s.
+d01 2026-12-26_12:00:00 real_em: SUCCESS COMPLETE REAL_EM INIT
+23:48 avanzamento: Timing for main: time 2026-12-26_03:45:24 on domain   2:    0.64436 elapsed seconds
+23:58 avanzamento: Timing for main: time 2026-12-26_04:45:24 on domain   2:    0.60469 elapsed seconds
+00:08 avanzamento: Timing for main: time 2026-12-26_05:46:42 on domain   2:    0.60067 elapsed seconds
+00:18 avanzamento: Timing for main: time 2026-12-26_06:12:15 on domain   3:    0.62022 elapsed seconds
+00:28 avanzamento: Timing for main: time 2026-12-26_06:28:06 on domain   2:    3.32152 elapsed seconds
+00:38 avanzamento: Timing for main: time 2026-12-26_06:43:37 on domain   3:    0.61748 elapsed seconds
+00:48 avanzamento: Timing for main: time 2026-12-26_06:59:19 on domain   3:    0.56835 elapsed seconds
+00:58 avanzamento: Timing for main: time 2026-12-26_07:15:00 on domain   1:   11.16948 elapsed seconds
+01:08 avanzamento: Timing for main: time 2026-12-26_07:30:28 on domain   3:    0.58879 elapsed seconds
+01:18 avanzamento: Timing for main: time 2026-12-26_07:46:12 on domain   1:   11.28242 elapsed seconds
+01:28 avanzamento: Timing for main: time 2026-12-26_08:01:36 on domain   2:    3.43733 elapsed seconds
+01:38 avanzamento: Timing for main: time 2026-12-26_08:17:06 on domain   1:   14.96256 elapsed seconds
+01:48 avanzamento: Timing for main: time 2026-12-26_08:32:37 on domain   3:    0.59219 elapsed seconds
+01:58 avanzamento: Timing for main: time 2026-12-26_08:48:00 on domain   1:   11.40803 elapsed seconds
+02:08 avanzamento: Timing for main: time 2026-12-26_09:03:18 on domain   1:   11.57072 elapsed seconds
+02:18 avanzamento: Timing for main: time 2026-12-26_09:18:24 on domain   2:    3.52813 elapsed seconds
+02:28 avanzamento: Timing for main: time 2026-12-26_09:33:18 on domain   1:   11.80954 elapsed seconds
+02:38 avanzamento: Timing for main: time 2026-12-26_09:48:24 on domain   2:    3.53270 elapsed seconds
+wrf: codice 0 in 11269 s
+Timing for Writing wrfout_d02_2026-12-26_10:00:00 for domain        2:    0.85445 elapsed seconds
+Timing for main: time 2026-12-26_10:00:00 on domain   1:   13.57893 elapsed seconds
+Timing for Writing wrfout_d01_2026-12-26_10:00:00 for domain        1:    0.84295 elapsed seconds
+d01 2026-12-26_10:00:00 wrf: SUCCESS COMPLETE WRF
+186255484 wrfout_d01_2026-12-26_03_00_00
+715477665 wrfout_d02_2026-12-26_03_00_00
+381837718 wrfout_d03_2026-12-26_06_00_00
+fine: 11294 s

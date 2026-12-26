@@ -1,8 +1,10 @@
 name: Carte nautiche, aree fuori dal Mediterraneo
 
 # Fondali (ETOPO 2022 a 15", NOAA NCEI, pubblico dominio), segnalamenti, traghetti, zone militari e protette
-# (OpenStreetMap/OpenSeaMap, ODbL) e rilievo per aree che EMODnet non copre. Prima area: tasman (Sydney Hobart),
-# richiesta di Giano del 26/12/2026.
+# (OpenStreetMap/OpenSeaMap, ODbL) e rilievo per aree che EMODnet non copre. Aree: tasman (Sydney Hobart) e
+# australia (tutta l'Australia, che la contiene), richieste di Giano del 26/12/2026. Rilievo: fascia costiera di 20 km.
+# Una release tiene al più 1.000 file: le tessere delle aree stanno in carte-aree in due zip per area, e in
+# carte-fondali le tessere dell'Australia sono al più quante ne restano libere (contate a ogni giro).
 # - costruisci: fa le tessere e le mette nella release carte-aree (con i pezzi d'indice, la maschera e il rilievo);
 # - applica: copia le tessere nelle release che Shift legge (carte-fondali, carte-segni) e unisce gli indici.
 # "applica" riparte da solo dopo ogni giro di "Carte nautiche per Shift", che rifà fondali.json e carte-segni del
@@ -12,8 +14,8 @@ on:
   workflow_dispatch:
     inputs:
       area:
-        description: "area (per ora: tasman)"
-        default: "tasman"
+        description: "area: australia (o tasman, che sta dentro l'Australia)"
+        default: "australia"
       cosa:
         description: "costruisci (poi applica) oppure applica"
         default: "costruisci"
@@ -39,16 +41,24 @@ jobs:
       - run: |
           sudo apt-get update -q && sudo apt-get install -y -q osmium-tool
           pip install numpy tifffile scikit-image scipy osmium matplotlib
+      - name: Posti liberi in carte-fondali
+        id: posti
+        run: |
+          # tutto quello che non è una tessera dell'emisfero sud (le aree di oggi) resta: Mediterraneo, indice, maschera
+          altri=$(gh api "repos/${{ github.repository }}/releases/tags/carte-fondali" --jq '[.assets[].name | select(startswith("f_S") | not)] | length')
+          echo "massimo=$((995 - altri))" >> "$GITHUB_OUTPUT"
+          echo "in carte-fondali: $altri file che restano, posti per l'area: $((995 - altri))"
       - name: Fondali, maschera del mare e rilievo da ETOPO 2022
         run: |
           case "${{ inputs.area }}" in
-            tasman) python carte/aree_etopo.py uscita -45 -33 144 155 tasman ;;
+            tasman) python carte/aree_etopo.py uscita -45 -33 144 155 tasman ${{ steps.posti.outputs.massimo }} ;;
+            australia) python carte/aree_etopo.py uscita -45 -9 112 154 australia ${{ steps.posti.outputs.massimo }} ;;
             *) echo "area sconosciuta: ${{ inputs.area }}"; exit 1 ;;
           esac
       - name: Segnalamenti, traghetti e zone da OpenStreetMap
         run: |
           case "${{ inputs.area }}" in
-            tasman) R="australia-oceania/australia" ;;
+            tasman|australia) R="australia-oceania/australia" ;;
           esac
           mkdir -p osm segni
           for prova in 1 2 3; do
@@ -66,9 +76,16 @@ jobs:
       - name: Release carte-aree
         run: |
           gh release view carte-aree >/dev/null 2>&1 || gh release create carte-aree --title "Carte: aree fuori dal Mediterraneo" --notes "Tessere di fondali (ETOPO 2022 15\", NOAA NCEI, pubblico dominio) e segnalamenti (© OpenStreetMap contributors, ODbL) per aree fuori dal Mediterraneo, più la maschera del mare e il rilievo. Si copiano in carte-fondali e carte-segni con il flusso 'Carte nautiche, aree fuori dal Mediterraneo'."
+          A="${{ inputs.area }}"
+          # le tessere in due zip per area (una release tiene al più 1.000 file)
           cd uscita
-          ls f_*.shb.gz s_*.json.gz | xargs -n 40 gh release upload carte-aree --clobber
-          gh release upload carte-aree fondali_*.json segni_*.json mare_1min_*.npz rilievo_*.npz --clobber
+          zip -q -0 "aree_${A}_fondali.zip" f_*.shb.gz
+          zip -q -0 "aree_${A}_segni.zip" s_*.json.gz
+          gh release upload carte-aree "aree_${A}_fondali.zip" "aree_${A}_segni.zip" "fondali_${A}.json" "segni_${A}.json" "mare_1min_${A}.npz" "rilievo_${A}.npz" --clobber
+          # le tessere sciolte della prima prova (tasman) e, se si è fatta l'Australia, i pezzi di tasman che contiene
+          for f in $(gh api "repos/${{ github.repository }}/releases/tags/carte-aree" --jq '.assets[] | select((.name | test("^[fs]_.*(shb|json)\\.gz$")) or ("'"$A"'" == "australia" and (.name | test("_tasman\\.")))) | .name'); do
+            gh release delete-asset carte-aree "$f" --yes
+          done
           { echo "## ${{ inputs.area }}"; echo "fondali: $(ls f_*.shb.gz | wc -l) tessere, $(du -ch f_*.shb.gz | tail -1)"; echo "segnalamenti: $(ls s_*.json.gz | wc -l) tessere, $(du -ch s_*.json.gz | tail -1)"; } >> "$GITHUB_STEP_SUMMARY"
 
   applica:
@@ -89,9 +106,18 @@ jobs:
       - name: Tessere delle aree nelle release che Shift legge
         run: |
           mkdir -p aree && cd aree
-          gh release download carte-aree -p 'f_*.shb.gz' -p 's_*.json.gz' -p 'fondali_*.json' -p 'segni_*.json'
+          gh release download carte-aree -p 'aree_*_fondali.zip' -p 'aree_*_segni.zip' -p 'fondali_*.json' -p 'segni_*.json'
+          for z in aree_*.zip; do unzip -q -o "$z"; done
+          # le tessere dell'emisfero sud (tutte delle aree) che le aree di oggi non hanno più: via, per non sforare i 1.000 file
+          for f in $(gh api "repos/${{ github.repository }}/releases/tags/carte-fondali" --jq '.assets[].name | select(startswith("f_S"))'); do
+            [ -f "$f" ] || gh release delete-asset carte-fondali "$f" --yes
+          done
+          for f in $(gh api "repos/${{ github.repository }}/releases/tags/carte-segni" --jq '.assets[].name | select(startswith("s_S"))'); do
+            [ -f "$f" ] || gh release delete-asset carte-segni "$f" --yes
+          done
           ls f_*.shb.gz | xargs -n 40 gh release upload carte-fondali --clobber
           ls s_*.json.gz | xargs -n 40 gh release upload carte-segni --clobber
+          echo "copiate: $(ls f_*.shb.gz | wc -l) tessere dei fondali, $(ls s_*.json.gz | wc -l) dei segnalamenti"
       - name: Indici uniti
         run: |
           gh release download carte-fondali -p fondali.json -D indici

@@ -1,0 +1,103 @@
+name: Carte nautiche, aree fuori dal Mediterraneo
+
+# Fondali (ETOPO 2022 a 15", NOAA NCEI, pubblico dominio), segnalamenti, traghetti, zone militari e protette
+# (OpenStreetMap/OpenSeaMap, ODbL) e rilievo per aree che EMODnet non copre. Prima area: tasman (Sydney Hobart),
+# richiesta di Giano del 26/12/2026.
+# - costruisci: fa le tessere e le mette nella release carte-aree (con i pezzi d'indice, la maschera e il rilievo);
+# - applica: copia le tessere nelle release che Shift legge (carte-fondali, carte-segni) e unisce gli indici.
+# "applica" riparte da solo dopo ogni giro di "Carte nautiche per Shift", che rifà fondali.json e carte-segni del
+# Mediterraneo da capo: così le aree non si perdono. Il flusso del Mediterraneo (carte.yml) non è toccato.
+
+on:
+  workflow_dispatch:
+    inputs:
+      area:
+        description: "area (per ora: tasman)"
+        default: "tasman"
+      cosa:
+        description: "costruisci (poi applica) oppure applica"
+        default: "costruisci"
+  workflow_run:
+    workflows: ["Carte nautiche per Shift"]
+    types: [completed]
+
+permissions:
+  contents: write
+
+jobs:
+  costruisci:
+    if: github.event_name == 'workflow_dispatch' && inputs.cosa == 'costruisci'
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: |
+          sudo apt-get update -q && sudo apt-get install -y -q osmium-tool
+          pip install numpy tifffile scikit-image scipy osmium matplotlib
+      - name: Fondali, maschera del mare e rilievo da ETOPO 2022
+        run: |
+          case "${{ inputs.area }}" in
+            tasman) python carte/aree_etopo.py uscita -45 -33 144 155 tasman ;;
+            *) echo "area sconosciuta: ${{ inputs.area }}"; exit 1 ;;
+          esac
+      - name: Segnalamenti, traghetti e zone da OpenStreetMap
+        run: |
+          case "${{ inputs.area }}" in
+            tasman) R="australia-oceania/australia" ;;
+          esac
+          mkdir -p osm segni
+          for prova in 1 2 3; do
+            curl -sfL -o osm/big.pbf "https://download.geofabrik.de/$R-latest.osm.pbf" && break
+            sleep 30
+          done
+          ls -l osm/big.pbf
+          osmium tags-filter osm/big.pbf nwr/seamark:type w/route=ferry r/route=ferry \
+            nwr/military=danger_area,range nwr/boundary=protected_area nwr/leisure=nature_reserve \
+            -o osm/area.pbf --overwrite
+          rm -f osm/big.pbf; ls -l osm/area.pbf
+          python carte/segni.py osm/area.pbf "uscita/mare_1min_${{ inputs.area }}.npz" segni "$(date -u +%F)" "uscita/fondali_${{ inputs.area }}.json"
+          mv segni/segni.json "uscita/segni_${{ inputs.area }}.json"
+          mv segni/s_*.json.gz uscita/
+      - name: Release carte-aree
+        run: |
+          gh release view carte-aree >/dev/null 2>&1 || gh release create carte-aree --title "Carte: aree fuori dal Mediterraneo" --notes "Tessere di fondali (ETOPO 2022 15\", NOAA NCEI, pubblico dominio) e segnalamenti (© OpenStreetMap contributors, ODbL) per aree fuori dal Mediterraneo, più la maschera del mare e il rilievo. Si copiano in carte-fondali e carte-segni con il flusso 'Carte nautiche, aree fuori dal Mediterraneo'."
+          cd uscita
+          ls f_*.shb.gz s_*.json.gz | xargs -n 40 gh release upload carte-aree --clobber
+          gh release upload carte-aree fondali_*.json segni_*.json mare_1min_*.npz rilievo_*.npz --clobber
+          { echo "## ${{ inputs.area }}"; echo "fondali: $(ls f_*.shb.gz | wc -l) tessere, $(du -ch f_*.shb.gz | tail -1)"; echo "segnalamenti: $(ls s_*.json.gz | wc -l) tessere, $(du -ch s_*.json.gz | tail -1)"; } >> "$GITHUB_STEP_SUMMARY"
+
+  applica:
+    needs: costruisci
+    if: >-
+      always() && (needs.costruisci.result == 'success'
+      || (github.event_name == 'workflow_dispatch' && inputs.cosa == 'applica')
+      || (github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Tessere delle aree nelle release che Shift legge
+        run: |
+          mkdir -p aree && cd aree
+          gh release download carte-aree -p 'f_*.shb.gz' -p 's_*.json.gz' -p 'fondali_*.json' -p 'segni_*.json'
+          ls f_*.shb.gz | xargs -n 40 gh release upload carte-fondali --clobber
+          ls s_*.json.gz | xargs -n 40 gh release upload carte-segni --clobber
+      - name: Indici uniti
+        run: |
+          gh release download carte-fondali -p fondali.json -D indici
+          gh release download carte-segni -p segni.json -D indici
+          python carte/unisci_indici.py indici/fondali.json aree/fondali_*.json
+          python carte/unisci_indici.py indici/segni.json aree/segni_*.json
+          gh release upload carte-fondali indici/fondali.json --clobber
+          gh release upload carte-segni indici/segni.json --clobber
+          { echo "## Indici"; python -c "import json;print('fondali', len(json.load(open('indici/fondali.json'))['tiles']), 'tessere; segni', len(json.load(open('indici/segni.json'))['tiles']), 'tessere')"; } >> "$GITHUB_STEP_SUMMARY"

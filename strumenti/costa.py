@@ -65,6 +65,14 @@ def conta(wc, lat, lon):
 def verifica(geo_mask, lat, lon, wc, dx):
     """Celle segnate terra con il centro in mare vero oltre mezza maglia dalla costa, e il contrario."""
     classe, s0, w0, p = wc["classe"], float(wc["sud"]), float(wc["ovest"]), float(wc["passo"])
+    # 28/12: sulle aree grandi (sicilia-c: 526 milioni di pixel) le distanze a 30 m non stanno in 16 GB:
+    # un pixel ogni n (90 m con n = 3). Riguarda solo questo conto, non la costa scritta nel dominio.
+    n = 1
+    while classe.size / n ** 2 > 1.5e8:
+        n += 2
+    if n > 1:
+        classe = classe[n // 2::n, n // 2::n].copy()
+        p *= n
     terra_vera = classe != 80
     lat0 = np.radians(s0 + classe.shape[0] * p / 2)
     passi_m = (p * 111195.0, p * 111195.0 * np.cos(lat0))

@@ -57,7 +57,7 @@ wrf)
   t=$(secondi)
   # 20/12: a che punto è, ogni 10 minuti nel registro; e un tetto di tempo (WRF_MAX_MIN, 330 minuti) che lascia al lavoro
   # di GitHub il tempo di salvare le uscite già scritte, invece di perdere tutto al limite delle 6 ore.
-  ( while sleep 600; do echo "$(date -u +%H:%M) avanzamento: $(grep -h 'Timing for main' rsl.error.0000 2>/dev/null | tail -1 | cut -c1-90)"; done ) &
+  ( while sleep 600; do echo "$(date -u +%H:%M) avanzamento: $(grep -h 'Timing for main' rsl.error.0000 2>/dev/null | tail -1 | cut -c1-90) · memoria libera $(awk '/MemAvailable/{printf "%.1f GB", $2/1e6}' /proc/meminfo)"; done ) &
   AVANZ=$!
   timeout ${WRF_MAX_MIN:-315}m mpirun --allow-run-as-root --oversubscribe -np $NP ./wrf.exe > $REG/wrf.mpirun.txt 2>&1
   cod=$?; kill $AVANZ 2>/dev/null

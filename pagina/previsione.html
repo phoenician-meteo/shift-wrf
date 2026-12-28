@@ -586,7 +586,7 @@ addEventListener("resize", () => { cassetto(); posa(); });
 (async () => {
   tasti(); cassetto();
   const q = new URLSearchParams(location.search).get("area");
-  inquadra(q === "tirreno-sud" ? ZONE[5][1] : q === "sicilia-largo" ? [[37.62, 12.04], [38.8, 14.07]] : ZONE[0][1]);
+  inquadra(q === "tirreno-sud" ? ZONE[5][1] : q === "sicilia-largo" ? [[37.62, 12.04], [38.96, 15.37]] : ZONE[0][1]);
   await Promise.all(LIVELLI.map(carica));
   if (!attivi().length) { const f = LIVELLI.filter(l => l.indice).pop(); if (f) f.on = true; }
   tasti(); emissioni(); rifaiTempi();

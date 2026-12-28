@@ -1,5 +1,7 @@
 name: Phoenician largo 1 km ogni giorno (prova)
 
+# 28/12 (Giano «procediamo»): l'area passa a sicilia-nord, da Marettimo a Stromboli (1 km 304 x 163, 3 km 142 x 100), con il
+# passo di tempo adattivo dentro il namelist. Prima: sicilia-no.
 # Phoenician a 1 km su un'area larga (sicilia-no: 1 km 190 x 145, dentro un 3 km 124 x 100), tutte le ore, non solo
 # quelle di luce. Giano, 19/12 11:06: "facciamo così... 24 ore su 24?"; 20/12 10:08: farlo girare qualche giorno ACCANTO a
 # Kothon, senza togliere niente, e confrontarli prima di decidere; 10:10: partire dopo le corse a 111 m di Porticello
@@ -8,7 +10,7 @@ name: Phoenician largo 1 km ogni giorno (prova)
 # Una volta al giorno, sulla corsa ECMWF delle 00 (pronta verso le 09:30 UTC). Cinque pezzi da 12 ore di calcolo, le prime
 # 3 di avvio (fuori dal GRIB), 9 buone: dalle 18 UTC del giorno della corsa alle 15 UTC del secondo giorno dopo (45 ore).
 # 20/12: con 13 ore un pezzo ha toccato il limite di 6 h di GitHub (WRF 5 h 38) e un altro è stato fermato: ora 12.
-# GRIB: phoenician_sicilia-no_<corsa>_h<inizio>_inv-no_2dom_1km.grb2 nella release prove-grib. Niente mappe per ora.
+# GRIB: phoenician_sicilia-nord_<corsa> (fino al 27/12 phoenician_sicilia-no_<corsa>)_h<inizio>_inv-no_2dom_1km.grb2 nella release prove-grib. Niente mappe per ora.
 #
 # 26/12 (Giano «si»): i pezzi girano sui runner ARM gratuiti (−20 % di calcolo nella prova del 25/12, campi uguali);
 # se un pezzo su ARM fallisce, prova_wrf.yml lo rifà da solo su x64.
@@ -40,7 +42,7 @@ jobs:
     env:
       GH_TOKEN: ${{ github.token }}
       CORSA: ${{ inputs.corsa }}
-      AREA_L: sicilia-no
+      AREA_L: sicilia-nord
     steps:
       - name: Cinque pezzi del 1 km largo
         run: |

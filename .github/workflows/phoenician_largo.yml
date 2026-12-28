@@ -1,5 +1,8 @@
 name: Phoenician largo 1 km ogni giorno (prova)
 
+# 28/12 sera (Giano «puoi procedere su tutta la linea»): tutta la Sicilia, lo Stretto e Pantelleria (sicilia-b, 1 km 382 x 280).
+# Otto pezzi: il 3 km parte 3 ore prima, il 1 km si accende alla terza ora (tardi 2:3) e la quarta è di assestamento; 6 ore
+# buone per pezzo, dalle 16 UTC del giorno della corsa alle 16 UTC del secondo giorno dopo (48 ore). Il resto qui sotto è storia.
 # 28/12 (Giano «procediamo»): l'area passa a sicilia-nord, da Marettimo a Stromboli (1 km 304 x 163, 3 km 142 x 100), con il
 # passo di tempo adattivo dentro il namelist. Prima: sicilia-no.
 # Phoenician a 1 km su un'area larga (sicilia-no: 1 km 190 x 145, dentro un 3 km 124 x 100), tutte le ore, non solo
@@ -42,9 +45,9 @@ jobs:
     env:
       GH_TOKEN: ${{ github.token }}
       CORSA: ${{ inputs.corsa }}
-      AREA_L: sicilia-nord
+      AREA_L: sicilia-b
     steps:
-      - name: Cinque pezzi del 1 km largo
+      - name: Otto pezzi del 1 km largo
         run: |
           set -u
           # 12/12: pronta se è completa sul sito ECMWF oppure sulla copia Google
@@ -65,24 +68,24 @@ jobs:
             done
             if pronta "$prima" "$(ultima_ora "$prima")"; then corsa="$prima"; else corsa="$dopo"; echo "ripiego sulla corsa $dopo"; fi
           fi
-          primo=15
+          primo=12
           if gh run list -R "$GITHUB_REPOSITORY" --workflow prova_wrf.yml --limit 100 --json displayTitle,conclusion \
                -q '.[] | select(.conclusion != "failure" and .conclusion != "cancelled") | .displayTitle' \
                | grep -q "Prova WRF · $AREA_L · corsa $corsa +$primo "; then
             echo "### Phoenician largo, corsa $corsa: già lanciata, salto" >> "$GITHUB_STEP_SUMMARY"; exit 0
           fi
-          # posti: almeno 5 liberi su 20 (al più due ore di attesa)
+          # posti: almeno 8 liberi su 20 (al più due ore di attesa)
           for i in $(seq 1 12); do
             occ=$(gh run list -R "$GITHUB_REPOSITORY" --limit 100 --json status -q '[.[] | select(.status=="in_progress" or .status=="queued")] | length')
             [ "$occ" -le 12 ] && break
             echo "$(date -u +%H:%M) $occ lavori in corso: aspetto 10 minuti"; sleep 600
           done
-          for p in 15 24 33 42 51; do
+          for p in 12 18 24 30 36 42 48 54; do
             gh workflow run prova_wrf.yml -R "$GITHUB_REPOSITORY" --ref main \
-              -f area=$AREA_L -f corsa="$corsa" -f inizio=$p -f ore=12 -f max_dom=2 \
-              -f rilievo=copdem+default -f inviluppo=no -f costa=si -f grib=si -f domini_grib=2 -f avvio_grib=3 \
+              -f area=$AREA_L -f corsa="$corsa" -f inizio=$p -f ore=10 -f max_dom=2 -f tardi=2:3 \
+              -f rilievo=copdem+default -f inviluppo=no -f costa=si -f grib=si -f domini_grib=2 -f avvio_grib=4 \
               -f macchina=github-arm
-            echo "- pezzo da +$p (buone da +$((p+3)) a +$((p+12)))" >> "$GITHUB_STEP_SUMMARY"
+            echo "- pezzo da +$p (buone da +$((p+4)) a +$((p+10)))" >> "$GITHUB_STEP_SUMMARY"
             sleep 3
           done
-          echo "### Phoenician largo 1 km, corsa $corsa: cinque pezzi lanciati" >> "$GITHUB_STEP_SUMMARY"
+          echo "### Phoenician largo 1 km, corsa $corsa: otto pezzi lanciati" >> "$GITHUB_STEP_SUMMARY"

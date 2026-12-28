@@ -31,9 +31,9 @@ FINESTRE = {
     "golfo-palermo": {"riq": (37.97, 38.44, 12.99, 13.70), "ris": "1km", "nome": "Phoenician 1 km", "px_km": 8.0, "freccia_km": 3.0,
                       "dati": "tirreno-sud-palermo", "pezzi": 5},
     # 20/12 (Giano): il 1 km largo sulla Sicilia nord-occidentale (area di calcolo sicilia-no), in prova accanto a Kothon
-    # 28/12 (Giano): fino a Stromboli, area di calcolo sicilia-nord
-    "sicilia-largo": {"riq": (37.62, 38.96, 12.04, 15.37), "ris": "1km", "nome": "Phoenician 1 km", "px_km": 5.0, "freccia_km": 6.0,
-                      "dati": "sicilia-nord", "pezzi": 5},
+    # 28/12 (Giano): tutta la Sicilia con lo Stretto e Pantelleria, area di calcolo sicilia-b, otto pezzi
+    "sicilia-largo": {"riq": (36.55, 38.95, 11.68, 15.88), "ris": "1km", "nome": "Phoenician 1 km", "px_km": 5.0, "freccia_km": 6.0,
+                      "dati": "sicilia-b", "pezzi": 8},
     # Kothon a 333 m sul golfo (area di calcolo palermo, terzo dominio), per la regata del 13/12
     "kothon-palermo": {"riq": (38.045, 38.228, 13.295, 13.585), "ris": "333m", "nome": "Kothon 333 m", "px_km": 24.0, "freccia_km": 1.0,
                        "dati": "palermo", "pezzi": 2},

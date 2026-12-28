@@ -14,7 +14,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from mappe_previsione import FINESTRE, griglia  # noqa: E402
 
 # il fondo fisso di tutta la pagina (Giano 10/12: la carta resta tutta col rilievo, i modelli si accendono sopra)
-FONDI = {"fondo-nord": (37.2, 39.05, 11.75, 15.75), "fondo-sud": (36.55, 37.25, 12.2, 15.75)}
+FONDI = {"fondo-nord": (37.2, 39.05, 11.4, 16.15), "fondo-sud": (36.4, 37.25, 11.4, 16.15)}
 PX_KM = {"fondo-nord": 10.0, "fondo-sud": 10.0, "eolie": 12.0, "tirreno-sud": 6.0, "golfo-palermo": 16.0, "kothon-palermo": 40.0, "kothon-golfo": 32.0}
 
 

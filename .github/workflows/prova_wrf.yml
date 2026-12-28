@@ -256,7 +256,8 @@ jobs:
       - name: Se su ARM non è andata, rifallo su x64
         # 26/12 (Giano: «si» al 1 km largo su ARM, con la rete di sicurezza): se il contenitore ARM o WRF falliscono,
         # lo stesso pezzo riparte sulla macchina di sempre. Arriva più tardi, ma arriva. Non scatta se il lavoro è stato annullato.
-        if: always() && inputs.macchina == 'github-arm' && (steps.contenitore.outcome == 'failure' || steps.catena.outcome == 'failure')
+        # 28/12: non per sicilia-b e -c, che su x64 non finirebbero in 6 ore: quelle le ripete su ARM "Ripeti pezzo".
+        if: always() && inputs.macchina == 'github-arm' && !startsWith(inputs.area, 'sicilia-b') && !startsWith(inputs.area, 'sicilia-c') && (steps.contenitore.outcome == 'failure' || steps.catena.outcome == 'failure')
         run: |
           gh workflow run prova_wrf.yml -R "$GITHUB_REPOSITORY" --ref main \
             -f area="$AREA" -f corsa="$CORSA" -f inizio="$INIZIO" -f ore="$ORE" -f max_dom="$MAXDOM" \

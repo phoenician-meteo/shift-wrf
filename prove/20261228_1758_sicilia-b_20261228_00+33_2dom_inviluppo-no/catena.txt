@@ -1,0 +1,54 @@
+dati fissi in /lavoro/geog/WPS_GEOG/; risoluzione del rilievo dei domini fini: copdem+default; partenza ritardata: nessuna
+geogrid: codice 0 in 7 s
+!  Successful completion of geogrid.        !
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+geo_em.d01.nc
+geo_em.d02.nc
+# Costa e uso del suolo da WorldCover
+
+| File | Maglia | Celle coperte | Cambiate in terra | Cambiate in mare | Terra falsa prima → dopo | Mare falso prima → dopo |
+|---|---|---|---|---|---|---|
+| geo_em.d01.nc | 3000 m | – | saltato (maglia larga) | | | |
+| geo_em.d02.nc | 1000 m | 106299 di 106299 | 326 | 709 | 332 → 0 | 123 → 0 |
+
+Terra falsa: celle segnate terra con il centro in mare vero a più di mezza maglia dalla costa (la prova di Fable chiede 0 dopo). Mare falso: il contrario.
+metgrid: codice 0 in 6 s
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+Note: The following floating-point exceptions are signalling: IEEE_OVERFLOW_FLAG
+met_em.d01.2026-12-29_09:00:00.nc
+met_em.d01.2026-12-29_12:00:00.nc
+met_em.d01.2026-12-29_15:00:00.nc
+met_em.d02.2026-12-29_09:00:00.nc
+met_em.d02.2026-12-29_12:00:00.nc
+met_em.d02.2026-12-29_15:00:00.nc
+livelli di metgrid: 15
+processori: 4
+ulimit -s non cambiato
+/lavoro/repo/strumenti/catena.sh: line 49: ulimit: stack size: cannot modify limit: Operation not permitted
+real: codice 0 in 8 s
+d02 2026-12-29_09:00:00 Timing for loop #    1 =          5 s.
+d01 2026-12-29_15:00:00 real_em: SUCCESS COMPLETE REAL_EM INIT
+15:18 avanzamento: Timing for main (dt=  9.00): time 2026-12-29_09:14:15 on domain   2:    3.61891 elapsed se · memoria libera 4.5 GB
+15:28 avanzamento: Timing for main (dt= 27.00): time 2026-12-29_09:32:06 on domain   1:   13.37442 elapsed se · memoria libera 4.4 GB
+15:38 avanzamento: Timing for main (dt=  9.00): time 2026-12-29_09:50:24 on domain   2:   26.01507 elapsed se · memoria libera 4.7 GB
+15:48 avanzamento: Timing for main (dt= 27.00): time 2026-12-29_10:09:00 on domain   1:   13.44760 elapsed se · memoria libera 4.8 GB
+15:58 avanzamento: Timing for main (dt=  9.00): time 2026-12-29_10:26:51 on domain   2:    3.77231 elapsed se · memoria libera 4.8 GB
+16:08 avanzamento: Timing for main (dt= 27.00): time 2026-12-29_10:44:33 on domain   1:   13.81398 elapsed se · memoria libera 4.4 GB
+16:18 avanzamento: Timing for main (dt= 27.00): time 2026-12-29_11:02:15 on domain   1:   13.66385 elapsed se · memoria libera 4.7 GB
+16:28 avanzamento: Timing for main (dt=  9.00): time 2026-12-29_11:20:33 on domain   2:    3.75882 elapsed se · memoria libera 4.4 GB
+16:38 avanzamento: Timing for main (dt=  9.00): time 2026-12-29_11:38:24 on domain   2:    3.74778 elapsed se · memoria libera 4.4 GB
+16:48 avanzamento: Timing for main (dt=  9.00): time 2026-12-29_11:56:06 on domain   2:    3.78733 elapsed se · memoria libera 4.4 GB
+16:58 avanzamento: Timing for main (dt= 27.00): time 2026-12-29_12:13:57 on domain   1:   13.55405 elapsed se · memoria libera 4.9 GB
+17:08 avanzamento: Timing for main (dt= 27.00): time 2026-12-29_12:31:30 on domain   1:   36.02632 elapsed se · memoria libera 4.5 GB
+17:18 avanzamento: Timing for main (dt=  9.00): time 2026-12-29_12:50:15 on domain   2:    3.66256 elapsed se · memoria libera 4.4 GB
+17:28 avanzamento: Timing for main (dt=  9.00): time 2026-12-29_13:08:15 on domain   2:    3.66494 elapsed se · memoria libera 4.4 GB
+17:38 avanzamento: Timing for main (dt=  9.00): time 2026-12-29_13:26:42 on domain   2:    3.56359 elapsed se · memoria libera 4.7 GB
+17:48 avanzamento: Timing for main (dt=  9.00): time 2026-12-29_13:44:51 on domain   2:    3.59553 elapsed se · memoria libera 4.4 GB
+wrf: codice 0 in 10088 s
+Timing for Writing wrfout_d02_2026-12-29_14:00:00 for domain        2:    5.66178 elapsed seconds
+Timing for main (dt= 18.00): time 2026-12-29_14:00:00 on domain   1:   15.17264 elapsed seconds
+Timing for Writing wrfout_d01_2026-12-29_14:00:00 for domain        1:    1.58918 elapsed seconds
+d01 2026-12-29_14:00:00 wrf: SUCCESS COMPLETE WRF
+344379566 wrfout_d01_2026-12-29_09_00_00
+4566244515 wrfout_d02_2026-12-29_09_00_00
+fine: 10131 s

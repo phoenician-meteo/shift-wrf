@@ -38,7 +38,7 @@ def main():
     global PUNTI, PASSO
     if len(sys.argv) > 3:
         PUNTI, PASSO = da_namelist(sys.argv[3])
-    main_re = re.compile(r"Timing for main: time (\S+) on domain\s+(\d+):\s+([\d.]+) elapsed")
+    main_re = re.compile(r"Timing for main(?: \(dt=\s*[\d.]+\))?: time (\S+) on domain\s+(\d+):\s+([\d.]+) elapsed")
     scrittura = sum(float(x) for x in re.findall(r"Timing for Writing .*?:\s+([\d.]+) elapsed", testo))
     per_dom = {}
     tempi = {}

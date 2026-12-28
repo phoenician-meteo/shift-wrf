@@ -100,7 +100,7 @@ const LIVELLI = [
 ];
 // il fondo fisso: rilievo e curve di livello, sempre, anche dove i modelli non ci sono
 const FONDI = [
-  ["fondo-nord", [[37.2, 11.75], [39.05, 15.75]]], ["fondo-sud", [[36.55, 12.2], [37.25, 15.75]]],
+  ["fondo-nord", [[37.2, 11.4], [39.05, 16.15]]], ["fondo-sud", [[36.4, 11.4], [37.25, 16.15]]],
   ["golfo-palermo", [[37.97, 12.99], [38.44, 13.70]]], ["kothon-golfo", [[37.925, 13.025], [38.32, 13.62]]],
 ];
 const ZONE = [
@@ -586,7 +586,7 @@ addEventListener("resize", () => { cassetto(); posa(); });
 (async () => {
   tasti(); cassetto();
   const q = new URLSearchParams(location.search).get("area");
-  inquadra(q === "tirreno-sud" ? ZONE[5][1] : q === "sicilia-largo" ? [[37.62, 12.04], [38.96, 15.37]] : ZONE[0][1]);
+  inquadra(q === "tirreno-sud" ? ZONE[5][1] : q === "sicilia-largo" ? [[36.55, 11.68], [38.95, 15.88]] : ZONE[0][1]);
   await Promise.all(LIVELLI.map(carica));
   if (!attivi().length) { const f = LIVELLI.filter(l => l.indice).pop(); if (f) f.on = true; }
   tasti(); emissioni(); rifaiTempi();

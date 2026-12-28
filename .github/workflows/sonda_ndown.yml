@@ -1,0 +1,15 @@
+name: Sonda ndown
+
+# 28/12 (istruzioni di Fable, fase 3): il contenitore ARM ha ndown.exe? Solo a mano, meno di un minuto.
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  packages: read
+jobs:
+  sonda:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 15
+    steps:
+      - run: echo "${{ github.token }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
+      - run: docker run --rm ghcr.io/phoenician-meteo/shift-wrf:wrf-4.8.1-arm64 bash -c 'ls -l /opt/phoenician/wrf/run/*.exe; cat /opt/phoenician/VERSIONI.txt; free -g; nproc; df -h /'

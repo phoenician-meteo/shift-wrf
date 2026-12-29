@@ -1,0 +1,66 @@
+name: Phoenician alto Tirreno 1 km ogni giorno
+
+# 29/12 sera (Giano: «Nuova zona ogni giorno»): alto-tirreno, 1 km da Savona all'Argentario, Elba e Corsica del nord.
+# Tre giorni come la Sicilia: dalle 16 UTC del giorno della corsa alle 16 UTC del terzo giorno dopo.
+# Pezzi da 13 ore ogni 9 (4 di avvio, 9 buone): otto.
+# Viene DOPO la previsione di ogni giorno: aspetta che la Sicilia, il golfo e Kothon della stessa corsa abbiano i loro posti,
+# poi lancia un pezzo per ogni posto libero. Dalle 18 UTC tiene liberi otto posti per il Kothon della sera.
+# Parte alla fine di «Phoenician largo» e, se GitHub salta, agli orari qui sotto. I pezzi già lanciati si saltano.
+run-name: "Phoenician alto Tirreno 1 km · ${{ inputs.corsa || 'corsa più recente' }}"
+on:
+  schedule:
+    - cron: "37 12 * * *"
+    - cron: "37 16 * * *"
+  workflow_dispatch:
+    inputs:
+      corsa: {description: "Corsa ECMWF delle 00 (AAAAMMGG_00); vuoto = quella di oggi", default: ""}
+permissions:
+  actions: write
+concurrency:
+  group: phoenician-zona
+  cancel-in-progress: false
+jobs:
+  lancia:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    env:
+      GH_TOKEN: ${{ github.token }}
+      R: ${{ github.repository }}
+      CORSA: ${{ inputs.corsa }}
+      AREA_L: alto-tirreno
+      ORE: "13"
+      PEZZI: "12 21 30 39 48 57 66 75"
+    steps:
+      - name: Pezzi, quando c'è posto
+        run: |
+          set -u
+          corsa="${CORSA:-$(date -u +%Y%m%d)_00}"
+          eta() { echo $(( ( $(date -u +%s) - $(date -u -d "${corsa:0:4}-${corsa:4:2}-${corsa:6:2} ${corsa:9:2}:00" +%s) ) / 3600 )); }
+          lanci() { gh api "repos/$R/actions/workflows/prova_wrf.yml/runs?per_page=100" --jq '.workflow_runs[]|select(.conclusion!="failure" and .conclusion!="cancelled")|.display_title'; }
+          # i dati ECMWF fino a +90 ci sono?
+          pronta() { local d=${corsa%_*} h=${corsa#*_} G ok t
+            for G in https://data.ecmwf.int/forecasts https://storage.googleapis.com/ecmwf-open-data; do
+              ok=1; for t in sfc pl; do curl -sfI -m 30 -o /dev/null "$G/$d/${h}z/ifs/0p1/oper/${d}${h}0000-90h-oper-fc-$t.index" || ok=0; done; [ $ok = 1 ] && return 0; done; return 1; }
+          for giro in $(seq 1 33); do
+            if [ "$(eta)" -gt 26 ]; then echo "corsa $corsa troppo vecchia: mi fermo"; exit 0; fi
+            lanci > l.txt || { sleep 60; continue; }
+            mancano=""; for p in $PEZZI; do grep -q "Prova WRF · $AREA_L · corsa $corsa +$p · $ORE h" l.txt || mancano="$mancano $p"; done
+            if [ -z "$mancano" ]; then echo "### Alto Tirreno, corsa $corsa: tutti i pezzi lanciati" >> "$GITHUB_STEP_SUMMARY"; exit 0; fi
+            ora=$(date -u +%-H); prima=si
+            # la Sicilia, il golfo e Kothon della stessa corsa vengono prima; dalle 15 UTC non si aspettano più
+            if [ "$ora" -lt 15 ]; then for a in sicilia-b tirreno-sud-palermo palermo-largo; do grep -q "Prova WRF · $a · corsa $corsa " l.txt || prima=no; done; fi
+            occ=$(( $(gh api "repos/$R/actions/runs?status=in_progress&per_page=1" --jq .total_count) + $(gh api "repos/$R/actions/runs?status=queued&per_page=1" --jq .total_count) ))
+            tetto=19; [ "$ora" -ge 18 ] && tetto=12
+            posti=$((tetto - occ))
+            echo "$(date -u +%H:%M) mancano:$mancano · $occ lavori in corso · posti $posti · prima gli altri: $prima"
+            if [ $prima = si ] && [ $posti -gt 0 ] && pronta; then
+              for p in $mancano; do
+                [ $posti -gt 0 ] || break
+                gh workflow run prova_wrf.yml -R "$R" --ref main -f area=$AREA_L -f corsa="$corsa" -f inizio=$p -f ore=$ORE -f max_dom=2 -f tardi=2:3 \
+                  -f rilievo=copdem+default -f inviluppo=no -f costa=si -f grib=si -f domini_grib=2 -f avvio_grib=4 -f macchina=github-arm
+                echo "- pezzo da +$p" >> "$GITHUB_STEP_SUMMARY"; posti=$((posti-1)); sleep 4
+              done
+            fi
+            sleep 600
+          done
+          echo "ne mancano ancora: riparto da capo"; gh workflow run phoenician_zona.yml -R "$R" --ref main -f corsa="$corsa"

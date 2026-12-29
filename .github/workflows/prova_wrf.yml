@@ -215,7 +215,10 @@ jobs:
           [ "${INIZIO:-0}" != "0" ] && etichetta="${AREA}_${CORSA}_h${INIZIO}_inv-${INVILUPPO}_${MAXDOM}dom"
           [ -n "$VARIANTE" ] && etichetta="${etichetta}_var-${VARIANTE}"
           python strumenti/wrf_grib.py lavoro/uscite lavoro/grib "$etichetta" "${{ inputs.domini_grib || '2,3' }}" "${{ inputs.avvio_grib || '0' }}" && cp lavoro/grib/resoconto.md lavoro/registri/grib.md
-          gh release upload prove-grib lavoro/grib/*.grb2 --clobber || true
+          # 29/12: le zone fuori dalla Sicilia hanno una release loro (una release tiene al massimo 1000 file)
+          case "$AREA" in alto-tirreno|ligure-corsica) REL="$AREA" ;; *) REL=prove-grib ;; esac
+          [ "$REL" = prove-grib ] || gh release view "$REL" >/dev/null 2>&1 || gh release create "$REL" --latest=false --title "Phoenician 1 km, $REL" --notes "GRIB di ogni giorno, zona $REL." || true
+          gh release upload "$REL" lavoro/grib/*.grb2 --clobber || { sleep 60; gh release upload "$REL" lavoro/grib/*.grb2 --clobber; } || { echo "::error::GRIB non salvato nella release $REL"; echo "### GRIB NON SALVATO nella release $REL (le uscite sono tra i file del lavoro: grib_da_uscite.yml)" >> "$GITHUB_STEP_SUMMARY"; }
           if [ -f lavoro/variante.txt ] && grep -q "^#! estratti" lavoro/variante.txt; then
             mkdir -p lavoro/estratti
             python strumenti/estratti_temporali.py lavoro/uscite "lavoro/estratti/${etichetta}" | tee -a lavoro/registri/estratti.md
@@ -257,7 +260,7 @@ jobs:
         # 26/12 (Giano: «si» al 1 km largo su ARM, con la rete di sicurezza): se il contenitore ARM o WRF falliscono,
         # lo stesso pezzo riparte sulla macchina di sempre. Arriva più tardi, ma arriva. Non scatta se il lavoro è stato annullato.
         # 28/12: non per sicilia-b e -c, che su x64 non finirebbero in 6 ore: quelle le ripete su ARM "Ripeti pezzo".
-        if: always() && inputs.macchina == 'github-arm' && !startsWith(inputs.area, 'sicilia-b') && !startsWith(inputs.area, 'sicilia-c') && (steps.contenitore.outcome == 'failure' || steps.catena.outcome == 'failure')
+        if: always() && inputs.macchina == 'github-arm' && !startsWith(inputs.area, 'sicilia-b') && !startsWith(inputs.area, 'sicilia-c') && inputs.area != 'alto-tirreno' && (steps.contenitore.outcome == 'failure' || steps.catena.outcome == 'failure')
         run: |
           gh workflow run prova_wrf.yml -R "$GITHUB_REPOSITORY" --ref main \
             -f area="$AREA" -f corsa="$CORSA" -f inizio="$INIZIO" -f ore="$ORE" -f max_dom="$MAXDOM" \

@@ -91,3 +91,5 @@ jobs:
             sleep 3
           done
           echo "### Phoenician largo 1 km, corsa $corsa: dodici pezzi lanciati" >> "$GITHUB_STEP_SUMMARY"
+          # 29/12 (Giano «Nuova zona ogni giorno»): dopo la Sicilia l'alto Tirreno, che aspetta da solo i posti liberi
+          gh workflow run phoenician_zona.yml -R "$GITHUB_REPOSITORY" --ref main -f corsa="$corsa" || true

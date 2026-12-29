@@ -27,7 +27,8 @@ jobs:
           elenco "$ARCH" > b.tsv; mkdir -p f
           while read n; do
             da=$(awk -F'\t' -v n="$n" '$1==n{print $2 $3}' a.tsv); in=$(awk -F'\t' -v n="$n" '$1==n{print $2 $3}' b.tsv)
-            [ "$da" = "$in" ] || curl -sSLf --retry 3 -o "f/$n" "https://github.com/$R/releases/download/prove-grib/$n"
+            i=$(awk -F'\t' -v n="$n" '$1==n{print $4}' a.tsv)
+            [ "$da" = "$in" ] || curl -sSLf --retry 6 --retry-all-errors -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/octet-stream" -o "f/$n" "https://api.github.com/repos/$R/releases/assets/$i" || { echo "non scaricato: $n"; rm -f "f/$n"; }
           done < nomi
           ls f | wc -l; ls f/* >/dev/null 2>&1 && ls f/* | xargs -n 20 gh release upload "$ARCH" -R $R --clobber
           sleep 20; elenco "$ARCH" > b.tsv; ok=0; no=0

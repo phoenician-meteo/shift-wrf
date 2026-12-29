@@ -1,14 +1,17 @@
 name: Archivia GRIB
-# Una release di GitHub tiene al massimo 1000 file. Copia i GRIB vecchi in una release d'archivio e controlla ogni copia (peso e impronta).
-# Con togli = si toglie dalla release prove-grib SOLO quelli la cui copia è identica.
+# Una release di GitHub tiene al massimo 1000 file (29/12: prove-grib era piena e i GRIB nuovi non si salvavano).
+# Ogni giorno (sì di Giano, 29/12 sera) le corse quotidiane più vecchie di 7 giorni passano in una release d'archivio, una per mezzo mese;
+# l'originale si toglie da prove-grib SOLO se la copia ha lo stesso peso e la stessa impronta. I GRIB delle Eolie restano (li legge ultima.json).
 on:
+  schedule:
+    - cron: "25 4 * * *"
   workflow_dispatch:
     inputs:
-      filtro: {description: "Espressione regolare sui nomi", required: true}
-      archivio: {description: "Release d'archivio", default: "archivio-grib-2026-12"}
-      togli: {description: "si = togli dall'origine quelli già copiati e identici", default: "no"}
+      filtro: {description: "Espressione regolare sui nomi; vuota = le corse quotidiane più vecchie di 7 giorni", default: ""}
+      togli: {description: "si = togli dall'origine quelli copiati e identici", default: "no"}
 permissions:
   contents: write
+concurrency: archivia-grib
 jobs:
   archivia:
     runs-on: ubuntu-latest
@@ -17,23 +20,41 @@ jobs:
       GH_TOKEN: ${{ github.token }}
       R: ${{ github.repository }}
       FILTRO: ${{ inputs.filtro }}
-      ARCH: ${{ inputs.archivio }}
+      TOGLI: ${{ github.event_name == 'schedule' && 'si' || inputs.togli }}
     steps:
       - run: |
-          elenco() { id=$(gh api repos/$R/releases/tags/$1 --jq .id); gh api --paginate "repos/$R/releases/$id/assets?per_page=100" --jq '.[]|[.name,.size,.digest,.id]|@tsv'; }
-          gh release view "$ARCH" -R $R >/dev/null 2>&1 || gh release create "$ARCH" -R $R --latest=false --title "Archivio dei GRIB, dicembre 2026" --notes "GRIB di prove e di aree non più in uso, spostati da prove-grib."
-          elenco prove-grib > a.tsv; awk -F'\t' '{print $1}' a.tsv | grep -E "$FILTRO" > nomi || true
-          echo "in prove-grib $(wc -l < a.tsv), scelti $(wc -l < nomi)"
-          elenco "$ARCH" > b.tsv; mkdir -p f
-          while read n; do
-            da=$(awk -F'\t' -v n="$n" '$1==n{print $2 $3}' a.tsv); in=$(awk -F'\t' -v n="$n" '$1==n{print $2 $3}' b.tsv)
-            i=$(awk -F'\t' -v n="$n" '$1==n{print $4}' a.tsv)
-            [ "$da" = "$in" ] || curl -sSLf --retry 6 --retry-all-errors -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/octet-stream" -o "f/$n" "https://api.github.com/repos/$R/releases/assets/$i" || { echo "non scaricato: $n"; rm -f "f/$n"; }
-          done < nomi
-          ls f | wc -l; ls f/* >/dev/null 2>&1 && ls f/* | xargs -n 20 gh release upload "$ARCH" -R $R --clobber
-          sleep 20; elenco "$ARCH" > b.tsv; ok=0; no=0
-          while read n; do
-            da=$(awk -F'\t' -v n="$n" '$1==n{print $2 $3}' a.tsv); in=$(awk -F'\t' -v n="$n" '$1==n{print $2 $3}' b.tsv); i=$(awk -F'\t' -v n="$n" '$1==n{print $4}' a.tsv)
-            if [ -n "$da" ] && [ "$da" = "$in" ]; then ok=$((ok+1)); [ "${{ inputs.togli }}" = si ] && gh api -X DELETE repos/$R/releases/assets/$i; else no=$((no+1)); echo "diverso: $n"; fi
-          done < nomi
-          echo "copie identiche: $ok, diverse o mancanti: $no, tolti: ${{ inputs.togli }}"
+          elenco() { local id; id=$(gh api repos/$R/releases/tags/$1 --jq .id); gh api --paginate "repos/$R/releases/$id/assets?per_page=100" --jq '.[]|[.name,.size,.digest,.id]|@tsv'; }
+          campo() { awk -F'\t' -v n="$2" -v c="$3" '$1==n{print (c=="id") ? $4 : $2 " " $3}' "$1"; }
+          elenco prove-grib > a.tsv
+          cat > scegli.py <<'E'
+          import datetime as dt, os, re
+          filtro = os.environ["FILTRO"]
+          lim = (dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=7)).strftime("%Y%m%d")
+          for r in open("a.tsv"):
+              n = r.split("\t")[0]
+              g = re.search(r"_(\d{8})_\d\d_", n)
+              m = re.match(r"^phoenician_(palermo-largo|tirreno-sud-palermo|sicilia-b|sicilia-nord)_\d{8}_\d\d_h\d+_", n)
+              if g and (re.search(filtro, n) if filtro else (m and g.group(1) < lim)):
+                  d = g.group(1)
+                  print(n, f"archivio-grib-{d[:4]}-{d[4:6]}-{'a' if d[6:] < '16' else 'b'}", sep="\t")
+          E
+          python3 scegli.py > scelti.tsv
+          echo "in prove-grib $(wc -l < a.tsv), scelti $(wc -l < scelti.tsv)"
+          ok=0; no=0
+          for A in $(cut -f2 scelti.tsv | sort -u); do
+            gh release view "$A" -R $R >/dev/null 2>&1 || gh release create "$A" -R $R --latest=false --title "Archivio dei GRIB, ${A#archivio-grib-}" --notes "Corse passate di Phoenician e Kothon, spostate da prove-grib."
+            elenco "$A" > b.tsv; rm -rf f; mkdir -p f; awk -F'\t' -v a="$A" '$2==a{print $1}' scelti.tsv > nomi
+            while read -r n; do
+              [ "$(campo a.tsv "$n")" = "$(campo b.tsv "$n")" ] && continue
+              curl -sSLf --retry 6 --retry-all-errors -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/octet-stream" -o "f/$n" "https://api.github.com/repos/$R/releases/assets/$(campo a.tsv "$n" id)" || { echo "non scaricato: $n"; rm -f "f/$n"; }
+            done < nomi
+            if [ -n "$(ls f)" ]; then ls f/* | xargs -n 20 gh release upload "$A" -R $R --clobber; sleep 20; fi
+            elenco "$A" > b.tsv
+            while read -r n; do
+              da=$(campo a.tsv "$n")
+              if [ -n "$da" ] && [ "$da" = "$(campo b.tsv "$n")" ]; then
+                ok=$((ok+1)); if [ "$TOGLI" = si ]; then gh api -X DELETE "repos/$R/releases/assets/$(campo a.tsv "$n" id)"; fi
+              else no=$((no+1)); echo "diverso: $n"; fi
+            done < nomi
+          done
+          echo "copie identiche: $ok, diverse o mancanti: $no, tolti: $TOGLI" | tee -a "$GITHUB_STEP_SUMMARY"

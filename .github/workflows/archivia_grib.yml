@@ -1,0 +1,38 @@
+name: Archivia GRIB
+# Una release di GitHub tiene al massimo 1000 file. Copia i GRIB vecchi in una release d'archivio e controlla ogni copia (peso e impronta).
+# Con togli = si toglie dalla release prove-grib SOLO quelli la cui copia è identica.
+on:
+  workflow_dispatch:
+    inputs:
+      filtro: {description: "Espressione regolare sui nomi", required: true}
+      archivio: {description: "Release d'archivio", default: "archivio-grib-2026-12"}
+      togli: {description: "si = togli dall'origine quelli già copiati e identici", default: "no"}
+permissions:
+  contents: write
+jobs:
+  archivia:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      GH_TOKEN: ${{ github.token }}
+      R: ${{ github.repository }}
+      FILTRO: ${{ inputs.filtro }}
+      ARCH: ${{ inputs.archivio }}
+    steps:
+      - run: |
+          elenco() { id=$(gh api repos/$R/releases/tags/$1 --jq .id); gh api --paginate "repos/$R/releases/$id/assets?per_page=100" --jq '.[]|[.name,.size,.digest,.id]|@tsv'; }
+          gh release view "$ARCH" -R $R >/dev/null 2>&1 || gh release create "$ARCH" -R $R --latest=false --title "Archivio dei GRIB, dicembre 2026" --notes "GRIB di prove e di aree non più in uso, spostati da prove-grib."
+          elenco prove-grib > a.tsv; awk -F'\t' '{print $1}' a.tsv | grep -E "$FILTRO" > nomi || true
+          echo "in prove-grib $(wc -l < a.tsv), scelti $(wc -l < nomi)"
+          elenco "$ARCH" > b.tsv; mkdir -p f
+          while read n; do
+            da=$(awk -F'\t' -v n="$n" '$1==n{print $2 $3}' a.tsv); in=$(awk -F'\t' -v n="$n" '$1==n{print $2 $3}' b.tsv)
+            [ "$da" = "$in" ] || curl -sSLf --retry 3 -o "f/$n" "https://github.com/$R/releases/download/prove-grib/$n"
+          done < nomi
+          ls f | wc -l; ls f/* >/dev/null 2>&1 && ls f/* | xargs -n 20 gh release upload "$ARCH" -R $R --clobber
+          sleep 20; elenco "$ARCH" > b.tsv; ok=0; no=0
+          while read n; do
+            da=$(awk -F'\t' -v n="$n" '$1==n{print $2 $3}' a.tsv); in=$(awk -F'\t' -v n="$n" '$1==n{print $2 $3}' b.tsv); i=$(awk -F'\t' -v n="$n" '$1==n{print $4}' a.tsv)
+            if [ -n "$da" ] && [ "$da" = "$in" ]; then ok=$((ok+1)); [ "${{ inputs.togli }}" = si ] && gh api -X DELETE repos/$R/releases/assets/$i; else no=$((no+1)); echo "diverso: $n"; fi
+          done < nomi
+          echo "copie identiche: $ok, diverse o mancanti: $no, tolti: ${{ inputs.togli }}"

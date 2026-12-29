@@ -1,0 +1,34 @@
+name: GRIB dalle uscite
+# Rifà i GRIB di un pezzo già calcolato dalle uscite di WRF salvate nel lavoro (se il caricamento non era riuscito, o per una zona in prova).
+on:
+  workflow_dispatch:
+    inputs:
+      lavoro: {description: "Numero del lavoro Prova WRF", required: true}
+      etichetta: {description: "Etichetta del file, es. ligure-corsica_20261229_00_h30_inv-no_2dom", required: true}
+      domini: {description: "Domini", default: "2"}
+      avvio: {description: "Ore di avvio da scartare", default: "4"}
+      release: {description: "Release dove metterli", default: "zone-in-prova"}
+permissions:
+  contents: write
+  actions: read
+jobs:
+  grib:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: |
+          df -h . | tail -1
+          grep -n -E "pip install" .github/workflows/prova_wrf.yml | head
+          pip install --quiet numpy netCDF4 eccodes
+      - run: |
+          gh run download ${{ inputs.lavoro }} -D uscite
+          find uscite -name 'wrfout*' | head; d=$(dirname "$(find uscite -name 'wrfout_d0*' | head -1)")
+          mkdir -p grib && python strumenti/wrf_grib.py "$d" grib "${{ inputs.etichetta }}" "${{ inputs.domini }}" "${{ inputs.avvio }}"
+          ls -l grib
+          gh release view ${{ inputs.release }} >/dev/null 2>&1 || gh release create ${{ inputs.release }} --latest=false --title "Zone in prova" --notes "GRIB di zone in prova: non sono nella previsione di ogni giorno."
+          gh release upload ${{ inputs.release }} grib/*.grb2 --clobber

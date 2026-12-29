@@ -1,0 +1,60 @@
+dati fissi in /lavoro/geog/WPS_GEOG/; risoluzione del rilievo dei domini fini: copdem+default; partenza ritardata: nessuna
+geogrid: codice 0 in 3 s
+!  Successful completion of geogrid.        !
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+geo_em.d01.nc
+geo_em.d02.nc
+# Costa e uso del suolo da WorldCover
+
+| File | Maglia | Celle coperte | Cambiate in terra | Cambiate in mare | Terra falsa prima → dopo | Mare falso prima → dopo |
+|---|---|---|---|---|---|---|
+| geo_em.d01.nc | 3000 m | – | saltato (maglia larga) | | | |
+| geo_em.d02.nc | 1000 m | 4536 di 4536 | 4 | 124 | 62 → 0 | 1 → 0 |
+
+Terra falsa: celle segnate terra con il centro in mare vero a più di mezza maglia dalla costa (la prova di Fable chiede 0 dopo). Mare falso: il contrario.
+metgrid: codice 0 in 6 s
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+Note: The following floating-point exceptions are signalling: IEEE_OVERFLOW_FLAG
+met_em.d01.2026-12-29_09:00:00.nc
+met_em.d01.2026-12-29_12:00:00.nc
+met_em.d01.2026-12-29_15:00:00.nc
+met_em.d01.2026-12-29_18:00:00.nc
+met_em.d01.2026-12-29_21:00:00.nc
+met_em.d01.2026-12-30_00:00:00.nc
+met_em.d02.2026-12-29_09:00:00.nc
+met_em.d02.2026-12-29_12:00:00.nc
+met_em.d02.2026-12-29_15:00:00.nc
+met_em.d02.2026-12-29_18:00:00.nc
+met_em.d02.2026-12-29_21:00:00.nc
+met_em.d02.2026-12-30_00:00:00.nc
+livelli di metgrid: 15
+processori: 4
+ulimit -s non cambiato
+/lavoro/repo/strumenti/catena.sh: line 49: ulimit: stack size: cannot modify limit: Operation not permitted
+real: codice 0 in 7 s
+d02 2026-12-29_09:00:00 Timing for loop #    1 =          0 s.
+d01 2026-12-30_00:00:00 real_em: SUCCESS COMPLETE REAL_EM INIT
+18:30 avanzamento: Timing for main: time 2026-12-29_09:41:06 on domain   1:    2.86936 elapsed seconds · memoria libera 9.3 GB
+18:40 avanzamento: Timing for main: time 2026-12-29_10:31:48 on domain   1:    3.01277 elapsed seconds · memoria libera 9.1 GB
+18:50 avanzamento: Timing for main: time 2026-12-29_11:21:36 on domain   1:    2.97513 elapsed seconds · memoria libera 9.1 GB
+19:00 avanzamento: Timing for main: time 2026-12-29_12:11:42 on domain   1:    2.93377 elapsed seconds · memoria libera 9.0 GB
+19:10 avanzamento: Timing for main: time 2026-12-29_13:01:48 on domain   1:    2.96245 elapsed seconds · memoria libera 9.1 GB
+19:20 avanzamento: Timing for main: time 2026-12-29_13:52:12 on domain   1:    2.92962 elapsed seconds · memoria libera 9.1 GB
+19:30 avanzamento: Timing for main: time 2026-12-29_14:43:12 on domain   1:    2.93780 elapsed seconds · memoria libera 9.1 GB
+19:40 avanzamento: Timing for main: time 2026-12-29_15:34:48 on domain   1:    2.88984 elapsed seconds · memoria libera 9.1 GB
+19:50 avanzamento: Timing for main: time 2026-12-29_16:29:24 on domain   1:    2.93320 elapsed seconds · memoria libera 9.1 GB
+20:00 avanzamento: Timing for main: time 2026-12-29_17:27:06 on domain   2:    0.18921 elapsed seconds · memoria libera 9.1 GB
+20:10 avanzamento: Timing for main: time 2026-12-29_18:24:18 on domain   1:    2.92817 elapsed seconds · memoria libera 9.1 GB
+20:20 avanzamento: Timing for main: time 2026-12-29_19:20:42 on domain   1:    2.94980 elapsed seconds · memoria libera 9.0 GB
+20:30 avanzamento: Timing for main: time 2026-12-29_20:17:42 on domain   1:    2.92409 elapsed seconds · memoria libera 9.1 GB
+20:40 avanzamento: Timing for main: time 2026-12-29_21:13:48 on domain   1:    2.95720 elapsed seconds · memoria libera 9.1 GB
+20:50 avanzamento: Timing for main: time 2026-12-29_22:11:24 on domain   1:    2.96057 elapsed seconds · memoria libera 9.1 GB
+21:00 avanzamento: Timing for main: time 2026-12-29_23:08:24 on domain   1:    2.90950 elapsed seconds · memoria libera 9.1 GB
+wrf: codice 0 in 10144 s
+Timing for Writing wrfout_d02_2026-12-30_00:00:00 for domain        2:    0.31420 elapsed seconds
+Timing for main: time 2026-12-30_00:00:00 on domain   1:    3.36799 elapsed seconds
+Timing for Writing wrfout_d01_2026-12-30_00:00:00 for domain        1:    3.20017 elapsed seconds
+d01 2026-12-30_00:00:00 wrf: SUCCESS COMPLETE WRF
+1530475390 wrfout_d01_2026-12-29_09_00_00
+148940567 wrfout_d02_2026-12-29_09_00_00
+fine: 10187 s

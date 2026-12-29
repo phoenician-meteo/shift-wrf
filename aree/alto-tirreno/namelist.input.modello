@@ -30,7 +30,7 @@
 &domains
  time_step                = 18,
  max_dom                  = {MAX_DOM},
- e_we                     = 153, 277, 118,
+ e_we                     = 160, 298, 118,
  e_sn                     = 153, 277, 100,
  e_vert                   = 50, 50, 50,
  auto_levels_opt          = 2,

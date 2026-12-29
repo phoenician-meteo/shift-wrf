@@ -26,7 +26,20 @@ jobs:
           grep -n -E "pip install" .github/workflows/prova_wrf.yml | head
           pip install --quiet numpy netCDF4 eccodes
       - run: |
-          gh run download ${{ inputs.lavoro }} -D uscite
+          # solo i domini chiesti, a pezzi: le uscite intere pesano 9 GB
+          pip install --quiet remotezip
+          id=$(gh api repos/$GITHUB_REPOSITORY/actions/runs/${{ inputs.lavoro }}/artifacts --jq '[.artifacts[]|select(.name|startswith("wrfout"))][0].id')
+          export U=$(curl -s -o /dev/null -w '%{redirect_url}' -H "Authorization: Bearer $GH_TOKEN" https://api.github.com/repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip)
+          python - <<'E'
+          import os
+          from remotezip import RemoteZip
+          d = [f"_d0{x}_" for x in "${{ inputs.domini }}".split(",")]
+          with RemoteZip(os.environ["U"]) as z:
+              for i in z.infolist():
+                  scelto = "wrfout" in i.filename and any(x in i.filename for x in d)
+                  print(i.filename, round(i.compress_size / 1e6), "MB", "preso" if scelto else "", flush=True)
+                  if scelto: z.extract(i, "uscite")
+          E
           find uscite -name 'wrfout*' | head; d=$(dirname "$(find uscite -name 'wrfout_d0*' | head -1)")
           mkdir -p grib && python strumenti/wrf_grib.py "$d" grib "${{ inputs.etichetta }}" "${{ inputs.domini }}" "${{ inputs.avvio }}"
           ls -l grib

@@ -1,5 +1,7 @@
 name: Phoenician largo 1 km ogni giorno (prova)
 
+# 29/12 (Giano «a me piacerebbe avere 3 giorni di previsione, non solo 2»): dodici pezzi, dalle 16 UTC del giorno della corsa
+# alle 16 UTC del terzo giorno dopo (72 ore). Partono prima i primi due giorni; se i posti non bastano, il terzo aspetta in coda.
 # 28/12 sera (Giano «puoi procedere su tutta la linea»): tutta la Sicilia, lo Stretto e Pantelleria (sicilia-b, 1 km 382 x 280).
 # Otto pezzi: il 3 km parte 3 ore prima, il 1 km si accende alla terza ora (tardi 2:3) e la quarta è di assestamento; 6 ore
 # buone per pezzo, dalle 16 UTC del giorno della corsa alle 16 UTC del secondo giorno dopo (48 ore). Il resto qui sotto è storia.
@@ -47,7 +49,7 @@ jobs:
       CORSA: ${{ inputs.corsa }}
       AREA_L: sicilia-b
     steps:
-      - name: Otto pezzi del 1 km largo
+      - name: Dodici pezzi del 1 km largo
         run: |
           set -u
           # 12/12: pronta se è completa sul sito ECMWF oppure sulla copia Google
@@ -58,8 +60,8 @@ jobs:
           oggi=$(date -u +%Y%m%d); ieri=$(date -u -d yesterday +%Y%m%d)
           if [ -n "$CORSA" ]; then corsa="$CORSA"; prima="$CORSA"; dopo="$CORSA"; attese=0
           else prima="${oggi}_00"; dopo="${ieri}_00"; corsa=""; attese=21; fi
-          # l'ultima ora che serve: +66 (le 18 UTC del secondo giorno dopo la corsa)
-          ultima_ora() { echo 66; }
+          # l'ultima ora che serve: +90 (le 18 UTC del terzo giorno dopo la corsa)
+          ultima_ora() { echo 90; }
           if [ -z "$corsa" ]; then
             n=0
             until pronta "$prima" "$(ultima_ora "$prima")"; do
@@ -80,7 +82,7 @@ jobs:
             [ "$occ" -le 12 ] && break
             echo "$(date -u +%H:%M) $occ lavori in corso: aspetto 10 minuti"; sleep 600
           done
-          for p in 12 18 24 30 36 42 48 54; do
+          for p in 12 18 24 30 36 42 48 54 60 66 72 78; do
             gh workflow run prova_wrf.yml -R "$GITHUB_REPOSITORY" --ref main \
               -f area=$AREA_L -f corsa="$corsa" -f inizio=$p -f ore=10 -f max_dom=2 -f tardi=2:3 \
               -f rilievo=copdem+default -f inviluppo=no -f costa=si -f grib=si -f domini_grib=2 -f avvio_grib=4 \
@@ -88,4 +90,4 @@ jobs:
             echo "- pezzo da +$p (buone da +$((p+4)) a +$((p+10)))" >> "$GITHUB_STEP_SUMMARY"
             sleep 3
           done
-          echo "### Phoenician largo 1 km, corsa $corsa: otto pezzi lanciati" >> "$GITHUB_STEP_SUMMARY"
+          echo "### Phoenician largo 1 km, corsa $corsa: dodici pezzi lanciati" >> "$GITHUB_STEP_SUMMARY"

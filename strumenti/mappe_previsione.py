@@ -218,6 +218,13 @@ def pezzi_area(area, corsa, cartella, ris):
     return dict(sorted(out.items()))
 
 
+_ISTANTE = None
+
+
+def _istante(t):
+    return _ISTANTE(t)
+
+
 def main():
     area, corsa, cartella, uscita = sys.argv[1:5]
     cfg = FINESTRE[area]
@@ -263,16 +270,19 @@ def main():
     dentro = None  # dove i dati ci sono davvero (la pagina mette lì sopra questa finestra e sotto le altre)
     quarti = any(t.minute for t in tempi)  # Kothon esce ogni 15 minuti: un'immagine per ogni istante, con i minuti nel nome
     for t in tempi:
+        r = uv({t: ore[t][t]}, t, lat, lon)
+        ok = np.isfinite(r[0]) if r is not None else np.zeros(1, bool)
+        if ok.any():
+            jj, ii = np.where(ok)
+            la = [float(lat[jj.min()]), float(lat[jj.max()])]
+            dentro = [[round(min(la), 4), round(float(lon[ii.min()]), 4)], [round(max(la), 4), round(float(lon[ii.max()]), 4)]]
+            break
+
+    def un_istante(t):
         nome = t.strftime("%Y%m%d%H%M" if quarti else "%Y%m%d%H")
         r = uv({t: ore[t][t]}, t, lat, lon)
         if r is None:
-            continue
-        if dentro is None:
-            ok = np.isfinite(r[0])
-            if ok.any():
-                jj, ii = np.where(ok)
-                la = [float(lat[jj.min()]), float(lat[jj.max()])]
-                dentro = [[round(min(la), 4), round(float(lon[ii.min()]), 4)], [round(max(la), 4), round(float(lon[ii.max()]), 4)]]
+            return None
         immagine(r[0], r[1], terra, lat, lon, freccia_px, os.path.join(base, "phoenician", nome + ".png"))
         g = uv({t: raff[t][t]}, t, lat, lon) if t in raff else None
         if g is not None:
@@ -295,8 +305,15 @@ def main():
                 valori(re_[0], re_[1], lat, lon, passo_val, os.path.join(base, "ecmwf", nome + ".json"), ge[0] if ge is not None else None)
                 voce["ecmwf"] = True
                 voce["ecmwf_interpolato"] = t not in ec
-        fatte.append(voce)
         print(nome, flush=True)
+        return voce
+
+    # 29/12: con tutta la Sicilia un processo solo stava ore: un processo per nucleo (fork: i campi letti restano in comune)
+    global _ISTANTE
+    _ISTANTE = un_istante
+    import multiprocessing as mp
+    with mp.get_context("fork").Pool(min(4, os.cpu_count() or 1)) as pool:
+        fatte = [v for v in pool.imap(_istante, tempi) if v]
     s, n, w, e = cfg["riq"]
     json.dump({"area": area, "nome": cfg["nome"], "corsa": c0.strftime("%Y-%m-%dT%H:00Z"), "corsa_id": corsa, "pezzi": len(pezzi),
                "confini": [[s, w], [n, e]], "dati": dentro or [[s, w], [n, e]], "nodi_max_scala": VMAX, "ore": fatte,

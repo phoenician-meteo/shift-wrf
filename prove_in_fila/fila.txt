@@ -1,0 +1,10 @@
+# Prove in attesa: ramo area corsa inizio ore. Le lancia fila_prove.yml, al massimo tre insieme, solo sui posti che avanzano.
+# F118.2 (Fable, 30/12): 1 km contro 1,2 km, stesse giornate. 8 ore buone per pezzo (4 di avvio).
+fabbrica gem-nord-1000 20261213_00 6 12
+fabbrica gem-nord-1200 20261213_00 6 12
+fabbrica gem-nord-1000 20250112_00 6 12
+fabbrica gem-nord-1200 20250112_00 6 12
+fabbrica gem-nord-1000 20260715_00 6 12
+fabbrica gem-nord-1200 20260715_00 6 12
+fabbrica gem-nord-1000 20240818_12 6 12
+fabbrica gem-nord-1200 20240818_12 6 12

@@ -1,0 +1,52 @@
+name: Fila delle prove
+
+# 30/12 (F118): lancia le prove di prove_in_fila/fila.txt una dopo l'altra. Regole di Giano: tetto di tre prove insieme,
+# la previsione di ogni giorno viene prima. Quindi: niente lanci tra le 8 e le 16 UTC (Sicilia e Mar Ligure), niente mentre
+# un lanciatore di ogni giorno aspetta i posti, e sempre almeno cinque posti liberi. Quelle già lanciate si saltano, anche se fallite.
+on:
+  workflow_dispatch:
+permissions:
+  actions: write
+concurrency:
+  group: fila-prove
+  cancel-in-progress: false
+jobs:
+  fila:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    env:
+      GH_TOKEN: ${{ github.token }}
+      R: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: main}
+      - name: Una alla volta, sui posti che avanzano
+        run: |
+          set -u
+          for giro in $(seq 1 33); do
+            git pull -q || true
+            gh api "repos/$R/actions/workflows/prova_wrf.yml/runs?per_page=100" --jq '.workflow_runs[]|"\(.status)|\(.display_title)"' > l.txt || { sleep 60; continue; }
+            gh api "repos/$R/actions/runs?per_page=100" --jq '.workflow_runs[]|select(.status!="completed")|.display_title' > c.txt || { sleep 60; continue; }
+            occ=$(wc -l < c.txt); mancano=0; prove=0
+            while IFS='|' read -r st tit; do
+              [ "$st" = completed ] && continue
+              a=$(echo "$tit" | sed -n 's/^Prova WRF · \([^ ]*\) · .*/\1/p'); { [ -f "aree/$a/release" ] || [ -f "aree/$a/scheda.json" ]; } && prove=$((prove+1))
+            done < l.txt
+            ora=$(date -u +%-H); via=si
+            [ "$ora" -ge 8 ] && [ "$ora" -lt 16 ] && via=no
+            grep -qE '^(Kothon Palermo|Phoenician|Previsione)' c.txt && via=no
+            while read -r ramo area corsa inizio ore; do
+              case "$ramo" in ''|\#*) continue ;; esac
+              grep -qF "Prova WRF · $area · corsa $corsa +$inizio · $ore h" l.txt && continue
+              mancano=$((mancano+1))
+              if [ $via = si ] && [ $prove -lt 3 ] && [ $occ -le 14 ]; then
+                gh workflow run prova_wrf.yml -R "$R" --ref "$ramo" -f area="$area" -f corsa="$corsa" -f inizio="$inizio" -f ore="$ore" -f max_dom=2 -f tardi=2:3 \
+                  -f rilievo=copdem+default -f inviluppo=no -f costa=si -f grib=si -f domini_grib=2 -f avvio_grib=4 -f macchina=github-arm
+                echo "- $(date -u +%H:%M) lanciata $area $corsa" >> "$GITHUB_STEP_SUMMARY"; prove=$((prove+1)); occ=$((occ+1)); mancano=$((mancano-1)); sleep 5
+              fi
+            done < prove_in_fila/fila.txt
+            echo "$(date -u +%H:%M) via $via · $occ lavori in corso · $prove prove in corso · ne mancano $mancano"
+            [ $mancano = 0 ] && { echo "### Fila finita" >> "$GITHUB_STEP_SUMMARY"; exit 0; }
+            sleep 600
+          done
+          gh workflow run fila_prove.yml -R "$R" --ref main

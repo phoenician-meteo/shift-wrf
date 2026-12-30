@@ -1,0 +1,37 @@
+name: "Fabbrica: esito"
+
+# Lo chiede «Prova WRF» alla fine, per le aree fatte dalla fabbrica: legge i tempi veri dal ramo sonde e li scrive nella scheda.
+run-name: "Fabbrica: esito · ${{ inputs.area }}"
+on:
+  workflow_dispatch:
+    inputs:
+      area: {required: true}
+      corsa: {required: true}
+      inizio: {required: true}
+      ore: {required: true}
+      max_dom: {required: true}
+permissions:
+  contents: write
+concurrency:
+  group: fabbrica-esito
+  cancel-in-progress: false
+jobs:
+  esito:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+      A: ${{ inputs.area }}
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: main}
+      - run: |
+          git fetch -q --depth 1 origin sonde
+          d=$(git ls-tree --name-only FETCH_HEAD prove/ | grep -F "_${A}_${{ inputs.corsa }}+${{ inputs.inizio }}_" | tail -1)
+          mkdir -p r; for f in tempi.md catena.txt costa.md controllo.md; do git show "FETCH_HEAD:$d/$f" > r/$f 2>/dev/null || true; done
+          rel=$(python3 -c "import json; print(json.load(open('aree/$A/scheda.json'))['release'])")
+          gh release view "$rel" --json assets -q '.assets[].name' > r/grib.txt 2>/dev/null || true
+          python3 strumenti/area_esito.py "$A" r "${{ inputs.corsa }}" "${{ inputs.inizio }}" "${{ inputs.ore }}" | tee -a "$GITHUB_STEP_SUMMARY"
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "aree/$A"; git commit -qm "Fabbrica: esito di $A" || exit 0
+          for n in 1 2 3 4 5; do git push -q origin HEAD:main && exit 0; sleep $((RANDOM % 10 + 3)); git pull -q --rebase origin main; done; exit 1

@@ -1,0 +1,89 @@
+name: Fabbrica di un'area
+
+# 30/12 (Giano: «allora faremo questa fabbrica»). Da un nome e un riquadro: domini, rilievo, costa, dati di WPS e una prova
+# vera di un pezzo. Non accende niente ogni giorno. L'esito lo scrive «Fabbrica: esito» in aree/<nome>/scheda.json.
+# Con «solo i conti» non scrive e non lancia niente: dice quanti posti e quante ore costa.
+run-name: "Fabbrica · ${{ inputs.nome }} · ${{ inputs.maglie }} km · ${{ inputs.cosa }}"
+on:
+  workflow_dispatch:
+    inputs:
+      nome: {description: "Nome dell'area: minuscole e trattini (es. napoli)", required: true}
+      riquadro: {description: "Riquadro da coprire bene: sud nord ovest est (es. 40.0 41.3 12.7 15.4)", required: true}
+      maglie: {description: "Maglie in km, due o tre (3,1 oppure 3,1,0.3333)", default: "3,1"}
+      fine: {description: "Con tre maglie: riquadro della più fitta, sud nord ovest est", default: ""}
+      giorni: {description: "Giorni di previsione", default: "3"}
+      cosa:
+        description: "Che cosa fare"
+        type: choice
+        options: ["solo i conti", "prepara e prova", "prepara senza prova"]
+        default: "solo i conti"
+      corsa: {description: "Corsa ECMWF della prova (AAAAMMGG_00); vuoto = la più recente", default: ""}
+      ramo: {description: "Ramo da cui lanciare la prova", default: "main"}
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: fabbrica
+  cancel-in-progress: false
+jobs:
+  fai:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      GH_TOKEN: ${{ github.token }}
+      NOME: ${{ inputs.nome }}
+      RIQ: ${{ inputs.riquadro }}
+      MAGLIE: ${{ inputs.maglie }}
+      FINE: ${{ inputs.fine }}
+      GIORNI: ${{ inputs.giorni }}
+      COSA: ${{ inputs.cosa }}
+      CORSA: ${{ inputs.corsa }}
+      RAMO: ${{ inputs.ramo }}
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: main}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - name: Conti e domini
+        run: |
+          set -o pipefail
+          OPZ=(); [ "$COSA" = "solo i conti" ] && OPZ=(--prova)
+          [ -f "aree/$NOME/scheda.json" ] && OPZ+=(--rifai)
+          python strumenti/area_nuova.py "$NOME" "$RIQ" --maglie "$MAGLIE" --fine "$FINE" --giorni "$GIORNI" "${OPZ[@]}" 2>&1 | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Rilievo e costa (Copernicus, WorldCover)
+        if: inputs.cosa != 'solo i conti'
+        run: |
+          pip install -q numpy rasterio
+          read -r S N O E < <(cat "aree/$NOME/riquadro_dati"; echo)
+          python strumenti/dem_wps.py uscita $S $N $O $E
+          tar czf "copdem_$NOME.tar.gz" -C uscita copdem_30m
+          cp uscita/copdem_30m.npz "copdem_$NOME.npz"
+          python strumenti/worldcover.py "worldcover_$NOME.npz" $S $N $O $E
+          gh release upload dati-fissi "copdem_$NOME.tar.gz" "copdem_$NOME.npz" "worldcover_$NOME.npz" --clobber
+      - name: Dati di WPS (solo fuori dal Tirreno)
+        if: inputs.cosa != 'solo i conti'
+        run: |
+          [ -f "aree/$NOME/dati_wps" ] || { echo "bastano quelli del Tirreno"; exit 0; }
+          read -r S N O E < <(cat "aree/$NOME/dati_wps"; echo)
+          curl -fsSL --retry 3 -o geog.tar.gz https://www2.mmm.ucar.edu/wrf/src/wps_files/geog_high_res_mandatory.tar.gz
+          python3 strumenti/dati_fissi.py geog.tar.gz geog $S $N $O $E && rm -f geog.tar.gz
+          tar czf "wps_geog_$NOME.tar.gz" -C geog . && ls -l "wps_geog_$NOME.tar.gz"
+          gh release upload dati-fissi "wps_geog_$NOME.tar.gz" --clobber
+      - name: Salva l'area
+        if: inputs.cosa != 'solo i conti'
+        run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "aree/$NOME"; git commit -qm "Fabbrica: area $NOME, maglie $MAGLIE km" || { echo "niente di nuovo"; exit 0; }
+          for n in 1 2 3 4 5; do git push -q origin HEAD:main && exit 0; sleep $((RANDOM % 10 + 3)); git pull -q --rebase origin main; done; exit 1
+      - name: Lancia la prova
+        if: inputs.cosa == 'prepara e prova'
+        run: |
+          corsa="${CORSA:-$(date -u -d '9 hours ago' +%Y%m%d)_00}"
+          if [ "$RAMO" != main ]; then   # l'area nuova sta su main: il ramo di prova deve averla
+            git fetch -q origin "$RAMO"; git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git checkout -q -B "$RAMO" FETCH_HEAD; git checkout main -- "aree/$NOME" ; git commit -qm "Area $NOME per la prova" || true; git push -q origin "HEAD:$RAMO"
+          fi
+          v() { python -c "import json,sys; print(json.load(open('aree/$NOME/scheda.json'))['pezzi'][sys.argv[1]])" "$1"; }
+          gh workflow run prova_wrf.yml --ref "$RAMO" -f area="$NOME" -f corsa="$corsa" -f inizio=12 -f ore="$(v ore)" -f max_dom="$(v max_dom)" -f tardi="$(v tardi)" \
+            -f rilievo=copdem+default -f inviluppo=no -f costa=si -f grib=si -f domini_grib="$(v domini_grib)" -f avvio_grib="$(v avvio)" -f macchina=github-arm
+          echo "- prova lanciata: corsa $corsa, da +12, $(v ore) ore" >> "$GITHUB_STEP_SUMMARY"

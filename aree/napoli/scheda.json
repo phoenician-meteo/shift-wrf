@@ -1,0 +1,89 @@
+{
+ "nome": "napoli",
+ "stato": "disegnata",
+ "fatta": "2026-12-30T19:50Z",
+ "chiesto": {
+  "riquadro": [
+   40.0,
+   41.3,
+   12.7,
+   15.4
+  ],
+  "maglie_km": [
+   3.0,
+   1.0
+  ],
+  "fine": null,
+  "giorni": 3
+ },
+ "domini": [
+  {
+   "maglia_km": 3.0,
+   "celle": [
+    140,
+    112
+   ],
+   "km": [
+    420,
+    336
+   ],
+   "riquadro": [
+    39.126,
+    42.146,
+    11.562,
+    16.538
+   ]
+  },
+  {
+   "maglia_km": 1.0,
+   "celle": [
+    240,
+    156
+   ],
+   "km": [
+    240,
+    156
+   ],
+   "riquadro": [
+    39.948,
+    41.351,
+    12.628,
+    15.472
+   ]
+  }
+ ],
+ "passo": {
+  "adattivo": true,
+  "secondi": [
+   27.0,
+   9.0
+  ]
+ },
+ "pezzi": {
+  "ore": 22,
+  "avvio": 4,
+  "buone": 18,
+  "inizi": [
+   12,
+   30,
+   48,
+   66
+  ],
+  "max_dom": 2,
+  "tardi": "2:3",
+  "domini_grib": "2"
+ },
+ "stima": {
+  "minuti_per_ora": [
+   3.1,
+   11.5
+  ],
+  "minuti_a_pezzo": 286,
+  "lenta": 320,
+  "ore_macchina_al_giorno": 19.0,
+  "colonne": 53120
+ },
+ "misura": null,
+ "release": "napoli",
+ "ogni_giorno": false
+}

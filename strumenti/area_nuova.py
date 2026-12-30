@@ -128,10 +128,10 @@ def passi(maglie, rr):
     rt = [1, rr[1]]
     if len(maglie) == 3:
         p2 = base / rr[1]
-        rt.append(max(rr[2], math.ceil(p2 / (4.5 * maglie[2]) - 1e-6)))
-    veri = [9.0 * m if adatta else None for m in maglie]
-    if adatta:
-        veri = [float(int(9 * m)) for m in maglie]
+        rt.append(max(rr[2], math.ceil(p2 / (4.5 * maglie[2]) - 0.02)))
+    if adatta:                                          # il passo largo è un multiplo esatto di quello fine, se no WRF accorcia il fine
+        fino = int(9 * maglie[1])
+        veri = [float(fino * rr[1]), float(fino)]
     else:
         veri = [base, base / rt[1], base / rt[1] / rt[2]]
     return adatta, base, rt, veri
@@ -187,9 +187,9 @@ def scrivi(cart, d, maglie, rr, lat0, lon0, lat_c, adatta, base, rt):
     if n == 3:                                          # la maglia fine si accende tardi: prende dal suo file solo i campi fissi
         ing = riga(ing, "fine_input_stream", [0, 0, 2])
     if adatta:
-        ing = riga(ing, "starting_time_step", [int(6 * maglie[0]), int(6 * maglie[1]), -1])
-        ing = riga(ing, "max_time_step", [int(9 * maglie[0]), int(9 * maglie[1]), -1])
-        ing = riga(ing, "min_time_step", [int(3 * maglie[0]), int(3 * maglie[1]), -1])
+        for c, v in (("starting_time_step", 6), ("max_time_step", 9), ("min_time_step", 3)):
+            fino = int(v * maglie[1] + 1e-6)
+            ing = riga(ing, c, [fino * rr[1], fino, -1])
     else:
         ing = re.sub(r"(?m)^ (use_adaptive_time_step|step_to_output_time|target_cfl|target_hcfl|max_step_increase_pct|"
                      r"starting_time_step|max_time_step|min_time_step)\s*=.*\n", "", ing)

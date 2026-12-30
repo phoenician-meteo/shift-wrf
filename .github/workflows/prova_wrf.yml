@@ -131,11 +131,13 @@ jobs:
           # 9/12/2026: un'area può dire in aree/<area>/dati di quale area usa rilievo e costa (tirreno-sud-palermo → sicilia-eolie)
           [ -f "aree/$AREA/dati" ] && AREA_DATI=$(tr -d ' \n' < "aree/$AREA/dati")
           echo "AREA_DATI=$AREA_DATI" >> "$GITHUB_ENV"
-          gh release download dati-fissi -p wps_geog_tirreno.tar.gz -D lavoro
+          # 30/12: un'area della fabbrica fuori dal Tirreno ha un ritaglio suo dei dati di WPS (aree/<area>/dati_wps)
+          GEO=wps_geog_tirreno; [ -f "aree/$AREA/dati_wps" ] && GEO="wps_geog_$AREA"
+          gh release download dati-fissi -p "$GEO.tar.gz" -D lavoro
           # F90 (9/12/2026): un'area a un solo dominio a 3 km (tirreno-sud) non usa il rilievo Copernicus
           gh release download dati-fissi -p "copdem_${AREA_DATI}.tar.gz" -p "copdem_${AREA_DATI}.npz" -D lavoro || echo "Rilievo Copernicus per ${AREA_DATI} non c'è: solo il rilievo di WPS"
           gh release download dati-fissi -p "worldcover_${AREA_DATI}.npz" -D lavoro || echo "WorldCover per ${AREA_DATI} non c'è: costa di WPS"
-          mkdir -p lavoro/geog && tar xzf lavoro/wps_geog_tirreno.tar.gz -C lavoro/geog && rm lavoro/wps_geog_tirreno.tar.gz
+          mkdir -p lavoro/geog && tar xzf "lavoro/$GEO.tar.gz" -C lavoro/geog && rm "lavoro/$GEO.tar.gz"
           g=$(dirname "$(find lavoro/geog -maxdepth 3 -type d -name topo_gmted2010_30s | head -1)")
           [ -f "lavoro/copdem_${AREA_DATI}.tar.gz" ] && { tar xzf "lavoro/copdem_${AREA_DATI}.tar.gz" -C "$g" && rm "lavoro/copdem_${AREA_DATI}.tar.gz"; }
           ls "$g" | tr '\n' ' '; echo; du -sh lavoro/geog
@@ -217,6 +219,8 @@ jobs:
           python strumenti/wrf_grib.py lavoro/uscite lavoro/grib "$etichetta" "${{ inputs.domini_grib || '2,3' }}" "${{ inputs.avvio_grib || '0' }}" && cp lavoro/grib/resoconto.md lavoro/registri/grib.md
           # 29/12: le zone fuori dalla Sicilia hanno una release loro (una release tiene al massimo 1000 file)
           case "$AREA" in alto-tirreno|ligure-corsica) REL="$AREA" ;; *) REL=prove-grib ;; esac
+          # 30/12: le aree della fabbrica hanno la release scritta nella loro scheda
+          [ -f "aree/$AREA/scheda.json" ] && REL=$(python -c "import json,sys; print(json.load(open(sys.argv[1]))['release'])" "aree/$AREA/scheda.json")
           [ "$REL" = prove-grib ] || gh release view "$REL" >/dev/null 2>&1 || gh release create "$REL" --latest=false --title "Phoenician 1 km, $REL" --notes "GRIB di ogni giorno, zona $REL." || true
           gh release upload "$REL" lavoro/grib/*.grb2 --clobber || { sleep 60; gh release upload "$REL" lavoro/grib/*.grb2 --clobber; } || { echo "::error::GRIB non salvato nella release $REL"; echo "### GRIB NON SALVATO nella release $REL (le uscite sono tra i file del lavoro: grib_da_uscite.yml)" >> "$GITHUB_STEP_SUMMARY"; }
           if [ -f lavoro/variante.txt ] && grep -q "^#! estratti" lavoro/variante.txt; then
@@ -252,6 +256,12 @@ jobs:
           git add prove
           git commit -m "Prova WRF $giorno" || { echo "niente da salvare"; exit 0; }
           for n in 1 2 3 4 5; do git push -q origin sonde && exit 0; sleep $(( RANDOM % 20 + 5 )); git pull -q --rebase origin sonde; done
+      - name: Esito per la fabbrica delle aree
+        # 30/12: solo per un'area fatta dalla fabbrica e non ancora misurata
+        if: always() && hashFiles(format('aree/{0}/scheda.json', inputs.area)) != ''
+        run: |
+          git show "origin/main:aree/$AREA/scheda.json" 2>/dev/null | grep -q '"misura": null' || exit 0
+          gh workflow run fabbrica_esito.yml -R "$GITHUB_REPOSITORY" --ref main -f area="$AREA" -f corsa="$CORSA" -f inizio="$INIZIO" -f ore="$ORE" -f max_dom="$MAXDOM" || true
       - name: Distruggi la macchina a noleggio (sempre)
         if: always() && env.MACCHINA != 'github'
         run: |
@@ -260,7 +270,7 @@ jobs:
         # 26/12 (Giano: «si» al 1 km largo su ARM, con la rete di sicurezza): se il contenitore ARM o WRF falliscono,
         # lo stesso pezzo riparte sulla macchina di sempre. Arriva più tardi, ma arriva. Non scatta se il lavoro è stato annullato.
         # 28/12: non per sicilia-b e -c, che su x64 non finirebbero in 6 ore: quelle le ripete su ARM "Ripeti pezzo".
-        if: always() && inputs.macchina == 'github-arm' && !startsWith(inputs.area, 'sicilia-b') && !startsWith(inputs.area, 'sicilia-c') && inputs.area != 'alto-tirreno' && (steps.contenitore.outcome == 'failure' || steps.catena.outcome == 'failure')
+        if: always() && inputs.macchina == 'github-arm' && !startsWith(inputs.area, 'sicilia-b') && !startsWith(inputs.area, 'sicilia-c') && inputs.area != 'alto-tirreno' && hashFiles(format('aree/{0}/scheda.json', inputs.area)) == '' && (steps.contenitore.outcome == 'failure' || steps.catena.outcome == 'failure')
         run: |
           gh workflow run prova_wrf.yml -R "$GITHUB_REPOSITORY" --ref main \
             -f area="$AREA" -f corsa="$CORSA" -f inizio="$INIZIO" -f ore="$ORE" -f max_dom="$MAXDOM" \

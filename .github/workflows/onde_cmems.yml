@@ -1,0 +1,34 @@
+name: Onde Copernicus
+
+# 30/12 (Giano: «a me serve tantissimo anche sapere l'onda»): le onde del Mediterraneo di Copernicus Marine, 4 km, ogni ora,
+# nella release «onde» per le carte di pogoda. Copernicus aggiorna alle 06 e alle 20 UTC.
+on:
+  schedule:
+    - cron: "23 1,7,13,19,21 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: onde
+  cancel-in-progress: false
+jobs:
+  onde:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ github.token }}
+      CMEMS_USER: ${{ secrets.CMEMS_USER }}
+      CMEMS_PASS: ${{ secrets.CMEMS_PASS }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -q copernicusmarine numpy
+      - run: |
+          set -o pipefail
+          python strumenti/onde_cmems.py uscita 2>&1 | tee registro.txt
+          { echo '```'; grep -v -i "password\|username" registro.txt | tail -40; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          gh release view onde >/dev/null 2>&1 || gh release create onde --latest=false --title "Onde del Mediterraneo (Copernicus Marine)" \
+            --notes "Generated using E.U. Copernicus Marine Service Information; https://doi.org/10.25423/cmcc/medsea_analysisforecast_wav_006_017_medwam4 . Ritaglio e arrotondamento nostri; ultima previsione soltanto."
+          grep -v -i "password\|username" registro.txt > uscita/registro.txt
+          gh release upload onde uscita/onde_med.npz uscita/onde_med.json uscita/registro.txt --clobber

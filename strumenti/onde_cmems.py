@@ -5,7 +5,7 @@
 Scrive USCITA/onde_med.npz (interi a 16 bit) e USCITA/onde_med.json: ogni ora fino a 72 ore, poi ogni 3, sul riquadro
 35-45,3 N 7-19,1 E. Il file va nella release «onde», da dove lo leggono le carte di pogoda (le chiavi di Copernicus stanno solo qui).
 Variabili (nomi di Copernicus): VHM0 altezza significativa, VMDR direzione da cui viene, VTPK periodo di picco, VTM10 periodo medio,
-*_WW mare vivo, *_SW1 e *_SW2 mare lungo, VMXL onda più alta probabile.
+*_WW mare vivo, *_SW1 e *_SW2 mare lungo, VCMX onda più alta (dalla cresta al cavo; VMXL è solo la cresta).
 Dati: E.U. Copernicus Marine Service Information, https://doi.org/10.25423/cmcc/medsea_analysisforecast_wav_006_017_medwam4
 """
 import datetime as dt
@@ -17,7 +17,7 @@ import copernicusmarine as cm
 import numpy as np
 
 ID = "cmems_mod_med_wav_anfc_4.2km_PT1H-i"
-VOLUTE = ["VHM0", "VMDR", "VTPK", "VTM10", "VHM0_WW", "VMDR_WW", "VTM01_WW", "VHM0_SW1", "VMDR_SW1", "VTM01_SW1", "VHM0_SW2", "VMDR_SW2", "VTM01_SW2", "VMXL"]
+VOLUTE = ["VHM0", "VMDR", "VTPK", "VTM10", "VHM0_WW", "VMDR_WW", "VTM01_WW", "VHM0_SW1", "VMDR_SW1", "VTM01_SW1", "VHM0_SW2", "VMDR_SW2", "VTM01_SW2", "VCMX"]
 S, N, W, E = 35.0, 45.3, 7.0, 19.1
 
 
@@ -45,6 +45,8 @@ def main():
         scala = 1 if v.startswith("VMDR") else 10 if v.startswith("VT") else 100
         fuori[v] = np.where(np.isfinite(x), np.round(np.nan_to_num(x) * scala), -32768).astype(np.int16)
         ok = np.isfinite(x)
+        if v in ("VCMX", "VMXL"):
+            print("   ", {k: ds[v].attrs.get(k) for k in ("standard_name", "long_name", "units")}, "rapporto con VHM0", round(float(np.nanmean(x) / np.nanmean(sub["VHM0"].values)), 2))
         print(f"{v}: min {np.nanmin(x):.2f} media {np.nanmean(x):.2f} max {np.nanmax(x):.2f}, valide {ok.mean():.2f}")
     # la corsa si riconosce dai campi: cambia quando cambia la previsione
     import hashlib

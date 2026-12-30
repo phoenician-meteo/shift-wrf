@@ -128,7 +128,7 @@ def passi(maglie, rr):
     rt = [1, rr[1]]
     if len(maglie) == 3:
         p2 = base / rr[1]
-        rt.append(max(rr[2], math.ceil(p2 / (4.5 * maglie[2]) - 1e-6)))
+        rt.append(max(rr[2], math.ceil(p2 / (4.5 * maglie[2]) - 0.02)))
     veri = [9.0 * m if adatta else None for m in maglie]
     if adatta:
         veri = [float(int(9 * m)) for m in maglie]

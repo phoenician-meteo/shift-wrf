@@ -1,0 +1,78 @@
+{
+ "nome": "alto-tirreno",
+ "titolo": "Mar Ligure",
+ "stato": "pronta",
+ "fatta": "2026-12-29T23:00Z",
+ "chiesto": {
+  "riquadro": [
+   42.2,
+   44.6,
+   8.1,
+   11.65
+  ],
+  "maglie_km": [
+   3.0,
+   1.0
+  ],
+  "fine": null,
+  "giorni": 3
+ },
+ "domini": [
+  {
+   "maglia_km": 3.0,
+   "celle": [
+    159,
+    152
+   ]
+  },
+  {
+   "maglia_km": 1.0,
+   "celle": [
+    297,
+    276
+   ]
+  }
+ ],
+ "pezzi": {
+  "ore": 10,
+  "avvio": 4,
+  "buone": 6,
+  "inizi": [
+   12,
+   18,
+   24,
+   30,
+   36,
+   42,
+   48,
+   54,
+   60,
+   66,
+   72,
+   78
+  ],
+  "max_dom": 2,
+  "tardi": "2:3",
+  "domini_grib": "2"
+ },
+ "stima": {
+  "minuti_per_ora": [
+   4.8,
+   25.2
+  ],
+  "minuti_a_pezzo": 240,
+  "lenta": 270,
+  "ore_macchina_al_giorno": 48.0
+ },
+ "misura": {
+  "quando": "2026-12-30",
+  "corsa": "20261230_00",
+  "minuti_wrf": 240,
+  "note": [
+   "12 pezzi: da 203 a 262 minuti"
+  ]
+ },
+ "release": "alto-tirreno",
+ "ogni_giorno": true,
+ "ordine": 1
+}

@@ -41,8 +41,13 @@ def main():
     adatta, base, rt, veri = F.passi(maglie, [1, 3])
     cart = os.path.join(os.path.abspath(aree), nome)
     F.scrivi(cart, d, maglie, [1, 3], lat0, round(lon_c, 5), round(lat_c, 5), adatta, base, rt)
-    for f, testo in (("dati", madre), ("release", "gemelle")):
-        open(os.path.join(cart, f), "w").write(testo)
+    # rilievo, costa e riquadro ECMWF: quelli della madre (che a sua volta puo' prenderli da un'altra area)
+    def della_madre(f):
+        q = os.path.join(aree, madre, f)
+        return open(q).read().strip() if os.path.exists(q) else ""
+    for f, testo in (("dati", della_madre("dati") or madre), ("release", "gemelle"), ("riquadro_ecmwf", della_madre("riquadro_ecmwf"))):
+        if testo:
+            open(os.path.join(cart, f), "w").write(testo)
     costo = F.conto(d, veri)
     print(f"{nome}: padre {d[0]['nx']} × {d[0]['ny']} a {p:g} km, fine {d[1]['nx']} × {d[1]['ny']} a {dx2:g} km "
           f"({d[1]['nx'] * dx2:.1f} × {d[1]['ny'] * dx2:.1f} km, madre {X[1]:.1f} × {Y[1]:.1f}); passo {veri}; "

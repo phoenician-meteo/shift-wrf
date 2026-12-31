@@ -30,7 +30,8 @@ jobs:
             occ=$(wc -l < c.txt); mancano=0; prove=0
             while IFS='|' read -r st tit; do
               [ "$st" = completed ] && continue
-              a=$(echo "$tit" | sed -n 's/^Prova WRF · \([^ ]*\) · .*/\1/p'); { [ -f "aree/$a/release" ] || [ -f "aree/$a/scheda.json" ]; } && prove=$((prove+1))
+              a=$(echo "$tit" | sed -n 's/^Prova WRF · \([^ ]*\) · .*/\1/p'); [ -f "aree/$a/scheda.json" ] && grep -q '"ogni_giorno": true' "aree/$a/scheda.json" && continue
+              { [ -f "aree/$a/release" ] || [ -f "aree/$a/scheda.json" ]; } && prove=$((prove+1))
             done < l.txt
             ora=$(date -u +%-H); via=si
             [ "$ora" -ge 8 ] && [ "$ora" -lt 16 ] && via=no

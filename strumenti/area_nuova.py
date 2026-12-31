@@ -215,6 +215,8 @@ def main():
     cart = os.path.join(os.path.abspath(a.aree), a.nome)
     if os.path.exists(cart) and not a.prova and not (a.rifai and os.path.exists(os.path.join(cart, "scheda.json"))):
         ferma(f"aree/{a.nome} esiste già")
+    if a.rifai and not a.prova and json.load(open(os.path.join(cart, "scheda.json"))).get("ogni_giorno"):
+        ferma(f"{a.nome} è accesa ogni giorno: prima si spegne")
     riq = quattro(a.riquadro, "riquadro")
     maglie = [float(x) for x in a.maglie.split(",")]
     if len(maglie) not in (2, 3):

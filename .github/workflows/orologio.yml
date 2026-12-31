@@ -1,0 +1,35 @@
+name: Orologio
+
+# 31/12: gli orari di GitHub arrivano con 5-10 ore di ritardo. Questo lavoro resta acceso, ogni 5 minuti fa un giro
+# (strumenti/orologio_giro.sh) e lancia in orario: la Sicilia appena ECMWF è pronto, poi le altre aree accese; ripete i pezzi persi;
+# di notte le prove in fila. Dopo 5 ore e 40 rilancia se stesso. Se la catena si rompe la riaccende l'orario di GitHub, o un lancio a mano.
+on:
+  schedule:
+    - cron: "13 * * * *"
+  workflow_dispatch:
+permissions:
+  actions: write
+  contents: read
+concurrency:
+  group: orologio
+  cancel-in-progress: false
+jobs:
+  orologio:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: main}
+      - name: Un giro ogni 5 minuti
+        run: |
+          fine=$(( $(date +%s) + 5*3600 + 40*60 ))
+          while [ "$(date +%s)" -lt "$fine" ]; do
+            git pull -q || true
+            timeout 280 bash strumenti/orologio_giro.sh || echo "giro interrotto"
+            sleep 300
+          done
+      - name: Rilancia l'orologio
+        if: ${{ !cancelled() }}
+        run: gh workflow run orologio.yml -R "$GITHUB_REPOSITORY" --ref main

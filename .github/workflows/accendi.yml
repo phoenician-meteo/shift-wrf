@@ -1,0 +1,34 @@
+name: Accendi o spegni un'area
+
+# 31/12: mette o toglie un'area dalla previsione di ogni giorno. «conta» dice soltanto a che ora uscirebbero tutte.
+run-name: "Area ${{ inputs.nome }} · ${{ inputs.cosa }}"
+on:
+  workflow_dispatch:
+    inputs:
+      nome: {description: "Nome dell'area (es. napoli)", required: true}
+      cosa:
+        description: "Che cosa fare"
+        type: choice
+        options: ["conta", "si", "no"]
+        default: "conta"
+permissions:
+  contents: write
+concurrency:
+  group: accendi
+  cancel-in-progress: false
+jobs:
+  fai:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      NOME: ${{ inputs.nome }}
+      COSA: ${{ inputs.cosa }}
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: main}
+      - run: |
+          set -o pipefail
+          python3 strumenti/accendi.py "$NOME" "$COSA" 2>&1 | tee -a "$GITHUB_STEP_SUMMARY"
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "aree/$NOME/scheda.json"; git commit -qm "Area $NOME ogni giorno: $COSA" || exit 0
+          for n in 1 2 3 4 5; do git push -q origin HEAD:main && exit 0; sleep $((RANDOM % 10 + 3)); git pull -q --rebase origin main; done; exit 1

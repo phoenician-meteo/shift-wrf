@@ -1,6 +1,6 @@
 {
  "nome": "napoli",
- "stato": "disegnata",
+ "stato": "pronta",
  "fatta": "2026-12-30T19:50Z",
  "chiesto": {
   "riquadro": [
@@ -78,12 +78,37 @@
    3.1,
    11.5
   ],
-  "minuti_a_pezzo": 286,
-  "lenta": 320,
-  "ore_macchina_al_giorno": 19.0,
+  "minuti_a_pezzo": 290,
+  "lenta": 325,
+  "ore_macchina_al_giorno": 19.3,
   "colonne": 53120
  },
- "misura": null,
+ "misura": {
+  "quando": "2026-12-31T08:47Z",
+  "corsa": "20261230_00",
+  "inizio": 12,
+  "ore": 22,
+  "minuti_wrf": 290,
+  "minuti_per_ora": [
+   3.0,
+   11.7
+  ],
+  "memoria_libera_gb": 9.2,
+  "note": []
+ },
  "release": "napoli",
- "ogni_giorno": false
+ "ogni_giorno": false,
+ "ultima_prova": {
+  "quando": "2026-12-31T08:47Z",
+  "corsa": "20261230_00",
+  "inizio": 12,
+  "ore": 22,
+  "minuti_wrf": 290,
+  "minuti_per_ora": [
+   3.0,
+   11.7
+  ],
+  "memoria_libera_gb": 9.2,
+  "note": []
+ }
 }

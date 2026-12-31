@@ -2,6 +2,8 @@
 
     python strumenti/onde_cmems.py USCITA
 
+Le aree della fabbrica fuori da quel riquadro (aree/*/scheda.json, per esempio le Baleari) hanno un file loro: onde_<area>.npz e .json.
+
 Scrive USCITA/onde_med.npz (interi a 16 bit) e USCITA/onde_med.json: ogni ora fino a 72 ore, poi ogni 3, sul riquadro
 35-45,3 N 7-19,1 E. Il file va nella release «onde», da dove lo leggono le carte di pogoda (le chiavi di Copernicus stanno solo qui).
 Variabili (nomi di Copernicus): VHM0 altezza significativa, VMDR direzione da cui viene, VTPK periodo di picco, VTM10 periodo medio,
@@ -21,9 +23,31 @@ VOLUTE = ["VHM0", "VMDR", "VTPK", "VTM10", "VHM0_WW", "VMDR_WW", "VTM01_WW", "VH
 S, N, W, E = 35.0, 45.3, 7.0, 19.1
 
 
+def altre():
+    """{area: riquadro} delle aree della fabbrica non coperte da onde_med; il margine e' quello della carta (pogoda/phoenician/zone.py)"""
+    import glob
+    fuori = {}
+    for f in glob.glob(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "aree", "*", "scheda.json")):
+        d = json.load(open(f)); q = next((x["riquadro"] for x in d["domini"][1:] if "riquadro" in x), None)
+        if q:
+            b = (q[0] - 1.95, q[1] + 1.95, q[2] - 1.3, q[3] + 1.3)
+            if not (q[0] - .7 >= S and q[1] + .7 <= N and q[2] - .95 >= W and q[3] + .95 <= E):
+                fuori[d["nome"]] = b
+    return fuori
+
+
 def main():
-    uscita = sys.argv[1]
-    os.makedirs(uscita, exist_ok=True)
+    os.makedirs(sys.argv[1], exist_ok=True)
+    una(sys.argv[1], "med", (S, N, W, E))
+    for nome, b in altre().items():
+        try:
+            print("\n==", nome, [round(x, 2) for x in b]); una(sys.argv[1], nome, b)
+        except (Exception, SystemExit) as e:   # fuori dal Mediterraneo o servizio in ritardo: quella carta usa ECMWF
+            print(nome, "niente onde:", type(e).__name__, e)
+
+
+def una(uscita, nome, riq):
+    S, N, W, E = riq
     ora = dt.datetime.now(dt.timezone.utc).replace(tzinfo=None, minute=0, second=0, microsecond=0)
     ds = cm.open_dataset(dataset_id=ID, minimum_latitude=S, maximum_latitude=N, minimum_longitude=W, maximum_longitude=E,
                          start_datetime=(ora - dt.timedelta(hours=9)).isoformat(), end_datetime=(ora + dt.timedelta(days=11)).isoformat(),
@@ -52,10 +76,10 @@ def main():
     import hashlib
     k = len(T) // 2
     firma = hashlib.md5(fuori["VHM0"][k].tobytes() + str(T[-1]).encode()).hexdigest()[:6]
-    np.savez_compressed(os.path.join(uscita, "onde_med.npz"), **fuori)
+    np.savez_compressed(os.path.join(uscita, f"onde_{nome}.npz"), **fuori)
     json.dump({"fatto": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%MZ"), "firma": firma, "da": T[0].isoformat(), "a": T[-1].isoformat(),
-               "variabili": [v for v in VOLUTE if v in fuori]}, open(os.path.join(uscita, "onde_med.json"), "w"))
-    print("peso", os.path.getsize(os.path.join(uscita, "onde_med.npz")) / 1e6, "MB, firma", firma)
+               "variabili": [v for v in VOLUTE if v in fuori]}, open(os.path.join(uscita, f"onde_{nome}.json"), "w"))
+    print("peso", os.path.getsize(os.path.join(uscita, f"onde_{nome}.npz")) / 1e6, "MB, firma", firma)
 
 
 if __name__ == "__main__":

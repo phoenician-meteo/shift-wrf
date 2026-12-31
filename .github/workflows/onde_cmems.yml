@@ -27,8 +27,8 @@ jobs:
       - run: |
           set -o pipefail
           python strumenti/onde_cmems.py uscita 2>&1 | tee registro.txt
-          { echo '```'; grep -v -i "password\|username" registro.txt | tail -40; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          { echo '```'; grep -v -i "password\|username" registro.txt | tail -80; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
           gh release view onde >/dev/null 2>&1 || gh release create onde --latest=false --title "Onde del Mediterraneo (Copernicus Marine)" \
             --notes "Generated using E.U. Copernicus Marine Service Information; https://doi.org/10.25423/cmcc/medsea_analysisforecast_wav_006_017_medwam4 . Ritaglio e arrotondamento nostri; ultima previsione soltanto."
           grep -v -i "password\|username" registro.txt > uscita/registro.txt
-          gh release upload onde uscita/onde_med.npz uscita/onde_med.json uscita/registro.txt --clobber
+          gh release upload onde uscita/onde_*.npz uscita/onde_*.json uscita/registro.txt --clobber

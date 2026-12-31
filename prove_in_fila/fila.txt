@@ -12,6 +12,7 @@ fabbrica gem-nord-1200 20240818_12 6 12
 # Otto pezzi da 13 ore (9 buone) invece di dodici da 10: si guardano tempi, giunte e differenze prima di cambiare la previsione di ogni giorno.
 main sic-1200 20261231_00 12 13
 main sic-1200 20261231_00 21 13
+main baleari 20261231_00 12 22
 main sic-1200 20261231_00 30 13
 main sic-1200 20261231_00 39 13
 main sic-1200 20261231_00 48 13

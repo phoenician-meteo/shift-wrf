@@ -41,8 +41,13 @@ jobs:
               grep -qF "Prova WRF · $area · corsa $corsa +$inizio · $ore h" l.txt && continue
               mancano=$((mancano+1))
               if [ $via = si ] && [ $prove -lt 3 ] && [ $occ -le 14 ]; then
-                gh workflow run prova_wrf.yml -R "$R" --ref "$ramo" -f area="$area" -f corsa="$corsa" -f inizio="$inizio" -f ore="$ore" -f max_dom=2 -f tardi=2:3 \
-                  -f rilievo=copdem+default -f inviluppo=no -f costa=si -f grib=si -f domini_grib=2 -f avvio_grib=4 -f macchina=github-arm
+                # due maglie di serie; se l'area ha la scheda (anche tre maglie), vale quella
+                read -r md td dg av < <(python3 -c "
+          import json, sys
+          try: p = json.load(open('aree/$area/scheda.json'))['pezzi']; print(p['max_dom'], p['tardi'], p['domini_grib'], p['avvio'])
+          except Exception: print(2, '2:3', 2, 4)")
+                gh workflow run prova_wrf.yml -R "$R" --ref "$ramo" -f area="$area" -f corsa="$corsa" -f inizio="$inizio" -f ore="$ore" -f max_dom="$md" -f tardi="$td" \
+                  -f rilievo=copdem+default -f inviluppo=no -f costa=si -f grib=si -f domini_grib="$dg" -f avvio_grib="$av" -f macchina=github-arm
                 echo "- $(date -u +%H:%M) lanciata $area $corsa" >> "$GITHUB_STEP_SUMMARY"; prove=$((prove+1)); occ=$((occ+1)); mancano=$((mancano-1)); sleep 5
               fi
             done < prove_in_fila/fila.txt

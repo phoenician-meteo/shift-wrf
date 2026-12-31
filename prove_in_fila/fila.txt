@@ -13,6 +13,8 @@ fabbrica gem-nord-1200 20240818_12 6 12
 main sic-1200 20261231_00 12 13
 main sic-1200 20261231_00 21 13
 main baleari 20261231_00 12 22
+# prima prova a tre maglie della fabbrica (3,6/1,2/0,4 km), golfi di Palermo e Mondello
+main palermo-400 20261231_00 12 10
 main sic-1200 20261231_00 30 13
 main sic-1200 20261231_00 39 13
 main sic-1200 20261231_00 48 13

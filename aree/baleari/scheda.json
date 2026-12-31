@@ -1,0 +1,89 @@
+{
+ "nome": "baleari",
+ "stato": "disegnata",
+ "fatta": "2026-12-31T10:19Z",
+ "chiesto": {
+  "riquadro": [
+   38.5,
+   40.2,
+   1.0,
+   4.5
+  ],
+  "maglie_km": [
+   3.6,
+   1.2
+  ],
+  "fine": null,
+  "giorni": 3
+ },
+ "domini": [
+  {
+   "maglia_km": 3.6,
+   "celle": [
+    137,
+    106
+   ],
+   "km": [
+    493,
+    382
+   ],
+   "riquadro": [
+    37.617,
+    41.051,
+    -0.12,
+    5.62
+   ]
+  },
+  {
+   "maglia_km": 1.2,
+   "celle": [
+    261,
+    168
+   ],
+   "km": [
+    313,
+    202
+   ],
+   "riquadro": [
+    38.442,
+    40.257,
+    0.927,
+    4.573
+   ]
+  }
+ ],
+ "passo": {
+  "adattivo": true,
+  "secondi": [
+   30.0,
+   10.0
+  ]
+ },
+ "pezzi": {
+  "ore": 22,
+  "avvio": 4,
+  "buone": 18,
+  "inizi": [
+   12,
+   30,
+   48,
+   66
+  ],
+  "max_dom": 2,
+  "tardi": "2:3",
+  "domini_grib": "2"
+ },
+ "stima": {
+  "minuti_per_ora": [
+   2.6,
+   12.1
+  ],
+  "minuti_a_pezzo": 286,
+  "lenta": 321,
+  "ore_macchina_al_giorno": 19.1,
+  "colonne": 58370
+ },
+ "misura": null,
+ "release": "baleari",
+ "ogni_giorno": false
+}

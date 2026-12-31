@@ -36,7 +36,12 @@ MAGLIE = {9000: ("9km", 90000), 3000: ("3km", 30000), 1000: ("1km", 10000), 333:
 
 def maglia(dx):
     m = min(MAGLIE, key=lambda k: abs(k - dx))
-    return MAGLIE[m]
+    if abs(m - dx) / dx < 0.04:
+        return MAGLIE[m]
+    # 30/12, fabbrica delle aree: maglie diverse (1,2 km, 1,5 km, 500 m...) con il loro nome e il loro passo
+    nome = f"{dx / 1000:g}km".replace(".", "p") if dx >= 1000 else f"{dx:.0f}m"
+    return nome, max(1000, int(round(dx / 100)) * 1000)
+
 G, RD = 9.80665, 287.05
 
 # nome, disciplina, categoria, numero, superficie, livello, cifre decimali

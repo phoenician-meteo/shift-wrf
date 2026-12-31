@@ -131,6 +131,9 @@ jobs:
           # 9/12/2026: un'area può dire in aree/<area>/dati di quale area usa rilievo e costa (tirreno-sud-palermo → sicilia-eolie)
           [ -f "aree/$AREA/dati" ] && AREA_DATI=$(tr -d ' \n' < "aree/$AREA/dati")
           echo "AREA_DATI=$AREA_DATI" >> "$GITHUB_ENV"
+          # 31/12: aree della fabbrica (scheda.json) e di prova (release). Con hashFiles nelle condizioni non funzionava
+          [ -f "aree/$AREA/scheda.json" ] && echo "FABBRICA=si" >> "$GITHUB_ENV"
+          { [ -f "aree/$AREA/scheda.json" ] || [ -f "aree/$AREA/release" ]; } && echo "AREA_NUOVA=si" >> "$GITHUB_ENV" || true
           # 30/12: un'area della fabbrica fuori dal Tirreno ha un ritaglio suo dei dati di WPS (aree/<area>/dati_wps)
           GEO=wps_geog_tirreno; [ -f "aree/$AREA/dati_wps" ] && GEO="wps_geog_$AREA"
           gh release download dati-fissi -p "$GEO.tar.gz" -D lavoro
@@ -260,9 +263,9 @@ jobs:
           for n in 1 2 3 4 5; do git push -q origin sonde && exit 0; sleep $(( RANDOM % 20 + 5 )); git pull -q --rebase origin sonde; done
       - name: Esito per la fabbrica delle aree
         # 30/12: solo per un'area fatta dalla fabbrica e non ancora misurata
-        if: always() && hashFiles(format('aree/{0}/scheda.json', inputs.area)) != ''
+        if: always() && env.FABBRICA == 'si'
         run: |
-          git show "origin/main:aree/$AREA/scheda.json" 2>/dev/null | grep -q '"misura": null' || exit 0
+          gh api "repos/$GITHUB_REPOSITORY/contents/aree/$AREA/scheda.json?ref=main" -H "Accept: application/vnd.github.raw" 2>/dev/null | grep -q '"misura": null' || exit 0
           gh workflow run fabbrica_esito.yml -R "$GITHUB_REPOSITORY" --ref main -f area="$AREA" -f corsa="$CORSA" -f inizio="$INIZIO" -f ore="$ORE" -f max_dom="$MAXDOM" || true
       - name: Distruggi la macchina a noleggio (sempre)
         if: always() && env.MACCHINA != 'github'
@@ -272,7 +275,7 @@ jobs:
         # 26/12 (Giano: «si» al 1 km largo su ARM, con la rete di sicurezza): se il contenitore ARM o WRF falliscono,
         # lo stesso pezzo riparte sulla macchina di sempre. Arriva più tardi, ma arriva. Non scatta se il lavoro è stato annullato.
         # 28/12: non per sicilia-b e -c, che su x64 non finirebbero in 6 ore: quelle le ripete su ARM "Ripeti pezzo".
-        if: always() && inputs.macchina == 'github-arm' && !startsWith(inputs.area, 'sicilia-b') && !startsWith(inputs.area, 'sicilia-c') && inputs.area != 'alto-tirreno' && hashFiles(format('aree/{0}/scheda.json', inputs.area), format('aree/{0}/release', inputs.area)) == '' && (steps.contenitore.outcome == 'failure' || steps.catena.outcome == 'failure')
+        if: always() && inputs.macchina == 'github-arm' && !startsWith(inputs.area, 'sicilia-b') && !startsWith(inputs.area, 'sicilia-c') && inputs.area != 'alto-tirreno' && env.AREA_NUOVA != 'si' && (steps.contenitore.outcome == 'failure' || steps.catena.outcome == 'failure')
         run: |
           gh workflow run prova_wrf.yml -R "$GITHUB_REPOSITORY" --ref main \
             -f area="$AREA" -f corsa="$CORSA" -f inizio="$INIZIO" -f ore="$ORE" -f max_dom="$MAXDOM" \

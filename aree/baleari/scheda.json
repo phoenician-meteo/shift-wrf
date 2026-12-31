@@ -1,6 +1,6 @@
 {
  "nome": "baleari",
- "stato": "disegnata",
+ "stato": "pronta",
  "fatta": "2026-12-31T10:19Z",
  "chiesto": {
   "riquadro": [
@@ -78,12 +78,37 @@
    2.6,
    12.1
   ],
-  "minuti_a_pezzo": 286,
-  "lenta": 321,
+  "minuti_a_pezzo": 287,
+  "lenta": 322,
   "ore_macchina_al_giorno": 19.1,
   "colonne": 58370
  },
- "misura": null,
+ "misura": {
+  "quando": "2026-12-31T20:21Z",
+  "corsa": "20261231_00",
+  "inizio": 12,
+  "ore": 22,
+  "minuti_wrf": 243,
+  "minuti_per_ora": [
+   2.3,
+   10.0
+  ],
+  "memoria_libera_gb": 8.8,
+  "note": []
+ },
  "release": "baleari",
- "ogni_giorno": false
+ "ogni_giorno": false,
+ "ultima_prova": {
+  "quando": "2026-12-31T20:21Z",
+  "corsa": "20261231_00",
+  "inizio": 12,
+  "ore": 22,
+  "minuti_wrf": 243,
+  "minuti_per_ora": [
+   2.3,
+   10.0
+  ],
+  "memoria_libera_gb": 8.8,
+  "note": []
+ }
 }

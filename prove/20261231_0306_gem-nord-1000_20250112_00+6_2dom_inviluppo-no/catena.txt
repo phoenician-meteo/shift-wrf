@@ -1,0 +1,59 @@
+dati fissi in /lavoro/geog/WPS_GEOG/; risoluzione del rilievo dei domini fini: copdem+default; partenza ritardata: 2:3
+geogrid: codice 0 in 6 s
+!  Successful completion of geogrid.        !
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+geo_em.d01.nc
+geo_em.d02.nc
+# Costa e uso del suolo da WorldCover
+
+| File | Maglia | Celle coperte | Cambiate in terra | Cambiate in mare | Terra falsa prima → dopo | Mare falso prima → dopo |
+|---|---|---|---|---|---|---|
+| geo_em.d01.nc | 3000 m | – | saltato (maglia larga) | | | |
+| geo_em.d02.nc | 1000 m | 49086 di 49086 | 107 | 546 | 266 → 0 | 46 → 0 |
+
+Terra falsa: celle segnate terra con il centro in mare vero a più di mezza maglia dalla costa (la prova di Fable chiede 0 dopo). Mare falso: il contrario.
+metgrid: codice 0 in 5 s
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+Note: The following floating-point exceptions are signalling: IEEE_OVERFLOW_FLAG
+met_em.d01.2025-01-12_06:00:00.nc
+met_em.d01.2025-01-12_09:00:00.nc
+met_em.d01.2025-01-12_12:00:00.nc
+met_em.d01.2025-01-12_15:00:00.nc
+met_em.d01.2025-01-12_18:00:00.nc
+met_em.d02.2025-01-12_09:00:00.nc
+met_em.d02.2025-01-12_12:00:00.nc
+met_em.d02.2025-01-12_15:00:00.nc
+met_em.d02.2025-01-12_18:00:00.nc
+livelli di metgrid: 14
+processori: 4
+ulimit -s non cambiato
+/lavoro/repo/strumenti/catena.sh: line 49: ulimit: stack size: cannot modify limit: Operation not permitted
+real: codice 0 in 5 s
+d02 2025-01-12_09:00:00 Timing for loop #    1 =          2 s.
+d01 2025-01-12_18:00:00 real_em: SUCCESS COMPLETE REAL_EM INIT
+00:09 avanzamento: Timing for main (dt=  9.00): time 2025-01-12_09:09:48 on domain   2:    2.14497 elapsed se · memoria libera 8.5 GB
+00:19 avanzamento: Timing for main (dt=  9.00): time 2025-01-12_09:40:15 on domain   2:    2.13189 elapsed se · memoria libera 8.7 GB
+00:29 avanzamento: Timing for main (dt= 27.00): time 2025-01-12_10:10:48 on domain   1:   20.87640 elapsed se · memoria libera 8.7 GB
+00:39 avanzamento: Timing for main (dt= 27.00): time 2025-01-12_10:41:24 on domain   1:    8.11125 elapsed se · memoria libera 8.6 GB
+00:49 avanzamento: Timing for main (dt=  9.00): time 2025-01-12_11:12:03 on domain   2:    2.14311 elapsed se · memoria libera 8.5 GB
+00:59 avanzamento: Timing for main (dt= 27.00): time 2025-01-12_11:43:12 on domain   1:    7.79622 elapsed se · memoria libera 8.4 GB
+01:09 avanzamento: Timing for main (dt=  9.00): time 2025-01-12_12:14:09 on domain   2:    2.13277 elapsed se · memoria libera 8.5 GB
+01:19 avanzamento: Timing for main (dt= 27.00): time 2025-01-12_12:44:33 on domain   1:    8.12330 elapsed se · memoria libera 8.5 GB
+01:29 avanzamento: Timing for main (dt=  9.00): time 2025-01-12_13:14:45 on domain   2:    2.20706 elapsed se · memoria libera 8.6 GB
+01:39 avanzamento: Timing for main (dt=  9.00): time 2025-01-12_13:44:45 on domain   2:    2.20828 elapsed se · memoria libera 8.6 GB
+01:49 avanzamento: Timing for main (dt=  9.00): time 2025-01-12_14:14:45 on domain   2:    2.21054 elapsed se · memoria libera 8.5 GB
+01:59 avanzamento: Timing for main (dt= 27.00): time 2025-01-12_14:45:00 on domain   1:    7.91541 elapsed se · memoria libera 8.5 GB
+02:09 avanzamento: Timing for main (dt=  9.00): time 2025-01-12_15:15:03 on domain   2:    2.38428 elapsed se · memoria libera 8.5 GB
+02:19 avanzamento: Timing for main (dt= 27.00): time 2025-01-12_15:44:33 on domain   1:    8.37687 elapsed se · memoria libera 8.5 GB
+02:29 avanzamento: Timing for main (dt=  9.00): time 2025-01-12_16:14:45 on domain   2:    2.26657 elapsed se · memoria libera 8.5 GB
+02:39 avanzamento: Timing for main (dt= 27.00): time 2025-01-12_16:45:00 on domain   1:    9.00808 elapsed se · memoria libera 8.9 GB
+02:49 avanzamento: Timing for main (dt=  9.00): time 2025-01-12_17:15:03 on domain   2:    2.75305 elapsed se · memoria libera 8.5 GB
+02:59 avanzamento: Timing for main (dt= 27.00): time 2025-01-12_17:45:27 on domain   1:   11.55567 elapsed se · memoria libera 8.5 GB
+wrf: codice 0 in 11086 s
+Timing for Writing wrfout_d02_2025-01-12_18:00:03 for domain        2:    3.16179 elapsed seconds
+Timing for main (dt= 18.00): time 2025-01-12_18:00:00 on domain   1:    9.94596 elapsed seconds
+Timing for Writing wrfout_d01_2025-01-12_18:00:00 for domain        1:    0.95900 elapsed seconds
+d01 2025-01-12_18:00:00 wrf: SUCCESS COMPLETE WRF
+439541863 wrfout_d01_2025-01-12_06_00_00
+4306493893 wrfout_d02_2025-01-12_09_00_00
+fine: 11126 s

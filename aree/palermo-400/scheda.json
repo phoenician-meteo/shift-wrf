@@ -1,6 +1,6 @@
 {
  "nome": "palermo-400",
- "stato": "disegnata",
+ "stato": "stretta",
  "fatta": "2026-12-31T14:38Z",
  "chiesto": {
   "riquadro": [
@@ -84,22 +84,34 @@
   ]
  },
  "pezzi": {
-  "ore": 10,
+  "ore": 7,
   "avvio": 4,
-  "buone": 6,
+  "buone": 3,
   "inizi": [
    12,
+   15,
    18,
+   21,
    24,
+   27,
    30,
+   33,
    36,
+   39,
    42,
+   45,
    48,
+   51,
    54,
+   57,
    60,
+   63,
    66,
+   69,
    72,
-   78
+   75,
+   78,
+   81
   ],
   "max_dom": 3,
   "tardi": "3:3",
@@ -111,12 +123,41 @@
    4.0,
    32.6
   ],
-  "minuti_a_pezzo": 286,
-  "lenta": 320,
-  "ore_macchina_al_giorno": 57.2,
+  "minuti_a_pezzo": 179,
+  "lenta": 200,
+  "ore_macchina_al_giorno": 71.5,
   "colonne": 33466
  },
- "misura": null,
+ "misura": {
+  "quando": "2026-12-31T21:54Z",
+  "corsa": "20261231_00",
+  "inizio": 12,
+  "ore": 10,
+  "minuti_wrf": 227,
+  "minuti_per_ora": [
+   6.9,
+   22.3
+  ],
+  "memoria_libera_gb": 10.3,
+  "note": [
+   "pezzi rifatti sui tempi veri: da 10 a 7 ore"
+  ]
+ },
  "release": "palermo-400",
- "ogni_giorno": false
+ "ogni_giorno": false,
+ "ultima_prova": {
+  "quando": "2026-12-31T21:54Z",
+  "corsa": "20261231_00",
+  "inizio": 12,
+  "ore": 10,
+  "minuti_wrf": 227,
+  "minuti_per_ora": [
+   6.9,
+   22.3
+  ],
+  "memoria_libera_gb": 10.3,
+  "note": [
+   "pezzi rifatti sui tempi veri: da 10 a 7 ore"
+  ]
+ }
 }

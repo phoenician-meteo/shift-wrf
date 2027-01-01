@@ -1,0 +1,93 @@
+{
+ "nome": "lazio-campania",
+ "stato": "disegnata",
+ "fatta": "2027-01-01T17:26Z",
+ "chiesto": {
+  "riquadro": [
+   40.0,
+   42.4,
+   11.6,
+   15.4
+  ],
+  "maglie_km": [
+   3.6,
+   1.2
+  ],
+  "fine": null,
+  "giorni": 3
+ },
+ "domini": [
+  {
+   "maglia_km": 3.6,
+   "celle": [
+    142,
+    128
+   ],
+   "km": [
+    511,
+    461
+   ],
+   "riquadro": [
+    39.106,
+    43.25,
+    10.444,
+    16.556
+   ]
+  },
+  {
+   "maglia_km": 1.2,
+   "celle": [
+    276,
+    234
+   ],
+   "km": [
+    331,
+    281
+   ],
+   "riquadro": [
+    39.936,
+    42.461,
+    11.52,
+    15.48
+   ]
+  }
+ ],
+ "passo": {
+  "adattivo": true,
+  "secondi": [
+   30.0,
+   10.0
+  ]
+ },
+ "pezzi": {
+  "ore": 13,
+  "avvio": 4,
+  "buone": 9,
+  "inizi": [
+   12,
+   21,
+   30,
+   39,
+   48,
+   57,
+   66,
+   75
+  ],
+  "max_dom": 2,
+  "tardi": "2:3",
+  "domini_grib": "2"
+ },
+ "stima": {
+  "minuti_per_ora": [
+   3.2,
+   17.8
+  ],
+  "minuti_a_pezzo": 220,
+  "lenta": 286,
+  "ore_macchina_al_giorno": 29.3,
+  "colonne": 82760
+ },
+ "misura": null,
+ "release": "lazio-campania",
+ "ogni_giorno": false
+}

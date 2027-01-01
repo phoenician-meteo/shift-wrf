@@ -1,6 +1,6 @@
 {
  "nome": "egeo",
- "stato": "disegnata",
+ "stato": "ferma",
  "fatta": "2027-01-01T17:14Z",
  "chiesto": {
   "riquadro": [
@@ -105,5 +105,14 @@
  },
  "misura": null,
  "release": "egeo",
- "ogni_giorno": false
+ "ogni_giorno": false,
+ "ultima_prova": {
+  "quando": "2027-01-01T17:55Z",
+  "corsa": "20270101_00",
+  "inizio": 12,
+  "ore": 7,
+  "note": [
+   "WRF non è partito: vedi il registro del lavoro"
+  ]
+ }
 }

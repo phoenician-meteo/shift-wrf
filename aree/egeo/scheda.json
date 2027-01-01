@@ -1,0 +1,109 @@
+{
+ "nome": "egeo",
+ "stato": "disegnata",
+ "fatta": "2027-01-01T17:14Z",
+ "chiesto": {
+  "riquadro": [
+   35.1,
+   38.05,
+   23.5,
+   28.55
+  ],
+  "maglie_km": [
+   3.6,
+   1.2
+  ],
+  "fine": null,
+  "giorni": 3
+ },
+ "domini": [
+  {
+   "maglia_km": 3.6,
+   "celle": [
+    179,
+    145
+   ],
+   "km": [
+    644,
+    522
+   ],
+   "riquadro": [
+    34.206,
+    38.901,
+    22.415,
+    29.635
+   ]
+  },
+  {
+   "maglia_km": 1.2,
+   "celle": [
+    387,
+    285
+   ],
+   "km": [
+    464,
+    342
+   ],
+   "riquadro": [
+    35.036,
+    38.112,
+    23.423,
+    28.627
+   ]
+  }
+ ],
+ "passo": {
+  "adattivo": true,
+  "secondi": [
+   30.0,
+   10.0
+  ]
+ },
+ "pezzi": {
+  "ore": 7,
+  "avvio": 4,
+  "buone": 3,
+  "inizi": [
+   12,
+   15,
+   18,
+   21,
+   24,
+   27,
+   30,
+   33,
+   36,
+   39,
+   42,
+   45,
+   48,
+   51,
+   54,
+   57,
+   60,
+   63,
+   66,
+   69,
+   72,
+   75,
+   78,
+   81
+  ],
+  "max_dom": 2,
+  "tardi": "2:3",
+  "domini_grib": "2"
+ },
+ "stima": {
+  "minuti_per_ora": [
+   4.6,
+   30.4
+  ],
+  "minuti_a_pezzo": 154,
+  "lenta": 200,
+  "ore_macchina_al_giorno": 61.5,
+  "colonne": 136250
+ },
+ "misura": null,
+ "release": "egeo",
+ "ogni_giorno": false
+}

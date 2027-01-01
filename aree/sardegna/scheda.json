@@ -93,5 +93,6 @@
  },
  "misura": null,
  "release": "sardegna",
- "ogni_giorno": false
+ "ogni_giorno": false,
+ "titolo": "Sardegna"
 }

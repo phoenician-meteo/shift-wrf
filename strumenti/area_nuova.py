@@ -30,7 +30,8 @@ MODELLO = "alto-tirreno"
 # microsecondi per colonna di 50 livelli e per passo, ARM a 4 nuclei. Misurati: 1 km 41-49 (alto-tirreno, sicilia-b,
 # ligure-corsica, sicilia-c); 3 km 78-90; 333 m 73 su x64, riportato ad ARM con 1,25.
 US = {"larga": 88.0, "mezzo": 46.0, "fine": 58.0}
-LENTA = 1.12                        # la macchina più lenta della giornata contro la media (30/12, sicilia-b: 18.481 s contro 16.888)
+LENTA = 1.30                        # margine fra il pezzo medio e il peggiore. Col vento forte il passo adattivo si accorcia: il 31/12 il pezzo +66
+                                    # di sicilia-b (media 283 min) avrebbe chiesto circa 370 min, e si e' fermato due volte al tetto
 TETTO_MIN = 325                     # WRF si ferma a 330 minuti
 AVVIO = 4                           # ore di ogni pezzo che non si pubblicano
 RITARDO = 3                         # la maglia fine si accende alla terza ora

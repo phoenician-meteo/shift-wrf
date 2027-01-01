@@ -1,0 +1,67 @@
+dati fissi in /lavoro/geog/WPS_GEOG/; risoluzione del rilievo dei domini fini: copdem+default; partenza ritardata: 2:3
+geogrid: codice 0 in 10 s
+!  Successful completion of geogrid.        !
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+geo_em.d01.nc
+geo_em.d02.nc
+# Costa e uso del suolo da WorldCover
+
+| File | Maglia | Celle coperte | Cambiate in terra | Cambiate in mare | Terra falsa prima → dopo | Mare falso prima → dopo |
+|---|---|---|---|---|---|---|
+| geo_em.d01.nc | 3000 m | – | saltato (maglia larga) | | | |
+| geo_em.d02.nc | 1000 m | 81972 di 81972 | 299 | 356 | 103 → 0 | 78 → 0 |
+
+Terra falsa: celle segnate terra con il centro in mare vero a più di mezza maglia dalla costa (la prova di Fable chiede 0 dopo). Mare falso: il contrario.
+metgrid: codice 0 in 9 s
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+Note: The following floating-point exceptions are signalling: IEEE_OVERFLOW_FLAG
+met_em.d01.2027-01-03_00:00:00.nc
+met_em.d01.2027-01-03_03:00:00.nc
+met_em.d01.2027-01-03_06:00:00.nc
+met_em.d01.2027-01-03_09:00:00.nc
+met_em.d01.2027-01-03_12:00:00.nc
+met_em.d02.2027-01-03_03:00:00.nc
+met_em.d02.2027-01-03_06:00:00.nc
+met_em.d02.2027-01-03_09:00:00.nc
+met_em.d02.2027-01-03_12:00:00.nc
+livelli di metgrid: 15
+processori: 4
+ulimit -s non cambiato
+/lavoro/repo/strumenti/catena.sh: line 49: ulimit: stack size: cannot modify limit: Operation not permitted
+real: codice 0 in 8 s
+d02 2027-01-03_03:00:00 Timing for loop #    1 =          4 s.
+d01 2027-01-03_12:00:00 real_em: SUCCESS COMPLETE REAL_EM INIT
+14:19 avanzamento: Timing for main (dt= 18.00): time 2027-01-03_03:00:00 on domain   1:    1.68404 elapsed se · memoria libera 6.4 GB
+14:29 avanzamento: Timing for main (dt=  9.00): time 2027-01-03_03:16:51 on domain   2:    4.16895 elapsed se · memoria libera 6.1 GB
+14:39 avanzamento: Timing for main (dt= 27.00): time 2027-01-03_03:33:45 on domain   1:   15.32576 elapsed se · memoria libera 6.1 GB
+14:49 avanzamento: Timing for main (dt=  9.00): time 2027-01-03_03:50:36 on domain   2:    4.27283 elapsed se · memoria libera 6.1 GB
+14:59 avanzamento: Timing for main (dt=  9.00): time 2027-01-03_04:07:33 on domain   2:    4.27957 elapsed se · memoria libera 6.1 GB
+15:09 avanzamento: Timing for main (dt=  9.00): time 2027-01-03_04:24:30 on domain   2:    4.22622 elapsed se · memoria libera 6.1 GB
+15:19 avanzamento: Timing for main (dt= 27.00): time 2027-01-03_04:41:24 on domain   1:   15.06473 elapsed se · memoria libera 6.0 GB
+15:29 avanzamento: Timing for main (dt=  9.00): time 2027-01-03_04:58:42 on domain   2:    4.24312 elapsed se · memoria libera 6.1 GB
+15:39 avanzamento: Timing for main (dt= 27.00): time 2027-01-03_05:15:18 on domain   1:   22.98533 elapsed se · memoria libera 6.4 GB
+15:49 avanzamento: Timing for main (dt= 27.00): time 2027-01-03_05:32:24 on domain   1:   14.84834 elapsed se · memoria libera 6.5 GB
+15:59 avanzamento: Timing for main (dt=  9.00): time 2027-01-03_05:49:51 on domain   2:    4.18750 elapsed se · memoria libera 6.1 GB
+16:09 avanzamento: Timing for main (dt= 27.00): time 2027-01-03_06:06:45 on domain   1:   15.07884 elapsed se · memoria libera 6.4 GB
+16:19 avanzamento: Timing for main (dt= 27.00): time 2027-01-03_06:23:51 on domain   1:   14.98254 elapsed se · memoria libera 6.0 GB
+16:29 avanzamento: Timing for main (dt=  9.00): time 2027-01-03_06:41:09 on domain   2:    4.15588 elapsed se · memoria libera 6.2 GB
+16:39 avanzamento: Timing for main (dt= 27.00): time 2027-01-03_06:58:01 on domain   1:   14.83344 elapsed se · memoria libera 6.0 GB
+16:49 avanzamento: Timing for main (dt= 26.42): time 2027-01-03_07:13:45 on domain   1:   14.71177 elapsed se · memoria libera 6.0 GB
+16:59 avanzamento: Timing for main (dt= 23.49): time 2027-01-03_07:29:46 on domain   1:   14.75645 elapsed se · memoria libera 6.0 GB
+17:09 avanzamento: Timing for main (dt=  7.51): time 2027-01-03_07:44:44 on domain   2:    4.05230 elapsed se · memoria libera 6.0 GB
+17:19 avanzamento: Timing for main (dt=  7.03): time 2027-01-03_07:59:34 on domain   2:    4.15492 elapsed se · memoria libera 6.4 GB
+17:29 avanzamento: Timing for main (dt= 21.49): time 2027-01-03_08:13:40 on domain   1:   14.54648 elapsed se · memoria libera 6.0 GB
+17:39 avanzamento: Timing for main (dt= 26.19): time 2027-01-03_08:28:15 on domain   1:   14.59246 elapsed se · memoria libera 6.0 GB
+17:49 avanzamento: Timing for main (dt= 21.79): time 2027-01-03_08:43:29 on domain   1:   14.55570 elapsed se · memoria libera 6.1 GB
+17:59 avanzamento: Timing for main (dt=  8.75): time 2027-01-03_08:59:28 on domain   2:    4.03236 elapsed se · memoria libera 6.1 GB
+18:09 avanzamento: Timing for main (dt= 23.15): time 2027-01-03_09:14:57 on domain   1:   16.47289 elapsed se · memoria libera 6.6 GB
+18:19 avanzamento: Timing for main (dt=  8.55): time 2027-01-03_09:31:31 on domain   2:    3.90365 elapsed se · memoria libera 6.0 GB
+18:29 avanzamento: Timing for main (dt=  9.00): time 2027-01-03_09:47:29 on domain   2:    4.00249 elapsed se · memoria libera 6.0 GB
+wrf: codice 0 in 16048 s
+Timing for Writing wrfout_d02_2027-01-03_10:00:03 for domain        2:    5.54311 elapsed seconds
+Timing for main (dt= 16.32): time 2027-01-03_10:00:00 on domain   1:   18.35873 elapsed seconds
+Timing for Writing wrfout_d01_2027-01-03_10:00:00 for domain        1:    1.71020 elapsed seconds
+d01 2027-01-03_10:00:00 wrf: SUCCESS COMPLETE WRF
+689169426 wrfout_d01_2027-01-03_00_00_00
+6173448109 wrfout_d02_2027-01-03_03_00_00
+fine: 16087 s

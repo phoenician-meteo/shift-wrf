@@ -32,6 +32,7 @@ FINESTRE = {
                       "dati": "tirreno-sud-palermo", "pezzi": 5},
     # 20/12 (Giano): il 1 km largo sulla Sicilia nord-occidentale (area di calcolo sicilia-no), in prova accanto a Kothon
     # 28/12 (Giano): tutta la Sicilia con lo Stretto e Pantelleria, area di calcolo sicilia-b, otto pezzi
+    # 1/1/2027 (Giano): dalla corsa del 2/1 la maglia è 1,2 km (sic-1200)
     "sicilia-largo": {"riq": (36.55, 38.95, 11.68, 15.88), "ris": "1km", "nome": "Phoenician 1 km", "px_km": 5.0, "freccia_km": 6.0,
                       "dati": "sicilia-b", "pezzi": 8},
     # Kothon a 333 m sul golfo (area di calcolo palermo, terzo dominio), per la regata del 13/12
@@ -42,6 +43,8 @@ FINESTRE = {
     "kothon-golfo": {"riq": (37.925, 38.32, 13.025, 13.62), "ris": "333m", "nome": "Kothon 333 m", "px_km": 24.0, "freccia_km": 1.0,
                      "dati": "palermo-largo", "pezzi": 4},
 }
+if dt.datetime.now(dt.timezone.utc).strftime("%Y%m%d%H") >= "2027010209":
+    FINESTRE["sicilia-largo"].update(ris="1p2km", nome="Phoenician 1,2 km", dati="sic-1200", pezzi=5)
 # per il flusso: area dei file, maglia, pezzi minimi di una corsa intera
 for _k, _v in FINESTRE.items():
     _v.setdefault("dati", _k)
@@ -231,7 +234,7 @@ def main():
     lat, lon = griglia(cfg["riq"], cfg["px_km"])
     terra = terra_fine(lat, lon)
     freccia_px = 0  # frecce nella pagina
-    passo_val = max(1, int(round(cfg["px_km"] * {"1km": 1.0, "3km": 3.0, "333m": 0.333}[cfg["ris"]])))
+    passo_val = max(1, int(round(cfg["px_km"] * {"1km": 1.0, "1p2km": 1.2, "3km": 3.0, "333m": 0.333}[cfg["ris"]])))
     c0 = dt.datetime.strptime(corsa, "%Y%m%d_%H")
     # Phoenician: dove due pezzi si toccano vale il pezzo dopo
     ore, raff = {}, {}

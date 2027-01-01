@@ -466,7 +466,7 @@ async function carica(l) {
     const c = await fetch(BASE + l.k + "/corse.json", { cache: "no-store" });
     if (c.ok) { l.corse = await c.json(); if (l.corse.length) return cambiaCorsa(l, "", true); }
     const r = await fetch(BASE + l.k + "/indice.json", { cache: "no-store" });   // la disposizione di prima, senza cartelle
-    if (r.ok) { l.indice = await r.json(); l.cartella = ""; passo(l); }
+    if (r.ok) { l.indice = await r.json(); l.cartella = ""; if (l.indice.nome) { l.nome = l.indice.nome; if (l.k === "sicilia-largo") l.corto = l.nome.replace("Phoenician ", ""); } passo(l); }
   } catch (e) { /* il livello resta spento */ }
 }
 function passo(l) {

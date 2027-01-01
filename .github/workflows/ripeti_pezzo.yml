@@ -20,7 +20,7 @@ jobs:
       github.event.workflow_run.run_attempt == 1 &&
       ((contains(github.event.workflow_run.display_title, '· eolie · corsa ') &&
         contains(github.event.workflow_run.display_title, '· 15 h · 2 dom · inviluppo no · grib si')) ||
-       ((contains(github.event.workflow_run.display_title, '· sicilia-b · corsa ') || contains(github.event.workflow_run.display_title, '· alto-tirreno · corsa ')) &&
+       ((contains(github.event.workflow_run.display_title, '· sicilia-b · corsa ') || contains(github.event.workflow_run.display_title, '· sic-1200 · corsa ') || contains(github.event.workflow_run.display_title, '· alto-tirreno · corsa ')) &&
         (contains(github.event.workflow_run.display_title, '· 10 h · 2 dom') || contains(github.event.workflow_run.display_title, '· 13 h · 2 dom')) &&
         !contains(github.event.workflow_run.display_title, 'variante')))
     runs-on: ubuntu-latest

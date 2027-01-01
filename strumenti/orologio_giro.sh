@@ -18,7 +18,8 @@ pronta() { local G ok t   # i dati ECMWF della corsa di oggi fino a +90
     ok=1; for t in sfc pl; do curl -sfI -m 30 -o /dev/null "$G/$oggi/00z/ifs/0p1/oper/${oggi}000000-90h-oper-fc-$t.index" || ok=0; done; [ $ok = 1 ] && return 0; done; return 1; }
 
 # 1. La Sicilia, appena ECMWF è pronto (di solito verso le 09:35 UTC)
-sic=no; grep -q "Prova WRF · sicilia-b · corsa $corsa +78 " "$T/l.txt" && sic=si
+# dal 2/1/2027 a 1,2 km (sic-1200, ultimo pezzo +75); la corsa del primo gennaio era già partita a 1 km (sicilia-b, +78)
+sic=no; grep -qE "Prova WRF · (sic-1200 · corsa $corsa \+75|sicilia-b · corsa $corsa \+78) " "$T/l.txt" && sic=si
 if [ $sic = no ] && [ "$ora" -ge 8 ] && ! incorso phoenician_largo && pronta; then
   fai gh workflow run phoenician_largo.yml -R "$R" --ref main -f corsa="$corsa"
 fi
@@ -38,12 +39,12 @@ if [ $sic = si ]; then
 else echo "$(date -u +%H:%M) $occ lavori in corso; la Sicilia di oggi non è ancora tutta lanciata"; fi
 
 # 3. Un pezzo di ogni giorno fallito si ripete una volta. Serve anche quando GitHub perde la macchina: il 30/12 «Ripeti pezzo» non era scattato.
-aree="sicilia-b tirreno-sud-palermo palermo-largo $(python3 -c "
+aree="sic-1200 sicilia-b tirreno-sud-palermo palermo-largo $(python3 -c "
 import sys; sys.path.insert(0,'strumenti'); import pezzi_da_lanciare as p; print(' '.join(x['nome'] for x in p.accese()))")"
 limite=$(date -u -d '20 hours ago' +%Y-%m-%dT%H:%M:%SZ); fermo=$(date -u -d '8 minutes ago' +%Y-%m-%dT%H:%M:%SZ)
 while IFS=$'\t' read -r id st co ten cr ag tit; do
   [ "$co" = failure ] && [ "$ten" = 1 ] && [[ "$cr" > "$limite" ]] && [[ "$ag" < "$fermo" ]] || continue
-  a=$(echo "$tit" | sed -n 's/^Prova WRF · \([^ ]*\) · .*/\1/p'); [[ " $aree " == *" $a "* ]] || continue; [[ "$tit" == *variante* ]] && continue
+  a=$(echo "$tit" | sed -n 's/^Prova WRF · \([^ ]*\) · .*/\1/p'); [[ " $aree " == *" $a "* ]] || continue; [[ "$tit" == *variante* || "$tit" == *"sic-1200 · corsa 20261231"* ]] && continue
   echo "fallito: $tit"; fai gh api -X POST "repos/$R/actions/runs/$id/rerun-failed-jobs" < /dev/null || true
 done < "$T/p.tsv"
 

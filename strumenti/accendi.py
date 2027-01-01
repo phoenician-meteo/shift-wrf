@@ -14,7 +14,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from pezzi_da_lanciare import RADICE, accese
 
 MACCHINE, VIA, CONTORNO = 18, 9 + 40 / 60, 0.35      # le ore fuori da WRF: preparazione, GRIB, salvataggi
-SICILIA = {"nome": "sicilia-b", "pezzi": {"inizi": list(range(12, 79, 6))}, "stima": {"minuti_a_pezzo": 283}}
+SICILIA = {"nome": "sic-1200", "pezzi": {"inizi": list(range(12, 76, 9))}, "stima": {"minuti_a_pezzo": 242}}
 
 
 def orari(aree):

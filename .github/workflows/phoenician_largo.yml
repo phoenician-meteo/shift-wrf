@@ -1,5 +1,7 @@
 name: Phoenician largo 1 km ogni giorno (prova)
 
+# 1/1/2027 (Giano «Va bene, partiamo»): maglie 3,6/1,2 km (sic-1200), otto pezzi da 13 ore, 9 buone: stesso vento entro 0,2-0,7 nodi, sette
+# giunte invece di undici, 32 ore di macchina invece di 58, e col vento forte un pezzo finisce in tempo. Il resto qui sotto è storia.
 # 29/12 (Giano «a me piacerebbe avere 3 giorni di previsione, non solo 2»): dodici pezzi, dalle 16 UTC del giorno della corsa
 # alle 16 UTC del terzo giorno dopo (72 ore). Partono prima i primi due giorni; se i posti non bastano, il terzo aspetta in coda.
 # 28/12 sera (Giano «puoi procedere su tutta la linea»): tutta la Sicilia, lo Stretto e Pantelleria (sicilia-b, 1 km 382 x 280).
@@ -22,7 +24,7 @@ name: Phoenician largo 1 km ogni giorno (prova)
 #
 # GitHub salta spesso i lanci a orario: se manca, si lancia a mano da Actions → "Phoenician largo 1 km ogni giorno (prova)".
 
-run-name: "Phoenician largo 1 km · ${{ inputs.corsa || 'corsa più recente' }}"
+run-name: "Phoenician largo, Sicilia · ${{ inputs.corsa || 'corsa più recente' }}"
 
 on:
   schedule:
@@ -47,9 +49,9 @@ jobs:
     env:
       GH_TOKEN: ${{ github.token }}
       CORSA: ${{ inputs.corsa }}
-      AREA_L: sicilia-b
+      AREA_L: sic-1200
     steps:
-      - name: Dodici pezzi del 1 km largo
+      - name: Otto pezzi della Sicilia a 1,2 km
         run: |
           set -u
           # 12/12: pronta se è completa sul sito ECMWF oppure sulla copia Google
@@ -82,13 +84,13 @@ jobs:
             [ "$occ" -le 12 ] && break
             echo "$(date -u +%H:%M) $occ lavori in corso: aspetto 10 minuti"; sleep 600
           done
-          for p in 12 18 24 30 36 42 48 54 60 66 72 78; do
+          for p in 12 21 30 39 48 57 66 75; do
             gh workflow run prova_wrf.yml -R "$GITHUB_REPOSITORY" --ref main \
-              -f area=$AREA_L -f corsa="$corsa" -f inizio=$p -f ore=10 -f max_dom=2 -f tardi=2:3 \
+              -f area=$AREA_L -f corsa="$corsa" -f inizio=$p -f ore=13 -f max_dom=2 -f tardi=2:3 \
               -f rilievo=copdem+default -f inviluppo=no -f costa=si -f grib=si -f domini_grib=2 -f avvio_grib=4 \
               -f macchina=github-arm
-            echo "- pezzo da +$p (buone da +$((p+4)) a +$((p+10)))" >> "$GITHUB_STEP_SUMMARY"
+            echo "- pezzo da +$p (buone da +$((p+4)) a +$((p+13)))" >> "$GITHUB_STEP_SUMMARY"
             sleep 3
           done
-          echo "### Phoenician largo 1 km, corsa $corsa: dodici pezzi lanciati" >> "$GITHUB_STEP_SUMMARY"
+          echo "### Phoenician, Sicilia a 1,2 km, corsa $corsa: otto pezzi lanciati" >> "$GITHUB_STEP_SUMMARY"
           # 31/12: le altre aree accese le lancia l'orologio (orologio.yml), sui posti liberi

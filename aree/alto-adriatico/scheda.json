@@ -1,6 +1,6 @@
 {
  "nome": "alto-adriatico",
- "stato": "disegnata",
+ "stato": "stretta",
  "fatta": "2027-01-01T18:03Z",
  "chiesto": {
   "riquadro": [
@@ -60,16 +60,18 @@
   ]
  },
  "pezzi": {
-  "ore": 16,
+  "ore": 13,
   "avvio": 4,
-  "buone": 12,
+  "buone": 9,
   "inizi": [
    12,
-   24,
-   36,
+   21,
+   30,
+   39,
    48,
-   60,
-   72
+   57,
+   66,
+   75
   ],
   "max_dom": 2,
   "tardi": "2:3",
@@ -80,13 +82,42 @@
    2.7,
    14.0
   ],
-  "minuti_a_pezzo": 225,
-  "lenta": 293,
-  "ore_macchina_al_giorno": 22.5,
+  "minuti_a_pezzo": 198,
+  "lenta": 258,
+  "ore_macchina_al_giorno": 26.4,
   "colonne": 66160
  },
- "misura": null,
+ "misura": {
+  "quando": "2027-01-01T22:37Z",
+  "corsa": "20270101_00",
+  "inizio": 12,
+  "ore": 16,
+  "minuti_wrf": 256,
+  "minuti_per_ora": [
+   3.2,
+   15.7
+  ],
+  "memoria_libera_gb": 8.3,
+  "note": [
+   "pezzi rifatti sui tempi veri: da 16 a 13 ore"
+  ]
+ },
  "release": "alto-adriatico",
  "ogni_giorno": false,
- "titolo": "Alto Adriatico"
+ "titolo": "Alto Adriatico",
+ "ultima_prova": {
+  "quando": "2027-01-01T22:37Z",
+  "corsa": "20270101_00",
+  "inizio": 12,
+  "ore": 16,
+  "minuti_wrf": 256,
+  "minuti_per_ora": [
+   3.2,
+   15.7
+  ],
+  "memoria_libera_gb": 8.3,
+  "note": [
+   "pezzi rifatti sui tempi veri: da 16 a 13 ore"
+  ]
+ }
 }

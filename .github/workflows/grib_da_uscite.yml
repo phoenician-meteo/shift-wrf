@@ -27,20 +27,14 @@ jobs:
           pip install --quiet numpy netCDF4 eccodes
       - run: |
           # solo i domini chiesti, a pezzi: le uscite intere pesano 9 GB
-          pip install --quiet remotezip
           id=$(gh api repos/$GITHUB_REPOSITORY/actions/runs/${{ inputs.lavoro }}/artifacts --jq '[.artifacts[]|select(.name|startswith("wrfout"))][0].id')
-          export U=$(curl -s -o /dev/null -w '%{redirect_url}' -H "Authorization: Bearer $GH_TOKEN" https://api.github.com/repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip)
-          python - <<'E'
-          import os
-          from remotezip import RemoteZip
-          d = [f"_d0{x}_" for x in "${{ inputs.domini }}".split(",")]
-          with RemoteZip(os.environ["U"]) as z:
-              for i in z.infolist():
-                  scelto = "wrfout" in i.filename and any(x in i.filename for x in d)
-                  print(i.filename, round(i.compress_size / 1e6), "MB", "preso" if scelto else "", flush=True)
-                  if scelto: z.extract(i, "uscite")
-          E
-          find uscite -name 'wrfout*' | head; d=$(dirname "$(find uscite -name 'wrfout_d0*' | head -1)")
+          # 1/1/2027: l'archivio non si legge più a pezzi; si scarica intero sul disco grande e si estraggono solo i domini chiesti
+          sudo mkdir -p /mnt/u && sudo chown $USER /mnt/u; df -h /mnt | tail -1
+          gh api repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip > /mnt/u/a.zip
+          mkdir -p /mnt/u/uscite; ln -s /mnt/u/uscite uscite
+          for x in $(echo "${{ inputs.domini }}" | tr , ' '); do unzip -o -q /mnt/u/a.zip "*wrfout_d0${x}_*" -d /mnt/u/uscite; done
+          rm /mnt/u/a.zip
+          find uscite/ -name 'wrfout*' | head; d=$(dirname "$(find uscite/ -name 'wrfout_d0*' | head -1)")
           mkdir -p grib && python strumenti/wrf_grib.py "$d" grib "${{ inputs.etichetta }}" "${{ inputs.domini }}" "${{ inputs.avvio }}"
           ls -l grib
           gh release view ${{ inputs.release }} >/dev/null 2>&1 || gh release create ${{ inputs.release }} --latest=false --title "Zone in prova" --notes "GRIB di zone in prova: non sono nella previsione di ogni giorno."

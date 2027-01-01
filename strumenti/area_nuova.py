@@ -147,7 +147,7 @@ def conto(d, veri):
 def pezzi(costo, giorni):
     """La durata di pezzo più lunga che sta nel tetto anche sulla macchina lenta. ECMWF dà i dati ogni 3 ore: si parte solo lì."""
     ore_tot = giorni * 24
-    for buone in (18, 12, 9, 6, 3):
+    for buone in (18, 15, 12, 9, 6, 3):
         ore = buone + AVVIO
         minuti = costo[0] * ore + (costo[1] * ore if len(costo) == 3 else 0) + costo[-1] * (ore - RITARDO)
         if minuti * LENTA <= TETTO_MIN:

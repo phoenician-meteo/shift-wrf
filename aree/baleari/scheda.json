@@ -60,15 +60,14 @@
   ]
  },
  "pezzi": {
-  "ore": 16,
+  "ore": 19,
   "avvio": 4,
-  "buone": 12,
+  "buone": 15,
   "inizi": [
    12,
-   24,
-   36,
-   48,
-   60,
+   27,
+   42,
+   57,
    72
   ],
   "max_dom": 2,
@@ -80,9 +79,9 @@
    2.6,
    12.1
   ],
-  "minuti_a_pezzo": 199,
-  "lenta": 259,
-  "ore_macchina_al_giorno": 19.9,
+  "minuti_a_pezzo": 243,
+  "lenta": 316,
+  "ore_macchina_al_giorno": 20.2,
   "colonne": 58370
  },
  "misura": {

@@ -41,12 +41,14 @@ def main():
     if m and somme.get(1) and somme.get(n) and not perche:
         ult = somme[n] / (ore - F.RITARDO) / 60                       # la maglia fine gira ore - 3
         resto = (somme[1] - somme[n]) / ore / 60                      # le altre girano sempre
-        mis.update(minuti_wrf=round(int(m.group(2)) / 60), minuti_per_ora=[round(resto, 1), round(ult, 1)],
+        if n == 1:                                                    # griglia unica: gira per tutto il pezzo
+            ult, resto = somme[1] / ore / 60, 0.0
+        mis.update(minuti_wrf=round(int(m.group(2)) / 60), minuti_per_ora=[round(ult, 1)] if n == 1 else [round(resto, 1), round(ult, 1)],
                    memoria_libera_gb=min(libera) if libera else None)
         # Una prova sola può capitare su una macchina veloce (il 30/12 lo stesso pezzo andava da 203 a 262 minuti):
         # la misura può accorciare i pezzi, mai allungarli. Il 29/12 un pezzo da 13 ore allungato così non è finito.
         st = s["stima"]["minuti_per_ora"]
-        ore2, buone, inizi, minuti = F.pezzi([max(resto, sum(st[:-1])), max(ult, st[-1])], s["chiesto"]["giorni"])
+        ore2, buone, inizi, minuti = F.pezzi([max(ult, st[-1])] if n == 1 else [max(resto, sum(st[:-1])), max(ult, st[-1])], s["chiesto"]["giorni"])
         s["stima"].update(minuti_a_pezzo=round(minuti), lenta=round(minuti * F.LENTA), ore_macchina_al_giorno=round(len(inizi) * minuti / 60, 1))
         if (ore2, inizi) != (s["pezzi"]["ore"], s["pezzi"]["inizi"]):
             perche.append(f"pezzi rifatti sui tempi veri: da {s['pezzi']['ore']} a {ore2} ore")

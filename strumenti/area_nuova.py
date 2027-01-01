@@ -81,6 +81,14 @@ def domini(riq, maglie, rr, fine):
     s, n, o, e = riq
     lat0, lon0 = round((s + n) / 2, 1), round((o + e) / 2, 4)
     yc = (y_merc(s, lat0) + y_merc(n, lat0)) / 2
+    if len(maglie) == 1:                                # griglia unica (1/1/2027, Egeo a 3 km): 10 celle di cornice intorno
+        dx = maglie[0]
+        nx = math.ceil(((e - o) * km_lon(lat0) + 20 * dx) / dx)
+        ny = math.ceil((y_merc(n, lat0) - y_merc(s, lat0) + 20 * dx) / dx)
+        mx, my = nx * dx / 2, ny * dx / 2
+        return [{"nx": nx, "ny": ny, "i": 1, "j": 1, "dx": dx, "km": [round(nx * dx), round(ny * dx)],
+                 "riquadro": [round(lat_merc(yc - my, lat0), 3), round(lat_merc(yc + my, lat0), 3),
+                              round(lon0 - mx / km_lon(lat0), 3), round(lon0 + mx / km_lon(lat0), 3)]}], lat0, lon0, round(lat_merc(yc, lat0), 4)
     dx1, dx2 = maglie[0], maglie[1]
     margine = 5 * dx2                                   # la cornice del 1 km non si pubblica
     largo = (e - o) * km_lon(lat0) + 2 * margine
@@ -124,15 +132,15 @@ def domini(riq, maglie, rr, fine):
 def passi(maglie, rr):
     """Passo di calcolo. Con due maglie si adatta da solo (fino a 9 s per km, come ogni giorno); con tre è fisso e corto,
     come Kothon: sotto il chilometro sui pendii ripidi il passo lungo non è mai stato provato."""
-    adatta = len(maglie) == 2
+    adatta = len(maglie) < 3
     base = int(6 * maglie[0])
-    rt = [1, rr[1]]
+    rt = [1] + rr[1:2]
     if len(maglie) == 3:
         p2 = base / rr[1]
         rt.append(max(rr[2], math.ceil(p2 / (4.5 * maglie[2]) - 0.02)))
     if adatta:                                          # il passo largo è un multiplo esatto di quello fine, se no WRF accorcia il fine
-        fino = int(9 * maglie[1])
-        veri = [float(fino * rr[1]), float(fino)]
+        fino = int(9 * maglie[-1])
+        veri = [float(fino * r) for r in (rr[1], 1)] if len(maglie) == 2 else [float(fino)]
     else:
         veri = [base, base / rt[1], base / rt[1] / rt[2]]
     return adatta, base, rt, veri
@@ -149,7 +157,7 @@ def pezzi(costo, giorni):
     ore_tot = giorni * 24
     for buone in (18, 15, 12, 9, 6, 3):
         ore = buone + AVVIO
-        minuti = costo[0] * ore + (costo[1] * ore if len(costo) == 3 else 0) + costo[-1] * (ore - RITARDO)
+        minuti = costo[0] * ore + (costo[1] * ore if len(costo) == 3 else 0) + (costo[-1] * (ore - RITARDO) if len(costo) > 1 else 0)
         if minuti * LENTA <= TETTO_MIN:
             n = math.ceil(ore_tot / buone)
             return ore, buone, [PRIMO + buone * k for k in range(n)], minuti
@@ -189,8 +197,8 @@ def scrivi(cart, d, maglie, rr, lat0, lon0, lat_c, adatta, base, rt):
         ing = riga(ing, "fine_input_stream", [0, 0, 2])
     if adatta:
         for c, v in (("starting_time_step", 6), ("max_time_step", 9), ("min_time_step", 3)):
-            fino = int(v * maglie[1] + 1e-6)
-            ing = riga(ing, c, [fino * rr[1], fino, -1])
+            fino = int(v * maglie[-1] + 1e-6)
+            ing = riga(ing, c, [fino * rr[1], fino, -1] if len(maglie) == 2 else [fino, fino, -1])
     else:
         ing = re.sub(r"(?m)^ (use_adaptive_time_step|step_to_output_time|target_cfl|target_hcfl|max_step_increase_pct|"
                      r"starting_time_step|max_time_step|min_time_step)\s*=.*\n", "", ing)
@@ -220,8 +228,8 @@ def main():
         ferma(f"{a.nome} è accesa ogni giorno: prima si spegne")
     riq = quattro(a.riquadro, "riquadro")
     maglie = [float(x) for x in a.maglie.split(",")]
-    if len(maglie) not in (2, 3):
-        ferma("le maglie sono due o tre")
+    if len(maglie) not in (1, 2, 3):
+        ferma("le maglie sono una, due o tre")
     if maglie[0] > 4:
         ferma("la maglia larga sta sotto i 4 km: sopra servirebbe la convezione parametrizzata, che qui è spenta")
     if len(maglie) == 3 and not a.fine:
@@ -237,7 +245,7 @@ def main():
     if colonne > COLONNE_MAX:
         ferma(f"{colonne} colonne: oltre {COLONNE_MAX} la memoria non basta. Stringi il riquadro o allarga la maglia")
     ore, buone, inizi, minuti = pezzi(costo, a.giorni)
-    d1, d2 = d[0]["riquadro"], d[1]["riquadro"]
+    d1, d2 = d[0]["riquadro"], d[min(1, len(d) - 1)]["riquadro"]
     ecmwf = [math.floor(d1[0] - 1), math.ceil(d1[1] + 1), math.floor(d1[2] - 1), math.ceil(d1[3] + 1)]
     dati = [math.floor(d2[0] * 10 - 2) / 10, math.ceil(d2[1] * 10 + 2) / 10, math.floor(d2[2] * 10 - 2) / 10, math.ceil(d2[3] * 10 + 2) / 10]
     wps_suo = not (d1[0] > WPS_TIRRENO[0] and d1[1] < WPS_TIRRENO[1] and d1[2] > WPS_TIRRENO[2] and d1[3] < WPS_TIRRENO[3])
@@ -246,8 +254,8 @@ def main():
               "chiesto": {"riquadro": list(riq), "maglie_km": maglie, "fine": list(fine) if fine else None, "giorni": a.giorni},
               "domini": [{"maglia_km": k["dx"], "celle": [k["nx"], k["ny"]], "km": k["km"], "riquadro": k["riquadro"]} for k in d],
               "passo": {"adattivo": adatta, "secondi": [round(x, 2) for x in veri]},
-              "pezzi": {"ore": ore, "avvio": AVVIO, "buone": buone, "inizi": inizi, "max_dom": len(d), "tardi": f"{len(d)}:{RITARDO}",
-                        "domini_grib": "2" if len(d) == 2 else "2,3"},
+              "pezzi": {"ore": ore, "avvio": AVVIO, "buone": buone, "inizi": inizi, "max_dom": len(d), "tardi": f"{len(d)}:{RITARDO}" if len(d) > 1 else "",
+                        "domini_grib": {1: "1", 2: "2", 3: "2,3"}[len(d)]},
               "stima": {"minuti_per_ora": [round(x, 1) for x in costo], "minuti_a_pezzo": round(minuti), "lenta": round(minuti * LENTA),
                         "ore_macchina_al_giorno": round(len(inizi) * minuti / 60, 1), "colonne": colonne},
               "misura": None, "release": a.nome, "ogni_giorno": False}

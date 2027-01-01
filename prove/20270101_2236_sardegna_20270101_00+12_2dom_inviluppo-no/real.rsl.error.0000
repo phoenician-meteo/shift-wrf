@@ -1,0 +1,110 @@
+taskid: 0 hostname: 15516e051c85
+ module_io_quilt_old.F        2931 T
+ Ntasks in X            2 , ntasks in Y            2
+  Domain # 1: dx =  3600.000 m
+  Domain # 2: dx =  1200.000 m
+--- WARNING: MYNN is set to mix scalars, turning off scalar_pblmix
+REAL_EM V4.8.1 PREPROCESSOR
+git commit e209f84a1a811424990a8f2f373a0b77c0d35f0d
+ *************************************
+ Parent domain
+ ids,ide,jds,jde            1         123           1         178
+ ims,ime,jms,jme           -4          68          -4          96
+ ips,ipe,jps,jpe            1          61           1          89
+ *************************************
+DYNAMICS OPTION: Eulerian Mass Coordinate
+   alloc_space_field: domain            1 ,             298348444  bytes allocated
+d01 2027-01-01_12:00:00  Yes, this special data is acceptable to use: OUTPUT FROM METGRID V4.7.0
+d01 2027-01-01_12:00:00  Input data is acceptable to use: met_em.d01.2027-01-01_12:00:00.nc
+ metgrid input_wrf.F first_date_input = 2027-01-01_12:00:00
+ metgrid input_wrf.F first_date_nml = 2027-01-01_12:00:00
+d01 2027-01-01_12:00:00 Timing for input          0 s.
+d01 2027-01-01_12:00:00          flag_soil_layers read from met_em file is  1
+Max map factor in domain 1 =  1.05. Scale the dt in the model accordingly.
+Using sfcprs3 to compute psfc
+d01 2027-01-01_12:00:00 No average surface temperature for use with inland lakes
+ Assume non-RUC LSM input
+ from Noah to RUC - compute Noah bucket
+d01 2027-01-01_12:00:00 forcing artificial silty clay loam at   74 points, out of   5429
+d01 2027-01-01_12:00:00 Timing for processing          0 s.
+d01 2027-01-01_12:00:00 Timing for output          1 s.
+d01 2027-01-01_12:00:00 Timing for loop #    1 =          1 s.
+d01 2027-01-01_15:00:00  Yes, this special data is acceptable to use: OUTPUT FROM METGRID V4.7.0
+d01 2027-01-01_15:00:00  Input data is acceptable to use: met_em.d01.2027-01-01_15:00:00.nc
+ metgrid input_wrf.F first_date_input = 2027-01-01_15:00:00
+ metgrid input_wrf.F first_date_nml = 2027-01-01_12:00:00
+d01 2027-01-01_15:00:00 Timing for input          0 s.
+d01 2027-01-01_15:00:00          flag_soil_layers read from met_em file is  1
+Using sfcprs3 to compute psfc
+d01 2027-01-01_15:00:00 No average surface temperature for use with inland lakes
+ Assume non-RUC LSM input
+ from Noah to RUC - compute Noah bucket
+d01 2027-01-01_15:00:00 Timing for processing          0 s.
+d01 2027-01-01_15:00:00 Timing for output          0 s.
+d01 2027-01-01_15:00:00 Timing for loop #    2 =          0 s.
+d01 2027-01-01_18:00:00  Yes, this special data is acceptable to use: OUTPUT FROM METGRID V4.7.0
+d01 2027-01-01_18:00:00  Input data is acceptable to use: met_em.d01.2027-01-01_18:00:00.nc
+ metgrid input_wrf.F first_date_input = 2027-01-01_18:00:00
+ metgrid input_wrf.F first_date_nml = 2027-01-01_12:00:00
+d01 2027-01-01_18:00:00 Timing for input          0 s.
+d01 2027-01-01_18:00:00          flag_soil_layers read from met_em file is  1
+Using sfcprs3 to compute psfc
+d01 2027-01-01_18:00:00 No average surface temperature for use with inland lakes
+ Assume non-RUC LSM input
+ from Noah to RUC - compute Noah bucket
+d01 2027-01-01_18:00:00 Timing for processing          0 s.
+d01 2027-01-01_18:00:00 Timing for output          0 s.
+d01 2027-01-01_18:00:00 Timing for loop #    3 =          0 s.
+d01 2027-01-01_21:00:00  Yes, this special data is acceptable to use: OUTPUT FROM METGRID V4.7.0
+d01 2027-01-01_21:00:00  Input data is acceptable to use: met_em.d01.2027-01-01_21:00:00.nc
+ metgrid input_wrf.F first_date_input = 2027-01-01_21:00:00
+ metgrid input_wrf.F first_date_nml = 2027-01-01_12:00:00
+d01 2027-01-01_21:00:00 Timing for input          0 s.
+d01 2027-01-01_21:00:00          flag_soil_layers read from met_em file is  1
+Using sfcprs3 to compute psfc
+d01 2027-01-01_21:00:00 No average surface temperature for use with inland lakes
+ Assume non-RUC LSM input
+ from Noah to RUC - compute Noah bucket
+d01 2027-01-01_21:00:00 Timing for processing          0 s.
+d01 2027-01-01_21:00:00 Timing for output          1 s.
+d01 2027-01-01_21:00:00 Timing for loop #    4 =          1 s.
+d01 2027-01-02_00:00:00  Yes, this special data is acceptable to use: OUTPUT FROM METGRID V4.7.0
+d01 2027-01-02_00:00:00  Input data is acceptable to use: met_em.d01.2027-01-02_00:00:00.nc
+ metgrid input_wrf.F first_date_input = 2027-01-02_00:00:00
+ metgrid input_wrf.F first_date_nml = 2027-01-01_12:00:00
+d01 2027-01-02_00:00:00 Timing for input          0 s.
+d01 2027-01-02_00:00:00          flag_soil_layers read from met_em file is  1
+Using sfcprs3 to compute psfc
+d01 2027-01-02_00:00:00 No average surface temperature for use with inland lakes
+ Assume non-RUC LSM input
+ from Noah to RUC - compute Noah bucket
+d01 2027-01-02_00:00:00 Timing for processing          0 s.
+d01 2027-01-02_00:00:00 Timing for output          0 s.
+d01 2027-01-02_00:00:00 Timing for loop #    5 =          0 s.
+ *************************************
+ Nesting domain
+ ids,ide,jds,jde            1         217           1         382
+ ims,ime,jms,jme           -4         120          -4         201
+ ips,ipe,jps,jpe            1         108           1         191
+ INTERMEDIATE domain
+ ids,ide,jds,jde           24         101          24         156
+ ims,ime,jms,jme           19          71          19          99
+ ips,ipe,jps,jpe           22          61          22          89
+ *************************************
+d01 2027-01-02_00:00:00  alloc_space_field: domain            2 ,              60170688  bytes allocated
+d01 2027-01-02_00:00:00  alloc_space_field: domain            2 ,            1008642584  bytes allocated
+d02 2027-01-01_15:00:00  Yes, this special data is acceptable to use: OUTPUT FROM METGRID V4.7.0
+d02 2027-01-01_15:00:00  Input data is acceptable to use: met_em.d02.2027-01-01_15:00:00.nc
+ metgrid input_wrf.F first_date_input = 2027-01-01_15:00:00
+ metgrid input_wrf.F first_date_nml = 2027-01-01_12:00:00
+d02 2027-01-01_15:00:00 Timing for input          0 s.
+d02 2027-01-01_15:00:00          flag_soil_layers read from met_em file is  1
+Using sfcprs3 to compute psfc
+d02 2027-01-01_15:00:00 No average surface temperature for use with inland lakes
+ Assume non-RUC LSM input
+ from Noah to RUC - compute Noah bucket
+d02 2027-01-01_15:00:00 forcing artificial silty clay loam at  665 points, out of  20628
+d02 2027-01-01_15:00:00 Timing for processing          0 s.
+d02 2027-01-01_15:00:00 Timing for output          3 s.
+d02 2027-01-01_15:00:00 Timing for loop #    1 =          4 s.
+d01 2027-01-02_00:00:00 real_em: SUCCESS COMPLETE REAL_EM INIT

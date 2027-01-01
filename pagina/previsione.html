@@ -466,10 +466,11 @@ async function carica(l) {
     const c = await fetch(BASE + l.k + "/corse.json", { cache: "no-store" });
     if (c.ok) { l.corse = await c.json(); if (l.corse.length) return cambiaCorsa(l, "", true); }
     const r = await fetch(BASE + l.k + "/indice.json", { cache: "no-store" });   // la disposizione di prima, senza cartelle
-    if (r.ok) { l.indice = await r.json(); l.cartella = ""; if (l.indice.nome) { l.nome = l.indice.nome; if (l.k === "sicilia-largo") l.corto = l.nome.replace("Phoenician ", ""); } passo(l); }
+    if (r.ok) { l.indice = await r.json(); l.cartella = ""; passo(l); }
   } catch (e) { /* il livello resta spento */ }
 }
 function passo(l) {
+  if (l.k === "sicilia-largo" && l.indice.nome) { l.nome = l.indice.nome; l.corto = l.nome.replace("Phoenician ", ""); }   // 1 km fino alla corsa del 1/1/2027, poi 1,2
   const o = l.indice.ore; let p = Infinity;
   for (let k = 1; k < o.length; k++) p = Math.min(p, ms(o[k].ora) - ms(o[k - 1].ora));
   l.passo = isFinite(p) ? p : 3600e3;

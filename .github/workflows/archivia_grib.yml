@@ -33,7 +33,7 @@ jobs:
           for r in open("a.tsv"):
               n = r.split("\t")[0]
               g = re.search(r"_(\d{8})_\d\d_", n)
-              m = re.match(r"^phoenician_(palermo-largo|tirreno-sud-palermo|sicilia-b|sicilia-nord|sic-1200)_\d{8}_\d\d_h\d+_", n)
+              m = re.match(r"^(?:meteo_)?phoenician_(palermo-largo|tirreno-sud-palermo|sicilia-b|sicilia-nord|sic-1200)_\d{8}_\d\d_h\d+_", n)
               if g and (re.search(filtro, n) if filtro else (m and g.group(1) < lim)):
                   d = g.group(1)
                   print(n, f"archivio-grib-{d[:4]}-{d[4:6]}-{'a' if d[6:] < '16' else 'b'}", sep="\t")

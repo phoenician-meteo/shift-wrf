@@ -288,6 +288,12 @@ def main():
             "passo_gradi": (lons_u[1] - lons_u[0]) / 1e6, "punti": [len(lons_u), len(lats_u)],
             "scarto_massimo": {k: round(v, 3) for k, v in scarti.items()}, "vento_10m": vento,
         })
+    # 1/1/2027: neve, pioggia e temporali in un file a parte (meteo_phoenician_...). Se qualcosa va storto il vento esce lo stesso.
+    try:
+        import meteo_grib
+        meteo_grib.scrivi(cartella, uscita, nome, domini, avvio)
+    except Exception as e:
+        print(f"::warning::GRIB meteo non scritto: {type(e).__name__}: {e}")
     with open(os.path.join(uscita, "resoconto.json"), "w") as f:
         json.dump(resoconto, f, indent=1)
     righe = ["| file | MB | punti | passo | riquadro | minuti | scarto vento |", "|---|---|---|---|---|---|---|"]

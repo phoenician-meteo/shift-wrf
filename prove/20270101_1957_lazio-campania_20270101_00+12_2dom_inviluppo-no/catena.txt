@@ -1,0 +1,88 @@
+dati fissi in /lavoro/geog/WPS_GEOG/; risoluzione del rilievo dei domini fini: copdem+default; partenza ritardata: 2:3
+geogrid: codice 0 in 9 s
+!  Successful completion of geogrid.        !
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+geo_em.d01.nc
+geo_em.d02.nc
+# Costa e uso del suolo da WorldCover
+
+| File | Maglia | Celle coperte | Cambiate in terra | Cambiate in mare | Terra falsa prima → dopo | Mare falso prima → dopo |
+|---|---|---|---|---|---|---|
+| geo_em.d01.nc | 3600 m | – | saltato (maglia larga) | | | |
+| geo_em.d02.nc | 1200 m | 64584 di 64584 | 220 | 186 | 57 → 0 | 58 → 0 |
+
+Terra falsa: celle segnate terra con il centro in mare vero a più di mezza maglia dalla costa (la prova di Fable chiede 0 dopo). Mare falso: il contrario.
+metgrid: codice 0 in 9 s
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+Note: The following floating-point exceptions are signalling: IEEE_OVERFLOW_FLAG
+met_em.d01.2027-01-01_12:00:00.nc
+met_em.d01.2027-01-01_15:00:00.nc
+met_em.d01.2027-01-01_18:00:00.nc
+met_em.d01.2027-01-01_21:00:00.nc
+met_em.d01.2027-01-02_00:00:00.nc
+met_em.d01.2027-01-02_03:00:00.nc
+met_em.d02.2027-01-01_15:00:00.nc
+met_em.d02.2027-01-01_18:00:00.nc
+met_em.d02.2027-01-01_21:00:00.nc
+met_em.d02.2027-01-02_00:00:00.nc
+met_em.d02.2027-01-02_03:00:00.nc
+livelli di metgrid: 15
+processori: 4
+ulimit -s non cambiato
+/lavoro/repo/strumenti/catena.sh: line 49: ulimit: stack size: cannot modify limit: Operation not permitted
+real: codice 0 in 7 s
+d02 2027-01-01_15:00:00 Timing for loop #    1 =          3 s.
+d01 2027-01-02_03:00:00 real_em: SUCCESS COMPLETE REAL_EM INIT
+17:47 avanzamento: Timing for main (dt= 30.00): time 2027-01-01_15:06:30 on domain   1:    9.75023 elapsed se · memoria libera 7.5 GB
+17:57 avanzamento: Timing for main (dt= 30.00): time 2027-01-01_15:34:00 on domain   1:    9.65472 elapsed se · memoria libera 7.5 GB
+18:07 avanzamento: Timing for main (dt= 30.00): time 2027-01-01_16:03:00 on domain   1:    9.61102 elapsed se · memoria libera 7.6 GB
+18:17 avanzamento: Timing for main (dt= 30.00): time 2027-01-01_16:32:07 on domain   1:    9.56890 elapsed se · memoria libera 7.5 GB
+18:27 avanzamento: Timing for main (dt=  9.40): time 2027-01-01_17:00:48 on domain   2:    2.65127 elapsed se · memoria libera 7.3 GB
+18:37 avanzamento: Timing for main (dt= 30.00): time 2027-01-01_17:29:27 on domain   1:   10.00724 elapsed se · memoria libera 7.3 GB
+18:47 avanzamento: Timing for main (dt= 30.00): time 2027-01-01_17:58:27 on domain   1:    9.89046 elapsed se · memoria libera 7.4 GB
+18:57 avanzamento: Timing for main (dt= 27.93): time 2027-01-01_18:26:01 on domain   1:    9.96616 elapsed se · memoria libera 7.5 GB
+19:07 avanzamento: Timing for main (dt=  8.76): time 2027-01-01_18:52:02 on domain   2:    2.72228 elapsed se · memoria libera 7.3 GB
+19:17 avanzamento: Timing for main (dt= 25.17): time 2027-01-01_19:16:32 on domain   1:    9.95903 elapsed se · memoria libera 7.3 GB
+19:27 avanzamento: Timing for main (dt=  8.22): time 2027-01-01_19:40:25 on domain   2:    2.76435 elapsed se · memoria libera 7.3 GB
+19:37 avanzamento: Timing for main (dt= 24.27): time 2027-01-01_20:03:14 on domain   1:   10.14052 elapsed se · memoria libera 7.3 GB
+19:47 avanzamento: Timing for main (dt=  7.85): time 2027-01-01_20:26:08 on domain   2:    2.69774 elapsed se · memoria libera 7.5 GB
+wrf: codice 139 in 8314 s
+Timing for main (dt= 22.82): time 2027-01-01_20:44:15 on domain   1:    9.90896 elapsed seconds
+Timing for main (dt=  9.93): time 2027-01-01_20:44:25 on domain   2:    2.81940 elapsed seconds
+Timing for main (dt=  9.93): time 2027-01-01_20:44:35 on domain   2:    2.77129 elapsed seconds
+Timing for main (dt= 19.85): time 2027-01-01_20:44:35 on domain   1:    7.35622 elapsed seconds
+374860687 wrfout_d01_2027-01-01_12_00_00
+3342328608 wrfout_d02_2027-01-01_15_00_00
+wrf non è riuscito
+== rsl.error.0000
+Timing for main (dt=  9.93): time 2027-01-01_20:44:25 on domain   2:    2.81940 elapsed seconds
+Timing for main (dt=  9.93): time 2027-01-01_20:44:35 on domain   2:    2.77129 elapsed seconds
+Timing for main (dt= 19.85): time 2027-01-01_20:44:35 on domain   1:    7.35622 elapsed seconds
+== rsl.error.0001
+WRF TILE   1 IS    139 IE    277 JS      1 JE    117
+WRF NUMBER OF TILES =   1
+d01 2027-01-01_18:00:00  Input data is acceptable to use:
+== rsl.error.0002
+WRF TILE   1 IS      1 IE    138 JS    118 JE    235
+WRF NUMBER OF TILES =   1
+d01 2027-01-01_18:00:00  Input data is acceptable to use:
+== rsl.error.0003
+d01 2027-01-01_20:44:35+07/50            2  points exceeded v_cfl = 2 in domain d01 at time 2027-01-01_20:44:35+07/50 hours
+d01 2027-01-01_20:44:35+07/50 Max   W:     74     83      3 W:   -3.80  w-cfl:    2.16  dETA:    0.00
+Program received signal SIGSEGV: Segmentation fault - invalid memory reference.
+Backtrace for this error:
+#8  0xab49e57cacb7 in __module_integrate_MOD_integrate
+#9  0xab49e57ba173 in __module_wrf_top_MOD_wrf_run
+#10  0xab49e57b977b in main
+ starting wrf task            2  of            4
+ starting wrf task            1  of            4
+ starting wrf task            0  of            4
+ starting wrf task            3  of            4
+--------------------------------------------------------------------------
+Primary job  terminated normally, but 1 process returned
+a non-zero exit code. Per user-direction, the job has been aborted.
+--------------------------------------------------------------------------
+--------------------------------------------------------------------------
+mpirun noticed that process rank 3 with PID 0 on node 9d019a2437d1 exited on signal 11 (Segmentation fault).
+--------------------------------------------------------------------------
+fine: 8349 s

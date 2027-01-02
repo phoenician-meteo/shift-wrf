@@ -31,7 +31,7 @@
  time_step                = 21,
  max_dom                  = {MAX_DOM},
  e_we                     = 123, 217, 31,
- e_sn                     = 178, 382, 31,
+ e_sn                     = 169, 355, 31,
  e_vert                   = 50, 50, 50,
  auto_levels_opt          = 2,
  dzbot                    = 20.,

@@ -1,11 +1,11 @@
 {
  "nome": "sardegna",
- "stato": "stretta",
- "fatta": "2027-01-01T17:59Z",
+ "stato": "disegnata",
+ "fatta": "2027-01-02T13:19Z",
  "chiesto": {
   "riquadro": [
    38.5,
-   42.5,
+   42.2,
    7.6,
    10.5
   ],
@@ -21,34 +21,34 @@
    "maglia_km": 3.6,
    "celle": [
     122,
-    177
+    168
    ],
    "km": [
     439,
-    637
+    605
    ],
    "riquadro": [
-    37.605,
-    43.333,
-    6.452,
-    11.648
+    37.6,
+    43.041,
+    6.456,
+    11.644
    ]
   },
   {
    "maglia_km": 1.2,
    "celle": [
     216,
-    381
+    354
    ],
    "km": [
     259,
-    457
+    425
    ],
    "riquadro": [
-    38.443,
-    42.553,
-    7.517,
-    10.583
+    38.437,
+    42.259,
+    7.519,
+    10.581
    ]
   }
  ],
@@ -60,34 +60,22 @@
   ]
  },
  "pezzi": {
-  "ore": 7,
+  "ore": 10,
   "avvio": 4,
-  "buone": 3,
+  "buone": 6,
   "inizi": [
    12,
-   15,
    18,
-   21,
    24,
-   27,
    30,
-   33,
    36,
-   39,
    42,
-   45,
    48,
-   51,
    54,
-   57,
    60,
-   63,
    66,
-   69,
    72,
-   75,
-   78,
-   81
+   78
   ],
   "max_dom": 2,
   "tardi": "2:3",
@@ -95,45 +83,15 @@
  },
  "stima": {
   "minuti_per_ora": [
-   3.8,
-   22.7
+   3.6,
+   21.1
   ],
-  "minuti_a_pezzo": 159,
-  "lenta": 206,
-  "ore_macchina_al_giorno": 63.4,
-  "colonne": 103890
+  "minuti_a_pezzo": 184,
+  "lenta": 239,
+  "ore_macchina_al_giorno": 36.8,
+  "colonne": 96960
  },
- "misura": {
-  "quando": "2027-01-01T22:37Z",
-  "corsa": "20270101_00",
-  "inizio": 12,
-  "ore": 10,
-  "minuti_wrf": 267,
-  "minuti_per_ora": [
-   5.5,
-   30.0
-  ],
-  "memoria_libera_gb": 5.8,
-  "note": [
-   "pezzi rifatti sui tempi veri: da 10 a 7 ore"
-  ]
- },
+ "misura": null,
  "release": "sardegna",
- "ogni_giorno": false,
- "titolo": "Sardegna",
- "ultima_prova": {
-  "quando": "2027-01-01T22:37Z",
-  "corsa": "20270101_00",
-  "inizio": 12,
-  "ore": 10,
-  "minuti_wrf": 267,
-  "minuti_per_ora": [
-   5.5,
-   30.0
-  ],
-  "memoria_libera_gb": 5.8,
-  "note": [
-   "pezzi rifatti sui tempi veri: da 10 a 7 ore"
-  ]
- }
+ "ogni_giorno": false
 }

@@ -1,0 +1,93 @@
+{
+ "nome": "ligure-1200",
+ "stato": "disegnata",
+ "fatta": "2027-01-02T10:15Z",
+ "chiesto": {
+  "riquadro": [
+   42.2,
+   44.6,
+   8.1,
+   11.65
+  ],
+  "maglie_km": [
+   3.6,
+   1.2
+  ],
+  "fine": null,
+  "giorni": 3
+ },
+ "domini": [
+  {
+   "maglia_km": 3.6,
+   "celle": [
+    133,
+    128
+   ],
+   "km": [
+    479,
+    461
+   ],
+   "riquadro": [
+    41.305,
+    45.448,
+    6.911,
+    12.839
+   ]
+  },
+  {
+   "maglia_km": 1.2,
+   "celle": [
+    249,
+    234
+   ],
+   "km": [
+    299,
+    281
+   ],
+   "riquadro": [
+    42.136,
+    44.661,
+    8.026,
+    11.724
+   ]
+  }
+ ],
+ "passo": {
+  "adattivo": true,
+  "secondi": [
+   30.0,
+   10.0
+  ]
+ },
+ "pezzi": {
+  "ore": 13,
+  "avvio": 4,
+  "buone": 9,
+  "inizi": [
+   12,
+   21,
+   30,
+   39,
+   48,
+   57,
+   66,
+   75
+  ],
+  "max_dom": 2,
+  "tardi": "2:3",
+  "domini_grib": "2"
+ },
+ "stima": {
+  "minuti_per_ora": [
+   3.0,
+   16.1
+  ],
+  "minuti_a_pezzo": 200,
+  "lenta": 260,
+  "ore_macchina_al_giorno": 26.6,
+  "colonne": 75290
+ },
+ "misura": null,
+ "release": "ligure-1200",
+ "ogni_giorno": false
+}

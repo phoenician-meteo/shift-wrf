@@ -1,0 +1,28 @@
+Processing domain 1 of 2
+ Processing 2027-01-04_18
+    ECMWF
+ Processing 2027-01-04_21
+    ECMWF
+ Processing 2027-01-05_00
+    ECMWF
+ Processing 2027-01-05_03
+    ECMWF
+ Processing 2027-01-05_06
+    ECMWF
+ Processing 2027-01-05_09
+    ECMWF
+Processing domain 2 of 2
+ Processing 2027-01-04_21
+    ECMWF
+ Processing 2027-01-05_00
+    ECMWF
+ Processing 2027-01-05_03
+    ECMWF
+ Processing 2027-01-05_06
+    ECMWF
+ Processing 2027-01-05_09
+    ECMWF
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+!  Successful completion of metgrid.  !
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+Note: The following floating-point exceptions are signalling: IEEE_OVERFLOW_FLAG

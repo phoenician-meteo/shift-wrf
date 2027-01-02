@@ -1,0 +1,663 @@
+taskid: 0 hostname: 5d73dc252352
+ module_io_quilt_old.F        2931 F
+Quilting with   1 groups of   0 I/O tasks.
+ Ntasks in X            2 , ntasks in Y            2
+  Domain # 1: dx =  3000.000 m
+  Domain # 2: dx =  1000.000 m
+--- WARNING: MYNN is set to mix scalars, turning off scalar_pblmix
+WRF V4.8.1 MODEL
+git commit e209f84a1a811424990a8f2f373a0b77c0d35f0d
+ *************************************
+ Parent domain
+ ids,ide,jds,jde            1         160           1         153
+ ims,ime,jms,jme           -4          87          -4          83
+ ips,ipe,jps,jpe            1          80           1          76
+ *************************************
+DYNAMICS OPTION: Eulerian Mass Coordinate
+   alloc_space_field: domain            1 ,             305295148  bytes allocated
+  med_initialdata_input: calling input_input
+   Input data is acceptable to use: wrfinput_d01
+ CURRENT DATE          = 2027-01-05_00:00:00
+ SIMULATION START DATE = 2027-01-05_00:00:00
+Timing for processing wrfinput file (stream 0) for domain        1:    0.37974 elapsed seconds
+Max map factor in domain 1 =  1.04. Scale the dt in the model accordingly.
+ Climate GHG input from file from year         1765  to         2499
+ CO2   range =    277.91300000000001        579.26400000000001       ppm
+ N2O   range =    274.37200000000001        359.79800000000000       ppb
+ CH4   range =    738.98599999999999        997.31100000000004       ppb
+ CFC11 range =    0.0000000000000000        1.4000000000000000E-002  ppt
+ CFC12 range =    0.0000000000000000        2.8809999999999998       ppt
+ Normal ending of CAMtr_volume_mixing_ratio file
+ GHG annual values from CAM trace gas file
+ Year =         2027 , Julian day =            5
+ CO2   =    4.3369649206550782E-004  volume mixing ratio
+ N2O   =    3.3723055210892987E-007  volume mixing ratio
+ CH4   =    1.9743766976135900E-006  volume mixing ratio
+ CFC11 =    2.0008182110922489E-010  volume mixing ratio
+ CFC12 =    4.6443408032089836E-010  volume mixing ratio
+INPUT LandUse = "MODIFIED_IGBP_MODIS_NOAH"
+ LANDUSE TYPE = "MODIFIED_IGBP_MODIS_NOAH" FOUND          61  CATEGORIES           2  SEASONS WATER CATEGORY =           17  SNOW CATEGORY =           15
+Climatological albedo is used instead of table values
+initialize three lsm related tables
+ INPUT VEGPARM FOR MODI-RUC
+ VEGPARM FOR USGS     FOUND          27  CATEGORIES
+ Skipping USGS     table
+ VEGPARM FOR MODIFIED FOUND          20  CATEGORIES
+ Skipping MODIFIED table
+ VEGPARM FOR NLCD40   FOUND          40  CATEGORIES
+ Skipping NLCD40   table
+ VEGPARM FOR USGS-RUC FOUND          28  CATEGORIES
+ Skipping USGS-RUC table
+ VEGPARM FOR MODI-RUC FOUND          21  CATEGORIES
+ Found MODI-RUC table
+ Reading MODI-RUC table
+ INPUT SOIL TEXTURE CLASSIFICATION = STAS-RUC
+ SOIL TEXTURE CLASSIFICATION = STAS-RUC FOUND          19  CATEGORIES
+ThompMP: computing qr_acr_qg table: qr_acr_qg_V4.dat
+Timing for table computation qr_acr_qg_V4.dat:   75.86703 elapsed seconds
+Writing qr_acr_qg_V4.dat     in Thompson MP init
+ThompMP: computing qr_acr_qs
+Writing qr_acr_qsV2.dat in Thompson MP init
+ThompMP: computing freezeH2O
+Writing freezeH2O.dat in Thompson MP init
+Timing for Writing wrfout_d01_2027-01-05_00:00:00 for domain        1:    0.96268 elapsed seconds
+d01 2027-01-05_00:00:00  Input data is acceptable to use: wrfbdy_d01
+Timing for processing lateral boundary for domain        1:    0.09331 elapsed seconds
+ Tile Strategy is not specified. Assuming 1D-Y
+WRF TILE   1 IS      1 IE     80 JS      1 JE     76
+WRF NUMBER OF TILES =   1
+d01 2027-01-05_00:00:00  ----------------------------------------
+d01 2027-01-05_00:00:00  W-DAMPING  BEGINS AT W-COURANT NUMBER =    1.00000000
+d01 2027-01-05_00:00:00  ----------------------------------------
+d01 2027-01-05_00:00:00  -- BEGIN WW_SPLIT INFO ----------------------------------------
+d01 2027-01-05_00:00:00  RK_STEP ##           3
+d01 2027-01-05_00:00:00  IMS:IME     /  JME:JME               -4          87          -4          83
+d01 2027-01-05_00:00:00  ISTART:IEND / JSTART:JEND             0          81           0          77
+d01 2027-01-05_00:00:00  KMS:KME     /   KDS:KDE    KTS:KTE              1          50           1          50           1          50
+d01 2027-01-05_00:00:00  ----------------------------------------
+d01 2027-01-05_00:00:00  WW_SPLIT:  ZADVECT_IMPLICT =            1
+d01 2027-01-05_00:00:00  WW_SPLIT:  IEVA =  T
+d01 2027-01-05_00:00:00  WW_SPLIT:  dt =    18.0000000
+d01 2027-01-05_00:00:00  WW_SPLIT:  alpha_max/min =    1.10000002      0.800000012
+d01 2027-01-05_00:00:00  -- END WW_SPLIT INFO ----------------------------------------
+Timing for main (dt= 18.00): time 2027-01-05_00:00:18 on domain   1:    3.63344 elapsed seconds
+Timing for main (dt= 18.90): time 2027-01-05_00:00:36 on domain   1:    0.75350 elapsed seconds
+Timing for main (dt= 19.84): time 2027-01-05_00:00:56 on domain   1:    0.78254 elapsed seconds
+Timing for main (dt= 20.83): time 2027-01-05_00:01:17 on domain   1:    0.76908 elapsed seconds
+Timing for main (dt= 21.87): time 2027-01-05_00:01:39 on domain   1:    0.76791 elapsed seconds
+Timing for main (dt= 22.96): time 2027-01-05_00:02:02 on domain   1:    0.76911 elapsed seconds
+Timing for main (dt= 24.11): time 2027-01-05_00:02:26 on domain   1:    0.77906 elapsed seconds
+Timing for main (dt= 25.32): time 2027-01-05_00:02:51 on domain   1:    0.77707 elapsed seconds
+Timing for main (dt= 26.59): time 2027-01-05_00:03:18 on domain   1:    0.76300 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_00:03:45 on domain   1:    0.76490 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_00:04:12 on domain   1:    0.77604 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_00:04:39 on domain   1:    0.77736 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_00:05:06 on domain   1:    0.76082 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_00:05:33 on domain   1:    0.77429 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_00:06:00 on domain   1:    0.77448 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_00:06:27 on domain   1:    0.77648 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_00:06:54 on domain   1:    0.76147 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_00:07:21 on domain   1:    0.76040 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_00:07:48 on domain   1:    0.77528 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_00:08:15 on domain   1:    0.77495 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_00:08:42 on domain   1:    0.76366 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_00:09:09 on domain   1:    0.77477 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_00:09:36 on domain   1:    0.77277 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_00:10:03 on domain   1:    0.77676 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_00:10:30 on domain   1:    2.48827 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_00:10:57 on domain   1:    0.83431 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_00:11:24 on domain   1:    0.77019 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_00:11:51 on domain   1:    0.76357 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_00:12:18 on domain   1:    0.76201 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_00:12:45 on domain   1:    0.76594 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_00:13:12 on domain   1:    0.76868 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_00:13:39 on domain   1:    0.76797 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_00:14:06 on domain   1:    0.75872 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_00:14:33 on domain   1:    0.76300 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_00:15:00 on domain   1:    0.76680 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_00:15:27 on domain   1:    0.77199 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_00:15:54 on domain   1:    0.75170 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_00:16:21 on domain   1:    0.76180 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_00:16:48 on domain   1:    0.77824 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_00:17:15 on domain   1:    0.76376 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_00:17:42 on domain   1:    0.76455 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_00:18:09 on domain   1:    0.75790 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_00:18:36 on domain   1:    0.76853 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_00:19:03 on domain   1:    0.78451 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_00:19:30 on domain   1:    0.76003 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_00:19:57 on domain   1:    0.76084 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_00:20:24 on domain   1:    0.76636 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_00:20:51 on domain   1:    2.48804 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_00:21:18 on domain   1:    0.76952 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_00:21:45 on domain   1:    0.77709 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_00:22:12 on domain   1:    0.76117 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_00:22:39 on domain   1:    0.74670 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_00:23:06 on domain   1:    0.77259 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_00:23:33 on domain   1:    0.77843 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_00:24:00 on domain   1:    0.75418 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_00:24:27 on domain   1:    0.76382 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_00:24:54 on domain   1:    0.74838 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_00:25:21 on domain   1:    0.77473 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_00:25:48 on domain   1:    0.76421 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_00:26:15 on domain   1:    0.75792 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_00:26:42 on domain   1:    0.75909 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_00:27:09 on domain   1:    0.77484 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_00:27:36 on domain   1:    0.76016 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_00:28:03 on domain   1:    0.76296 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_00:28:30 on domain   1:    0.75482 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_00:28:57 on domain   1:    0.77230 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_00:29:24 on domain   1:    0.76495 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_00:29:51 on domain   1:    0.76259 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_00:30:18 on domain   1:    0.76206 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_00:30:45 on domain   1:    0.77496 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_00:31:12 on domain   1:    2.49761 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_00:31:39 on domain   1:    0.75858 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_00:32:06 on domain   1:    0.76860 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_00:32:33 on domain   1:    0.76257 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_00:33:00 on domain   1:    0.75669 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_00:33:27 on domain   1:    0.76463 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_00:33:54 on domain   1:    0.77286 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_00:34:21 on domain   1:    0.77963 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_00:34:48 on domain   1:    0.76235 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_00:35:15 on domain   1:    0.77738 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_00:35:42 on domain   1:    0.76420 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_00:36:09 on domain   1:    0.76318 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_00:36:36 on domain   1:    0.75440 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_00:37:03 on domain   1:    0.77781 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_00:37:30 on domain   1:    0.77128 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_00:37:57 on domain   1:    0.76355 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_00:38:24 on domain   1:    0.76056 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_00:38:51 on domain   1:    0.75802 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_00:39:18 on domain   1:    0.77593 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_00:39:45 on domain   1:    0.77222 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_00:40:12 on domain   1:    0.76610 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_00:40:39 on domain   1:    0.76715 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_00:41:06 on domain   1:    0.77595 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_00:41:33 on domain   1:    2.51340 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_00:42:00 on domain   1:    0.76122 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_00:42:27 on domain   1:    0.75977 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_00:42:54 on domain   1:    0.77198 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_00:43:21 on domain   1:    0.75064 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_00:43:48 on domain   1:    0.76131 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_00:44:15 on domain   1:    0.77223 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_00:44:42 on domain   1:    0.77417 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_00:45:09 on domain   1:    0.76097 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_00:45:36 on domain   1:    0.75589 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_00:46:03 on domain   1:    0.76100 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_00:46:30 on domain   1:    0.76676 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_00:46:57 on domain   1:    0.75261 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_00:47:24 on domain   1:    0.77425 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_00:47:51 on domain   1:    0.76989 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_00:48:18 on domain   1:    0.77387 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_00:48:45 on domain   1:    0.75530 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_00:49:12 on domain   1:    0.76762 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_00:49:39 on domain   1:    0.76969 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_00:50:06 on domain   1:    0.77363 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_00:50:33 on domain   1:    0.76246 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_00:51:00 on domain   1:    0.77213 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_00:51:27 on domain   1:    0.77662 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_00:51:54 on domain   1:    2.48725 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_00:52:21 on domain   1:    0.75590 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_00:52:48 on domain   1:    0.76980 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_00:53:15 on domain   1:    0.76951 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_00:53:42 on domain   1:    0.75013 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_00:54:09 on domain   1:    0.76102 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_00:54:36 on domain   1:    0.76509 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_00:55:03 on domain   1:    0.77270 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_00:55:30 on domain   1:    0.76261 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_00:55:57 on domain   1:    0.76210 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_00:56:24 on domain   1:    0.76571 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_00:56:51 on domain   1:    0.76014 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_00:57:18 on domain   1:    0.75408 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_00:57:45 on domain   1:    0.75647 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_00:58:12 on domain   1:    0.76972 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_00:58:39 on domain   1:    0.77218 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_00:59:06 on domain   1:    0.75614 elapsed seconds
+Timing for main (dt= 26.79): time 2027-01-05_00:59:33 on domain   1:    0.75516 elapsed seconds
+Timing for main (dt= 26.79): time 2027-01-05_01:00:00 on domain   1:    0.77075 elapsed seconds
+Timing for Writing wrfout_d01_2027-01-05_01:00:00 for domain        1:    1.39129 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_01:00:27 on domain   1:    2.14724 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_01:00:54 on domain   1:    0.77100 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_01:01:21 on domain   1:    0.75861 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_01:01:48 on domain   1:    0.75651 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_01:02:15 on domain   1:    2.50471 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_01:02:42 on domain   1:    0.76854 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_01:03:09 on domain   1:    0.75747 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_01:03:36 on domain   1:    0.75417 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_01:04:03 on domain   1:    0.77062 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_01:04:30 on domain   1:    0.77416 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_01:04:57 on domain   1:    0.75388 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_01:05:24 on domain   1:    0.75385 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_01:05:51 on domain   1:    0.77198 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_01:06:18 on domain   1:    0.77285 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_01:06:45 on domain   1:    0.75540 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_01:07:12 on domain   1:    0.75248 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_01:07:39 on domain   1:    0.76492 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_01:08:06 on domain   1:    0.76678 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_01:08:33 on domain   1:    0.75811 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_01:09:00 on domain   1:    0.75507 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_01:09:27 on domain   1:    0.77060 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_01:09:54 on domain   1:    0.76976 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_01:10:21 on domain   1:    0.75328 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_01:10:48 on domain   1:    0.75402 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_01:11:15 on domain   1:    0.76260 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_01:11:42 on domain   1:    0.76309 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_01:12:09 on domain   1:    0.75769 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_01:12:36 on domain   1:    2.50305 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_01:13:03 on domain   1:    0.77053 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_01:13:30 on domain   1:    0.75525 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_01:13:57 on domain   1:    0.76239 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_01:14:24 on domain   1:    0.76836 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_01:14:51 on domain   1:    0.76261 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_01:15:18 on domain   1:    0.76129 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_01:15:45 on domain   1:    0.75429 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_01:16:12 on domain   1:    0.77160 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_01:16:39 on domain   1:    0.75754 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_01:17:06 on domain   1:    0.75851 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_01:17:33 on domain   1:    0.75562 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_01:18:00 on domain   1:    0.76718 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_01:18:27 on domain   1:    0.76738 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_01:18:54 on domain   1:    0.75526 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_01:19:21 on domain   1:    0.75451 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_01:19:48 on domain   1:    0.77248 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_01:20:15 on domain   1:    0.76218 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_01:20:42 on domain   1:    0.75572 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_01:21:09 on domain   1:    0.74902 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_01:21:36 on domain   1:    0.77731 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_01:22:03 on domain   1:    0.76336 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_01:22:30 on domain   1:    0.75240 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_01:22:57 on domain   1:    2.51925 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_01:23:24 on domain   1:    0.74932 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_01:23:51 on domain   1:    0.74865 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_01:24:18 on domain   1:    0.76977 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_01:24:45 on domain   1:    0.76327 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_01:25:12 on domain   1:    0.74398 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_01:25:39 on domain   1:    0.76475 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_01:26:06 on domain   1:    0.76108 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_01:26:33 on domain   1:    0.76073 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_01:27:00 on domain   1:    0.75117 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_01:27:27 on domain   1:    0.75665 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_01:27:54 on domain   1:    0.76647 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_01:28:21 on domain   1:    0.77027 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_01:28:48 on domain   1:    0.74070 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_01:29:15 on domain   1:    0.76463 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_01:29:42 on domain   1:    0.77491 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_01:30:09 on domain   1:    0.76703 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_01:30:36 on domain   1:    0.75065 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_01:31:03 on domain   1:    0.76178 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_01:31:30 on domain   1:    0.76576 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_01:31:57 on domain   1:    0.76431 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_01:32:24 on domain   1:    0.74326 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_01:32:51 on domain   1:    0.75481 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_01:33:18 on domain   1:    2.51378 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_01:33:45 on domain   1:    0.75205 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_01:34:12 on domain   1:    0.76503 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_01:34:39 on domain   1:    0.76335 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_01:35:06 on domain   1:    0.76653 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_01:35:33 on domain   1:    0.75335 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_01:36:00 on domain   1:    0.76582 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_01:36:27 on domain   1:    0.76012 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_01:36:54 on domain   1:    0.75945 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_01:37:21 on domain   1:    0.75524 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_01:37:48 on domain   1:    0.75423 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_01:38:15 on domain   1:    0.76761 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_01:38:42 on domain   1:    0.76287 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_01:39:09 on domain   1:    0.75102 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_01:39:36 on domain   1:    0.75216 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_01:40:03 on domain   1:    0.76486 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_01:40:30 on domain   1:    0.75352 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_01:40:57 on domain   1:    0.75193 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_01:41:24 on domain   1:    0.75544 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_01:41:51 on domain   1:    0.75746 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_01:42:18 on domain   1:    0.74795 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_01:42:45 on domain   1:    0.75243 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_01:43:12 on domain   1:    0.75210 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_01:43:39 on domain   1:    2.49991 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_01:44:06 on domain   1:    0.75629 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_01:44:33 on domain   1:    0.76210 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_01:45:00 on domain   1:    0.76622 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_01:45:27 on domain   1:    0.76366 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_01:45:54 on domain   1:    0.75455 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_01:46:21 on domain   1:    0.76546 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_01:46:48 on domain   1:    0.76225 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_01:47:15 on domain   1:    0.75814 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_01:47:42 on domain   1:    0.74919 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_01:48:09 on domain   1:    0.76751 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_01:48:36 on domain   1:    0.75795 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_01:49:03 on domain   1:    0.75295 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_01:49:30 on domain   1:    0.76293 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_01:49:57 on domain   1:    0.76663 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_01:50:24 on domain   1:    0.76459 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_01:50:51 on domain   1:    0.75297 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_01:51:18 on domain   1:    0.76805 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_01:51:45 on domain   1:    0.76792 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_01:52:12 on domain   1:    0.75640 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_01:52:39 on domain   1:    0.75223 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_01:53:06 on domain   1:    0.76786 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_01:53:33 on domain   1:    0.76244 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_01:54:00 on domain   1:    2.48619 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_01:54:27 on domain   1:    0.76717 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_01:54:54 on domain   1:    0.76549 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_01:55:21 on domain   1:    0.76332 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_01:55:48 on domain   1:    0.75068 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_01:56:15 on domain   1:    0.75302 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_01:56:42 on domain   1:    0.76962 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_01:57:09 on domain   1:    0.77031 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_01:57:36 on domain   1:    0.75256 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_01:58:03 on domain   1:    0.75688 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_01:58:30 on domain   1:    0.76811 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_01:58:57 on domain   1:    0.76543 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_01:59:24 on domain   1:    0.75393 elapsed seconds
+Timing for main (dt= 18.00): time 2027-01-05_01:59:42 on domain   1:    0.73460 elapsed seconds
+Timing for main (dt= 18.00): time 2027-01-05_02:00:00 on domain   1:    0.74744 elapsed seconds
+Timing for Writing wrfout_d01_2027-01-05_02:00:00 for domain        1:    1.37915 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_02:00:27 on domain   1:    2.14579 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_02:00:54 on domain   1:    0.78134 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_02:01:21 on domain   1:    0.75823 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_02:01:48 on domain   1:    0.74669 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_02:02:15 on domain   1:    0.76330 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_02:02:42 on domain   1:    0.76201 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_02:03:09 on domain   1:    0.76742 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_02:03:36 on domain   1:    0.75105 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_02:04:03 on domain   1:    2.50194 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_02:04:30 on domain   1:    0.75262 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_02:04:57 on domain   1:    0.75932 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_02:05:24 on domain   1:    0.76673 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_02:05:51 on domain   1:    0.76966 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_02:06:18 on domain   1:    0.75621 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_02:06:45 on domain   1:    0.75857 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_02:07:12 on domain   1:    0.77019 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_02:07:39 on domain   1:    0.76910 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_02:08:06 on domain   1:    0.75768 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_02:08:33 on domain   1:    0.76081 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_02:09:00 on domain   1:    0.77236 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_02:09:27 on domain   1:    0.76851 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_02:09:54 on domain   1:    0.75400 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_02:10:21 on domain   1:    0.77173 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_02:10:48 on domain   1:    0.76909 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_02:11:15 on domain   1:    0.76983 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_02:11:42 on domain   1:    0.76717 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_02:12:09 on domain   1:    0.75488 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_02:12:36 on domain   1:    0.78067 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_02:13:03 on domain   1:    0.76720 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_02:13:30 on domain   1:    0.76006 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_02:13:57 on domain   1:    0.75743 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_02:14:24 on domain   1:    2.50520 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_02:14:51 on domain   1:    0.75179 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_02:15:18 on domain   1:    0.75362 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_02:15:45 on domain   1:    0.76591 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_02:16:12 on domain   1:    0.76481 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_02:16:39 on domain   1:    0.83129 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_02:17:06 on domain   1:    0.75507 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_02:17:33 on domain   1:    0.74279 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_02:18:00 on domain   1:    0.76996 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_02:18:27 on domain   1:    0.75975 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_02:18:54 on domain   1:    0.76442 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_02:19:21 on domain   1:    0.75961 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_02:19:48 on domain   1:    0.77055 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_02:20:15 on domain   1:    0.75841 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_02:20:42 on domain   1:    0.75492 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_02:21:09 on domain   1:    0.74819 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_02:21:36 on domain   1:    0.77181 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_02:22:03 on domain   1:    0.77172 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_02:22:30 on domain   1:    0.76021 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_02:22:57 on domain   1:    0.75977 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_02:23:24 on domain   1:    0.77033 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_02:23:51 on domain   1:    0.75582 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_02:24:18 on domain   1:    0.75031 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_02:24:45 on domain   1:    2.50624 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_02:25:12 on domain   1:    0.74889 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_02:25:39 on domain   1:    0.76029 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_02:26:06 on domain   1:    0.76319 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_02:26:33 on domain   1:    0.76388 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_02:27:00 on domain   1:    0.74941 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_02:27:27 on domain   1:    0.74872 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_02:27:54 on domain   1:    0.76368 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_02:28:21 on domain   1:    0.76248 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_02:28:48 on domain   1:    0.74899 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_02:29:15 on domain   1:    0.74948 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_02:29:42 on domain   1:    0.76078 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_02:30:09 on domain   1:    0.75843 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_02:30:36 on domain   1:    0.74813 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_02:31:03 on domain   1:    0.75516 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_02:31:30 on domain   1:    0.76163 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_02:31:57 on domain   1:    0.76119 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_02:32:24 on domain   1:    0.74835 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_02:32:51 on domain   1:    0.74828 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_02:33:18 on domain   1:    0.76557 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_02:33:45 on domain   1:    0.76328 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_02:34:12 on domain   1:    0.74875 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_02:34:39 on domain   1:    0.74817 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_02:35:06 on domain   1:    2.48246 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_02:35:33 on domain   1:    0.74839 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_02:36:00 on domain   1:    0.75030 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_02:36:27 on domain   1:    0.76467 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_02:36:54 on domain   1:    0.76196 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_02:37:21 on domain   1:    0.74861 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_02:37:48 on domain   1:    0.75590 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_02:38:15 on domain   1:    0.76215 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_02:38:42 on domain   1:    0.76196 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_02:39:09 on domain   1:    0.74876 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_02:39:36 on domain   1:    0.76115 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_02:40:03 on domain   1:    0.76616 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_02:40:30 on domain   1:    0.74912 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_02:40:57 on domain   1:    0.77631 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_02:41:24 on domain   1:    0.76671 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_02:41:51 on domain   1:    0.76307 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_02:42:18 on domain   1:    0.76558 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_02:42:45 on domain   1:    0.74896 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_02:43:12 on domain   1:    0.76162 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_02:43:39 on domain   1:    0.76233 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_02:44:06 on domain   1:    0.74912 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_02:44:33 on domain   1:    0.76342 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_02:45:00 on domain   1:    0.76358 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_02:45:27 on domain   1:    2.48791 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_02:45:54 on domain   1:    0.74868 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_02:46:21 on domain   1:    0.76432 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_02:46:48 on domain   1:    0.76356 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_02:47:15 on domain   1:    0.74913 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_02:47:42 on domain   1:    0.74952 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_02:48:09 on domain   1:    0.76209 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_02:48:36 on domain   1:    0.76179 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_02:49:03 on domain   1:    0.74917 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_02:49:30 on domain   1:    0.74835 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_02:49:57 on domain   1:    0.76260 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_02:50:24 on domain   1:    0.76225 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_02:50:51 on domain   1:    0.74881 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_02:51:18 on domain   1:    0.75327 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_02:51:45 on domain   1:    0.76408 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_02:52:12 on domain   1:    0.76184 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_02:52:39 on domain   1:    0.75069 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_02:53:06 on domain   1:    0.74993 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_02:53:33 on domain   1:    0.76230 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_02:54:00 on domain   1:    0.74816 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_02:54:27 on domain   1:    0.75077 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_02:54:54 on domain   1:    0.74961 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_02:55:21 on domain   1:    0.76222 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_02:55:48 on domain   1:    2.48947 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_02:56:15 on domain   1:    0.76253 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_02:56:42 on domain   1:    0.76294 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_02:57:09 on domain   1:    0.74955 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_02:57:36 on domain   1:    0.75996 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_02:58:03 on domain   1:    0.76258 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_02:58:30 on domain   1:    0.76246 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_02:58:57 on domain   1:    0.74989 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_02:59:24 on domain   1:    0.75034 elapsed seconds
+Timing for main (dt= 18.00): time 2027-01-05_02:59:42 on domain   1:    0.74349 elapsed seconds
+Timing for main (dt= 18.00): time 2027-01-05_03:00:00 on domain   1:    0.74607 elapsed seconds
+ *************************************
+ Nesting domain
+ ids,ide,jds,jde            1         298           1         277
+ ims,ime,jms,jme           -4         159          -4         150
+ ips,ipe,jps,jpe            1         149           1         138
+ INTERMEDIATE domain
+ ids,ide,jds,jde           29         133          29         126
+ ims,ime,jms,jme           24          90          24          86
+ ips,ipe,jps,jpe           27          80          27          76
+ *************************************
+d01 2027-01-05_03:00:00  alloc_space_field: domain            2 ,              59161536  bytes allocated
+d01 2027-01-05_03:00:00  alloc_space_field: domain            2 ,             929301788  bytes allocated
+d01 2027-01-05_03:00:00 *** Initializing nest domain # 2 from an input file. ***
+d01 2027-01-05_03:00:00 med_initialdata_input: calling input_auxinput2
+d01 2027-01-05_03:00:00  Input data is acceptable to use: wrfinput_d02
+Timing for processing wrfinput file (stream 0) for domain        2:    0.19347 elapsed seconds
+ Climate GHG input from file from year         1765  to         2499
+ CO2   range =    277.91300000000001        579.26400000000001       ppm
+ N2O   range =    274.37200000000001        359.79800000000000       ppb
+ CH4   range =    738.98599999999999        997.31100000000004       ppb
+ CFC11 range =    0.0000000000000000        1.4000000000000000E-002  ppt
+ CFC12 range =    0.0000000000000000        2.8809999999999998       ppt
+ Normal ending of CAMtr_volume_mixing_ratio file
+ GHG annual values from CAM trace gas file
+ Year =         2027 , Julian day =            5
+ CO2   =    4.3369649206550782E-004  volume mixing ratio
+ N2O   =    3.3723055210892987E-007  volume mixing ratio
+ CH4   =    1.9743766976135900E-006  volume mixing ratio
+ CFC11 =    2.0008182110922489E-010  volume mixing ratio
+ CFC12 =    4.6443408032089836E-010  volume mixing ratio
+INPUT LandUse = "MODIFIED_IGBP_MODIS_NOAH"
+ LANDUSE TYPE = "MODIFIED_IGBP_MODIS_NOAH" FOUND          61  CATEGORIES           2  SEASONS WATER CATEGORY =           17  SNOW CATEGORY =           15
+Climatological albedo is used instead of table values
+initialize three lsm related tables
+ INPUT VEGPARM FOR MODI-RUC
+ VEGPARM FOR USGS     FOUND          27  CATEGORIES
+ Skipping USGS     table
+ VEGPARM FOR MODIFIED FOUND          20  CATEGORIES
+ Skipping MODIFIED table
+ VEGPARM FOR NLCD40   FOUND          40  CATEGORIES
+ Skipping NLCD40   table
+ VEGPARM FOR USGS-RUC FOUND          28  CATEGORIES
+ Skipping USGS-RUC table
+ VEGPARM FOR MODI-RUC FOUND          21  CATEGORIES
+ Found MODI-RUC table
+ Reading MODI-RUC table
+ INPUT SOIL TEXTURE CLASSIFICATION = STAS-RUC
+ SOIL TEXTURE CLASSIFICATION = STAS-RUC FOUND          19  CATEGORIES
+ Climate GHG input from file from year         1765  to         2499
+ CO2   range =    277.91300000000001        579.26400000000001       ppm
+ N2O   range =    274.37200000000001        359.79800000000000       ppb
+ CH4   range =    738.98599999999999        997.31100000000004       ppb
+ CFC11 range =    0.0000000000000000        1.4000000000000000E-002  ppt
+ CFC12 range =    0.0000000000000000        2.8809999999999998       ppt
+ Normal ending of CAMtr_volume_mixing_ratio file
+ GHG annual values from CAM trace gas file
+ Year =         2027 , Julian day =            5
+ CO2   =    4.3369649206550782E-004  volume mixing ratio
+ N2O   =    3.3723055210892987E-007  volume mixing ratio
+ CH4   =    1.9743766976135900E-006  volume mixing ratio
+ CFC11 =    2.0008182110922489E-010  volume mixing ratio
+ CFC12 =    4.6443408032089836E-010  volume mixing ratio
+INPUT LandUse = "MODIFIED_IGBP_MODIS_NOAH"
+ LANDUSE TYPE = "MODIFIED_IGBP_MODIS_NOAH" FOUND          61  CATEGORIES           2  SEASONS WATER CATEGORY =           17  SNOW CATEGORY =           15
+Climatological albedo is used instead of table values
+initialize three lsm related tables
+ INPUT VEGPARM FOR MODI-RUC
+ VEGPARM FOR USGS     FOUND          27  CATEGORIES
+ Skipping USGS     table
+ VEGPARM FOR MODIFIED FOUND          20  CATEGORIES
+ Skipping MODIFIED table
+ VEGPARM FOR NLCD40   FOUND          40  CATEGORIES
+ Skipping NLCD40   table
+ VEGPARM FOR USGS-RUC FOUND          28  CATEGORIES
+ Skipping USGS-RUC table
+ VEGPARM FOR MODI-RUC FOUND          21  CATEGORIES
+ Found MODI-RUC table
+ Reading MODI-RUC table
+ INPUT SOIL TEXTURE CLASSIFICATION = STAS-RUC
+ SOIL TEXTURE CLASSIFICATION = STAS-RUC FOUND          19  CATEGORIES
+ Climate GHG input from file from year         1765  to         2499
+ CO2   range =    277.91300000000001        579.26400000000001       ppm
+ N2O   range =    274.37200000000001        359.79800000000000       ppb
+ CH4   range =    738.98599999999999        997.31100000000004       ppb
+ CFC11 range =    0.0000000000000000        1.4000000000000000E-002  ppt
+ CFC12 range =    0.0000000000000000        2.8809999999999998       ppt
+ Normal ending of CAMtr_volume_mixing_ratio file
+ GHG annual values from CAM trace gas file
+ Year =         2027 , Julian day =            5
+ CO2   =    4.3369649206550782E-004  volume mixing ratio
+ N2O   =    3.3723055210892987E-007  volume mixing ratio
+ CH4   =    1.9743766976135900E-006  volume mixing ratio
+ CFC11 =    2.0008182110922489E-010  volume mixing ratio
+ CFC12 =    4.6443408032089836E-010  volume mixing ratio
+INPUT LandUse = "MODIFIED_IGBP_MODIS_NOAH"
+ LANDUSE TYPE = "MODIFIED_IGBP_MODIS_NOAH" FOUND          61  CATEGORIES           2  SEASONS WATER CATEGORY =           17  SNOW CATEGORY =           15
+Climatological albedo is used instead of table values
+initialize three lsm related tables
+ INPUT VEGPARM FOR MODI-RUC
+ VEGPARM FOR USGS     FOUND          27  CATEGORIES
+ Skipping USGS     table
+ VEGPARM FOR MODIFIED FOUND          20  CATEGORIES
+ Skipping MODIFIED table
+ VEGPARM FOR NLCD40   FOUND          40  CATEGORIES
+ Skipping NLCD40   table
+ VEGPARM FOR USGS-RUC FOUND          28  CATEGORIES
+ Skipping USGS-RUC table
+ VEGPARM FOR MODI-RUC FOUND          21  CATEGORIES
+ Found MODI-RUC table
+ Reading MODI-RUC table
+ INPUT SOIL TEXTURE CLASSIFICATION = STAS-RUC
+ SOIL TEXTURE CLASSIFICATION = STAS-RUC FOUND          19  CATEGORIES
+Timing for Writing wrfout_d01_2027-01-05_03:00:00 for domain        1:    1.38312 elapsed seconds
+d01 2027-01-05_03:00:00  Input data is acceptable to use: wrfbdy_d01
+Timing for processing lateral boundary for domain        1:    0.08232 elapsed seconds
+Timing for Writing wrfout_d02_2027-01-05_03:00:00 for domain        2:    3.22506 elapsed seconds
+ Tile Strategy is not specified. Assuming 1D-Y
+WRF TILE   1 IS      1 IE    149 JS      1 JE    138
+WRF NUMBER OF TILES =   1
+Timing for main (dt=  6.00): time 2027-01-05_03:00:06 on domain   2:   12.13183 elapsed seconds
+Timing for main (dt=  6.00): time 2027-01-05_03:00:12 on domain   2:    2.58570 elapsed seconds
+Timing for main (dt=  6.00): time 2027-01-05_03:00:18 on domain   2:    2.58916 elapsed seconds
+Timing for main (dt=  6.00): time 2027-01-05_03:00:24 on domain   2:    2.58408 elapsed seconds
+Timing for main (dt=  6.00): time 2027-01-05_03:00:30 on domain   2:    2.58219 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_03:00:27 on domain   1:   31.23049 elapsed seconds
+Timing for main (dt=  9.00): time 2027-01-05_03:00:39 on domain   2:    2.65481 elapsed seconds
+Timing for main (dt=  9.00): time 2027-01-05_03:00:48 on domain   2:    2.64505 elapsed seconds
+Timing for main (dt=  9.00): time 2027-01-05_03:00:57 on domain   2:    2.65042 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_03:00:54 on domain   1:    9.88470 elapsed seconds
+Timing for main (dt=  9.00): time 2027-01-05_03:01:06 on domain   2:    2.63572 elapsed seconds
+Timing for main (dt=  9.00): time 2027-01-05_03:01:15 on domain   2:    2.65802 elapsed seconds
+Timing for main (dt=  9.00): time 2027-01-05_03:01:24 on domain   2:    2.65027 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_03:01:21 on domain   1:    9.88632 elapsed seconds
+Timing for main (dt=  9.00): time 2027-01-05_03:01:33 on domain   2:    2.65895 elapsed seconds
+Timing for main (dt=  9.00): time 2027-01-05_03:01:42 on domain   2:    2.69041 elapsed seconds
+Timing for main (dt=  9.00): time 2027-01-05_03:01:51 on domain   2:    2.65838 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_03:01:48 on domain   1:    9.97934 elapsed seconds
+Timing for main (dt=  9.00): time 2027-01-05_03:02:00 on domain   2:    2.63612 elapsed seconds
+Timing for main (dt=  9.00): time 2027-01-05_03:02:09 on domain   2:    2.66064 elapsed seconds
+Timing for main (dt=  9.00): time 2027-01-05_03:02:18 on domain   2:    2.69930 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_03:02:15 on domain   1:    9.91404 elapsed seconds
+Timing for main (dt=  9.00): time 2027-01-05_03:02:27 on domain   2:    2.63438 elapsed seconds
+Timing for main (dt=  9.00): time 2027-01-05_03:02:36 on domain   2:    2.68346 elapsed seconds
+Timing for main (dt=  9.00): time 2027-01-05_03:02:45 on domain   2:    2.65668 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_03:02:42 on domain   1:    9.94958 elapsed seconds
+Timing for main (dt=  9.00): time 2027-01-05_03:02:54 on domain   2:    2.67118 elapsed seconds
+Timing for main (dt=  9.00): time 2027-01-05_03:03:03 on domain   2:    2.65724 elapsed seconds
+Timing for main (dt=  9.00): time 2027-01-05_03:03:12 on domain   2:    2.70846 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_03:03:09 on domain   1:    9.98384 elapsed seconds
+Timing for main (dt=  9.00): time 2027-01-05_03:03:21 on domain   2:    2.67794 elapsed seconds
+Timing for main (dt=  9.00): time 2027-01-05_03:03:30 on domain   2:    2.70435 elapsed seconds
+Timing for main (dt=  9.00): time 2027-01-05_03:03:39 on domain   2:    2.66683 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_03:03:36 on domain   1:   10.03123 elapsed seconds
+Timing for main (dt=  9.00): time 2027-01-05_03:03:48 on domain   2:    2.67670 elapsed seconds
+Timing for main (dt=  9.00): time 2027-01-05_03:03:57 on domain   2:    2.68379 elapsed seconds
+Timing for main (dt=  9.00): time 2027-01-05_03:04:06 on domain   2:    2.65717 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_03:04:03 on domain   1:    9.96392 elapsed seconds
+Timing for main (dt=  9.00): time 2027-01-05_03:04:15 on domain   2:    2.67454 elapsed seconds
+Timing for main (dt=  9.00): time 2027-01-05_03:04:24 on domain   2:    2.66485 elapsed seconds
+Timing for main (dt=  9.00): time 2027-01-05_03:04:33 on domain   2:    2.69874 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_03:04:30 on domain   1:    9.99487 elapsed seconds
+Timing for main (dt=  9.00): time 2027-01-05_03:04:42 on domain   2:    2.64162 elapsed seconds
+Timing for main (dt=  9.00): time 2027-01-05_03:04:51 on domain   2:    2.70115 elapsed seconds
+Timing for main (dt=  9.00): time 2027-01-05_03:05:00 on domain   2:    2.66432 elapsed seconds
+Timing for main (dt= 27.00): time 2027-01-05_03:04:57 on domain   1:    9.99329 elapsed seconds
+d01 2027-01-05_03:04:57           67  points exceeded v_cfl = 2 in domain d01 at time 2027-01-05_03:04:57 hours
+d01 2027-01-05_03:04:57 Max   W:     53     37      3 W:  -47.44  w-cfl:   46.08  dETA:    0.00
+d01 2027-01-05_03:04:57          304  points exceeded v_cfl = 2 in domain d01 at time 2027-01-05_03:04:57 hours
+d01 2027-01-05_03:04:57 Max   W:     52     37      3 W: -182.20  w-cfl:  152.39  dETA:    0.00
+d02 2027-01-05_03:05:00         1381  points exceeded v_cfl = 2 in domain d02 at time 2027-01-05_03:05:00 hours
+d02 2027-01-05_03:05:00 Max   W:     66      1     12 W:    2.87  w-cfl: *******  dETA:    0.01
+Timing for main (dt=  9.00): time 2027-01-05_03:05:09 on domain   2:    2.68223 elapsed seconds
+-------------- FATAL CALLED ---------------
+FATAL CALLED FROM FILE:  module_sf_ruclsm.b  LINE:    6528
+  crash in surface energy budget
+-------------------------------------------

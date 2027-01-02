@@ -1,0 +1,78 @@
+dati fissi in /lavoro/geog/WPS_GEOG/; risoluzione del rilievo dei domini fini: copdem+default; partenza ritardata: 2:3
+geogrid: codice 0 in 10 s
+!  Successful completion of geogrid.        !
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+geo_em.d01.nc
+geo_em.d02.nc
+# Costa e uso del suolo da WorldCover
+
+| File | Maglia | Celle coperte | Cambiate in terra | Cambiate in mare | Terra falsa prima → dopo | Mare falso prima → dopo |
+|---|---|---|---|---|---|---|
+| geo_em.d01.nc | 3000 m | – | saltato (maglia larga) | | | |
+| geo_em.d02.nc | 1000 m | 81972 di 81972 | 299 | 356 | 103 → 0 | 78 → 0 |
+
+Terra falsa: celle segnate terra con il centro in mare vero a più di mezza maglia dalla costa (la prova di Fable chiede 0 dopo). Mare falso: il contrario.
+metgrid: codice 0 in 9 s
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+Note: The following floating-point exceptions are signalling: IEEE_OVERFLOW_FLAG
+met_em.d01.2027-01-05_00:00:00.nc
+met_em.d01.2027-01-05_03:00:00.nc
+met_em.d01.2027-01-05_06:00:00.nc
+met_em.d01.2027-01-05_09:00:00.nc
+met_em.d01.2027-01-05_12:00:00.nc
+met_em.d02.2027-01-05_03:00:00.nc
+met_em.d02.2027-01-05_06:00:00.nc
+met_em.d02.2027-01-05_09:00:00.nc
+met_em.d02.2027-01-05_12:00:00.nc
+livelli di metgrid: 15
+/lavoro/repo/strumenti/catena.sh: line 49: ulimit: stack size: cannot modify limit: Operation not permitted
+processori: 4
+ulimit -s non cambiato
+real: codice 0 in 8 s
+d02 2027-01-05_03:00:00 Timing for loop #    1 =          4 s.
+d01 2027-01-05_12:00:00 real_em: SUCCESS COMPLETE REAL_EM INIT
+13:43 avanzamento: Timing for main (dt=  9.00): time 2027-01-05_03:03:30 on domain   2:    3.09309 elapsed se · memoria libera 6.2 GB
+wrf: codice 1 in 643 s
+-------------- FATAL CALLED ---------------
+FATAL CALLED FROM FILE:  module_sf_ruclsm.b  LINE:    6528
+  crash in surface energy budget
+-------------------------------------------
+209024708 wrfout_d01_2027-01-05_00_00_00
+110545590 wrfout_d02_2027-01-05_03_00_00
+wrf non è riuscito
+d01 2027-01-05_03:04:57           67  points exceeded v_cfl = 2 in domain d01 at time 2027-01-05_03:04:57 hours
+d01 2027-01-05_03:04:57 Max   W:     53     37      3 W:  -47.44  w-cfl:   46.08  dETA:    0.00
+d01 2027-01-05_03:04:57          304  points exceeded v_cfl = 2 in domain d01 at time 2027-01-05_03:04:57 hours
+d01 2027-01-05_03:04:57 Max   W:     52     37      3 W: -182.20  w-cfl:  152.39  dETA:    0.00
+d02 2027-01-05_03:05:00         1381  points exceeded v_cfl = 2 in domain d02 at time 2027-01-05_03:05:00 hours
+d02 2027-01-05_03:05:00 Max   W:     66      1     12 W:    2.87  w-cfl: *******  dETA:    0.01
+== rsl.error.0000
+d01 2027-01-05_03:04:57           67  points exceeded v_cfl = 2 in domain d01 at time 2027-01-05_03:04:57 hours
+d01 2027-01-05_03:04:57 Max   W:     53     37      3 W:  -47.44  w-cfl:   46.08  dETA:    0.00
+d01 2027-01-05_03:04:57          304  points exceeded v_cfl = 2 in domain d01 at time 2027-01-05_03:04:57 hours
+d01 2027-01-05_03:04:57 Max   W:     52     37      3 W: -182.20  w-cfl:  152.39  dETA:    0.00
+d02 2027-01-05_03:05:00         1381  points exceeded v_cfl = 2 in domain d02 at time 2027-01-05_03:05:00 hours
+d02 2027-01-05_03:05:00 Max   W:     66      1     12 W:    2.87  w-cfl: *******  dETA:    0.01
+-------------- FATAL CALLED ---------------
+FATAL CALLED FROM FILE:  module_sf_ruclsm.b  LINE:    6528
+FATAL CALLED FROM FILE:  module_sf_ruclsm.b  LINE:    6528
+  crash in surface energy budget
+-------------------------------------------
+== rsl.error.0001
+ Tile Strategy is not specified. Assuming 1D-Y
+WRF TILE   1 IS    150 IE    298 JS      1 JE    138
+WRF NUMBER OF TILES =   1
+== rsl.error.0002
+ Tile Strategy is not specified. Assuming 1D-Y
+WRF TILE   1 IS      1 IE    149 JS    139 JE    277
+WRF NUMBER OF TILES =   1
+== rsl.error.0003
+ Tile Strategy is not specified. Assuming 1D-Y
+WRF TILE   1 IS    150 IE    298 JS    139 JE    277
+WRF NUMBER OF TILES =   1
+ starting wrf task            3  of            4
+ starting wrf task            2  of            4
+ starting wrf task            1  of            4
+ starting wrf task            0  of            4
+[31d364caa1c1:00045] [[42951,0],0] ORTE_ERROR_LOG: Out of resource in file ../../../orte/util/show_help.c at line 501
+fine: 680 s

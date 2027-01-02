@@ -1,6 +1,6 @@
 {
  "nome": "egeo",
- "stato": "disegnata",
+ "stato": "pronta",
  "fatta": "2027-01-01T23:30Z",
  "chiesto": {
   "riquadro": [
@@ -58,13 +58,36 @@
   "minuti_per_ora": [
    10.7
   ],
-  "minuti_a_pezzo": 236,
-  "lenta": 307,
-  "ore_macchina_al_giorno": 15.8,
+  "minuti_a_pezzo": 235,
+  "lenta": 306,
+  "ore_macchina_al_giorno": 15.7,
   "colonne": 54969
  },
- "misura": null,
+ "misura": {
+  "quando": "2027-01-02T02:12Z",
+  "corsa": "20270101_00",
+  "inizio": 12,
+  "ore": 22,
+  "minuti_wrf": 129,
+  "minuti_per_ora": [
+   5.8
+  ],
+  "memoria_libera_gb": 10.4,
+  "note": []
+ },
  "release": "egeo",
  "ogni_giorno": false,
- "titolo": "Grecia (Aegean 600)"
+ "titolo": "Grecia (Aegean 600)",
+ "ultima_prova": {
+  "quando": "2027-01-02T02:12Z",
+  "corsa": "20270101_00",
+  "inizio": 12,
+  "ore": 22,
+  "minuti_wrf": 129,
+  "minuti_per_ora": [
+   5.8
+  ],
+  "memoria_libera_gb": 10.4,
+  "note": []
+ }
 }
